@@ -11,7 +11,10 @@
     const modalRoot = document.getElementById('modal-root');
 
     let lang = ops.detectInitialLang();
+    let showLangBar = !ops.hasExplicitLangPreference();
     let localizedCatalog = ops.getLocalizedCatalog(lang);
+    let localizedTracks = ops.getLocalizedTracks(lang);
+    let localizedRadar = ops.getLocalizedRadar(lang);
 
     const loaded = ops.loadState();
     let state = loaded.state;
@@ -108,7 +111,10 @@
     const handlers = {
       onChangeLang(nextLang) {
         lang = ops.saveLang(nextLang);
+        showLangBar = false;
         localizedCatalog = ops.getLocalizedCatalog(lang);
+        localizedTracks = ops.getLocalizedTracks(lang);
+        localizedRadar = ops.getLocalizedRadar(lang);
         applyDocumentLangMeta();
         if (typeof window !== 'undefined' && window.location && /^https?:$/.test(window.location.protocol)) {
           try {
@@ -130,7 +136,7 @@
       },
 
       onOpenModule(moduleId) {
-        const mod = ops.getModuleById(moduleId);
+        const mod = localizedTracks.getModuleById(moduleId);
         if (!mod) return;
         const p = ops.ensurePractice(state);
         const existing = p.completedModules[moduleId];
@@ -154,9 +160,9 @@
       },
 
       onSubmitModuleDrill(moduleId) {
-        const mod = ops.getModuleById(moduleId);
+        const mod = localizedTracks.getModuleById(moduleId);
         if (!mod) return;
-        const res = ops.evaluateModuleDrill(state, mod, moduleDraft.selectedOptionId, moduleDraft.reflection);
+        const res = ops.evaluateModuleDrill(state, mod, moduleDraft.selectedOptionId, moduleDraft.reflection, null, lang);
         if (res.error) {
           showToast(res.error, true);
           return;
@@ -189,7 +195,7 @@
       onCompleteSpacedReview(moduleId) {
         const next = ops.completeSpacedReview(state, moduleId);
         if (next !== state) {
-          showToast(`🔥 已完成 ${moduleId} 遺忘曲線雪球保溫！下次複習時間已自動拉長。`, false);
+          showToast(ops.t(lang, 'toastReviewDone', { id: moduleId }), false);
           commitState(next);
         }
       },
@@ -228,7 +234,7 @@
 
       onCompactContextSandbox() {
         sandboxState.contextSelected = ['rules', 'spec'];
-        showToast('🧹 已執行 /compact：清除 3 項雜訊與衝突舊稿，訊噪比回升至 100%！', false);
+        showToast(ops.t(lang, 'toastCompacted'), false);
         render();
       },
 
@@ -482,27 +488,27 @@
           const session = state.sessions[ticket.id] || ops.createEmptySession(ticket.id, state.metrics);
           ops.renderIncidentView(mainRoot, state, ticket, session, draft, localizedCatalog, lang, handlers);
         } else {
-          ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
+          ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, showLangBar, handlers);
         }
       } else if (state.activeView === 'rpg') {
-        ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
+        ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, showLangBar, handlers);
       } else if (state.activeView === 'cs') {
-        ops.renderWorldView(mainRoot, state, 'cs-core', lang, handlers);
+        ops.renderWorldView(mainRoot, state, 'cs-core', localizedTracks, lang, handlers);
       } else if (state.activeView === 'ai') {
-        ops.renderWorldView(mainRoot, state, 'ai-frontier', lang, handlers);
+        ops.renderWorldView(mainRoot, state, 'ai-frontier', localizedTracks, lang, handlers);
       } else if (state.activeView === 'module') {
-        const mod = state.activeModuleId ? ops.getModuleById(state.activeModuleId) : null;
+        const mod = state.activeModuleId ? localizedTracks.getModuleById(state.activeModuleId) : null;
         if (mod) {
-          ops.renderModuleView(mainRoot, state, mod, moduleDraft, sandboxState, lang, handlers);
+          ops.renderModuleView(mainRoot, state, mod, moduleDraft, sandboxState, localizedTracks, lang, handlers);
         } else {
-          ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, lang, handlers);
+          ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers);
         }
       } else if (state.activeView === 'radar') {
-        ops.renderRadarView(mainRoot, state, activeRadarTopic, lang, handlers);
+        ops.renderRadarView(mainRoot, state, activeRadarTopic, localizedRadar, lang, handlers);
       } else if (state.activeView === 'blueprints') {
         ops.renderBlueprintsView(mainRoot, state, localizedCatalog, lang, handlers);
       } else {
-        ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, lang, handlers);
+        ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers);
       }
 
       ops.renderOutageModal(modalRoot, state.outage, lang, handlers);

@@ -2,30 +2,26 @@
   if (typeof module === 'object' && module.exports) {
     const tracksMod = require('../data/tracks.js');
     const radarMod = require('../data/radar-feed.js');
-    module.exports = factory(tracksMod, radarMod);
+    const i18nMod = require('../i18n/index.js');
+    module.exports = factory(tracksMod, radarMod, i18nMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (tracksMod, radarMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (tracksMod, radarMod, i18nMod) {
   'use strict';
 
-  /**
-   * 學習心理引擎：
-   * 1. 複利與滾雪球（Compound Snowball）：1.01^n 視覺化每日 1% 累積效應
-   * 2. 刻意練習（Deliberate Practice）：每日單一焦點任務、連續天數、錯誤回饋與反思紀錄
-   * 3. 八角框架（Octalysis 8 Core Drives）：依真實行為動態計算 8 大動機驅力
-   * 4. 番茄鐘（Pomodoro）：15 分入門 / 25 分標準 / 5 分休息純函式計時工具
-   */
-
   const POMODORO_PRESETS = Object.freeze([
-    { id: 'quick', label: '15 分入門番茄', minutes: 15, kind: 'focus' },
-    { id: 'classic', label: '25 分標準番茄', minutes: 25, kind: 'focus' },
-    { id: 'break', label: '5 分大腦休息', minutes: 5, kind: 'break' }
+    { id: 'quick', labelKey: 'pomoQuick', label: '15m Starter', minutes: 15, kind: 'focus' },
+    { id: 'classic', labelKey: 'pomoClassic', label: '25m Focus', minutes: 25, kind: 'focus' },
+    { id: 'break', labelKey: 'pomoBreak', label: '5m Break', minutes: 5, kind: 'break' }
   ]);
 
-  // 艾賓浩斯遺忘曲線間隔重複天數：1天 → 3天 → 7天 → 21天 → 60天
   const REVIEW_INTERVALS_DAYS = Object.freeze([1, 3, 7, 21, 60]);
+
+  function tr(lang, key, vars) {
+    return i18nMod && typeof i18nMod.t === 'function' ? i18nMod.t(lang || 'en', key, vars) : key;
+  }
 
   function addDays(dateStr, days) {
     const base = dateStr ? new Date(`${dateStr}T00:00:00Z`) : new Date();
@@ -64,7 +60,6 @@
   }
 
   function ensurePractice(state) {
-    const base = createInitialPractice();
     const p = state && state.practice && typeof state.practice === 'object' ? state.practice : {};
     return {
       completedModules: p.completedModules && typeof p.completedModules === 'object' ? { ...p.completedModules } : {},
@@ -119,16 +114,16 @@
     };
   }
 
-  function evaluateModuleDrill(state, mod, selectedOptionId, reflectionText, todayStr) {
+  function evaluateModuleDrill(state, mod, selectedOptionId, reflectionText, todayStr, lang) {
     if (!mod || !mod.drill) {
-      return { ok: false, state, error: '找不到模組題目' };
+      return { ok: false, state, error: tr(lang, 'errModMissing') };
     }
     if (!selectedOptionId) {
-      return { ok: false, state, error: '請先選擇一個你認為最符合第一性原理的答案。' };
+      return { ok: false, state, error: tr(lang, 'errModChoose') };
     }
     const chosen = mod.drill.options.find((o) => o.id === selectedOptionId);
     if (!chosen) {
-      return { ok: false, state, error: '無效的選項。' };
+      return { ok: false, state, error: tr(lang, 'errModInvalid') };
     }
     if (!chosen.correct) {
       return {
@@ -204,14 +199,15 @@
     };
   }
 
-  function getDueReviews(state, todayStr) {
+  function getDueReviews(state, todayStr, localizedTracks) {
     const p = ensurePractice(state);
     const today = todayStr || getTodayKey();
+    const tSource = localizedTracks || tracksMod;
     const due = [];
     const upcoming = [];
 
     for (const [modId, rec] of Object.entries(p.completedModules || {})) {
-      const mod = tracksMod.getModuleById(modId);
+      const mod = tSource.getModuleById(modId);
       if (!mod) continue;
       const targetDate = rec.nextReviewAt || addDays((rec.completedAt || '').slice(0, 10) || today, 1);
       const daysUntil = diffDays(today, targetDate);
@@ -248,12 +244,7 @@
     };
   }
 
-  /**
-   * 複利與滾雪球引擎：
-   * 每完成 1 個刻意練習動作（模組通關、工單結案、完成 1 顆番茄、閱讀 1 則前沿雷達）
-   * 都會讓知識雪球以每天 1% 複利精神（1.01^n）向上滾動。
-   */
-  function computeSnowball(state) {
+  function computeSnowball(state, lang) {
     const p = ensurePractice(state);
     const modulesCleared = Object.keys(p.completedModules).length;
     const reviewBonus = Object.values(p.completedModules).reduce((acc, m) => acc + ((m && m.reviewCount) || 0), 0);
@@ -266,17 +257,16 @@
     const multiplier = Number(Math.pow(1.01, units).toFixed(2));
     const growthPercent = Math.round((multiplier - 1) * 100);
 
-    let tier = '起點雪球（Seed）';
-    if (units >= 60) tier = '複利飛輪（Flywheel）';
-    else if (units >= 30) tier = '加速滾動（Momentum）';
-    else if (units >= 12) tier = '初見複利（Compounding）';
-    else if (units >= 3) tier = '啟動滾球（Rolling）';
+    let tierKey = 'tierSeed';
+    if (units >= 60) tierKey = 'tierFlywheel';
+    else if (units >= 25) tierKey = 'tierMomentum';
+    else if (units >= 3) tierKey = 'tierRolling';
 
     return {
       units,
       multiplier,
       growthPercent,
-      tier,
+      tier: tr(lang, tierKey),
       streakDays: p.streakDays,
       longestStreak: p.longestStreak,
       activeDays,
@@ -293,13 +283,12 @@
     };
   }
 
-  /**
-   * 八角框架（Octalysis 8 Core Drives）即時驅力盤點
-   */
-  function computeOctalysisProfile(state) {
+  function computeOctalysisProfile(state, localizedTracks, localizedRadar) {
     const p = ensurePractice(state);
-    const modules = tracksMod.ALL_MODULES || [];
-    const radarItems = radarMod.RADAR_ITEMS || [];
+    const tSource = localizedTracks || tracksMod;
+    const rSource = localizedRadar || radarMod;
+    const modules = tSource.ALL_MODULES || [];
+    const radarItems = rSource.RADAR_ITEMS || [];
     const modulesCleared = Object.keys(p.completedModules).length;
     const ticketsCleared = Object.keys((state && state.completed) || {}).length;
     const notesWritten =
@@ -317,19 +306,17 @@
       avoidance: Math.min(100, 20 + p.streakDays * 15 + Math.round((((state && state.metrics && state.metrics.sla) || 100) / 100) * 35))
     };
 
-    return (tracksMod.OCTALYSIS_DRIVES || []).map((drive) => ({
+    return (tSource.OCTALYSIS_DRIVES || []).map((drive) => ({
       ...drive,
       score: scores[drive.id] !== undefined ? scores[drive.id] : 20
     }));
   }
 
-  /**
-   * 每日刻意練習推薦（刻意減少選擇癱瘓，永遠只給 1 個傳統資工焦點 + 1 個 AI 演進焦點）
-   */
-  function getDailyDeliberateQuests(state) {
+  function getDailyDeliberateQuests(state, localizedTracks) {
     const p = ensurePractice(state);
-    const csList = tracksMod.getModulesByWorld('cs-core');
-    const aiList = tracksMod.getModulesByWorld('ai-frontier');
+    const tSource = localizedTracks || tracksMod;
+    const csList = tSource.getModulesByWorld('cs-core');
+    const aiList = tSource.getModulesByWorld('ai-frontier');
 
     const nextCs = csList.find((m) => !p.completedModules[m.id]) || csList[0] || null;
     const nextAi = aiList.find((m) => !p.completedModules[m.id]) || aiList[0] || null;
@@ -338,16 +325,8 @@
     const aiDone = aiList.filter((m) => Boolean(p.completedModules[m.id])).length;
 
     return {
-      cs: {
-        module: nextCs,
-        done: csDone,
-        total: csList.length
-      },
-      ai: {
-        module: nextAi,
-        done: aiDone,
-        total: aiList.length
-      }
+      cs: { module: nextCs, done: csDone, total: csList.length },
+      ai: { module: nextAi, done: aiDone, total: aiList.length }
     };
   }
 

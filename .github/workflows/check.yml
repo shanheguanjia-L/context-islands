@@ -1,4 +1,4 @@
-name: 遊戲引擎與題庫測試
+name: CI — Engine, Curriculum & i18n Tests
 on:
   push:
     branches: [main]

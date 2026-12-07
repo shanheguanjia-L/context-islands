@@ -1,51 +1,28 @@
-# コンテキスト諸島 2.0：ゼロから学ぶ L4 クラウド＆AI エージェント指令室
+# コンテキスト諸島 3.0：第一原理 CS 基礎 × 自動進化する生成 AI 共学ハブ
 
-[繁體中文](README.md) ・ [English](README.en.md)
+[English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-**インストール不要・ブラウザを開くだけですぐ遊べる** 4 言語対応（繁體中文・简体中文・English・日本語／右上から即時切替・進捗共有）のインタラクティブ学習ゲームです。**プログラミング未経験（L0）** からスタートし、Google Antigravity・Google Cloud Learn・GCP 公式ドキュメントに準拠した **L4 クラウド＆エージェント設計の実戦力** まで段階的に鍛えられます。
+**インストール不要・ブラウザを開くだけですぐ学べる** 4 言語対応（English・繁體中文・简体中文・日本語／トップ画面からワンクリック選択・進捗完全共有）の非営利オープンソース学習プラットフォームです。**第一原理思考**・**オクタリシス（8 駆動力）**・**ポモドーロ**・**複利スノーボール（`1.01^n`）**・**忘却曲線復習**を組み合わせ、未経験から L4 クラウド＆AI エージェント設計まで 1 日 15 分で積み上げられます。
 
 - **オンラインでプレイ（日本語）**：<https://shanheguanjia-l.github.io/context-islands/?lang=ja>
+- **English (Default)**：<https://shanheguanjia-l.github.io/context-islands/>
 - **繁體中文**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hant>
 - **简体中文**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hans>
-- **English**：<https://shanheguanjia-l.github.io/context-islands/?lang=en>
 
-## 2 つのスタートルート（L0 → L4）
+## 2 つのワールド構成：不変の CS 基礎 × 自動進化する AI
 
-- **🌱 ゼロから始める（L0 → L4 段階攻略）**：コード不要の **S0 入門ブートキャンプ** から開始。日本語のカスタマーサポートや議事録ケースで基礎を掴み、コメント付き YAML 設定の読解へ無理なく進めます。全 15 問に「**30 秒やさしく解説＆用語カード**」を標準搭載。
-- **⚡ 開発・運用経験者（L3 → L4 自由スキップ）**：ワンクリックで**自由演習モード**を解放し、Antigravity のガードレール設計、Cloud Run 並列数計算、VPC フローログ、Terraform 誤削除防止、BigQuery コスト制御、Vertex AI RAG 権限設計へ直行できます。
-
-## コアゲームプレイ：SRE インシデント指令室 RPG
-
-架空企業「スターアイル・クラウド（StarIsle Ops、全データ架空・`.example` ドメイン使用）」のオンコール担当として、3 つの稼働指標を守りながら障害を解決します：
-
-- **SLA 安定度（0–100%）**：可用性・品質・リグレッション防止
-- **予算残量（0–100%）**：トークン効率・BigQuery スキャン上限・オートスケール制御
-- **セキュリティ盾（0–100%）**：最小権限 IAM・キーレス認証・サンドボックス・情報漏洩防止
-
-各ミッションは **3 段階ループ** で進行します（いずれかが 0% になると P0 緊急ロールバックが発生しますが、クリア済み記録は消えません）：
-
-1. **ステージ 1｜行単位トリアージ**：プロンプト・設定・CLI・SQL・Python・HCL の中から原因行をクリックして特定し、正しい修正方針を選択（`-5%` 予算で静的スキャンヒント利用可）。
-2. **ステージ 2｜ガードレール構築**：適切な防御コンポーネントをパイプラインの各スロットへ配置し、設計トレードオフを体感。
-3. **ステージ 3｜デプロイ前予測＋口頭試問**：残存する境界リスクを予測して自分の言葉で記述（図鑑へ保存）→ カナリア検証 → L4 技術面接フォローアップに回答して **S / A / B** 評価と **5 軸スキルレーダー** を更新。
-
-## 全 5 セクター × 15 ミッション
-
-| セクター | レベル | ミッション一覧 | 準拠する公式教材 |
+| ワールド | ライフサイクル | カリキュラム範囲 | 更新方針 |
 | :--- | :--- | :--- | :--- |
-| **S0 入門ブートキャンプ** | L0 → L1 | `OPS-001` AI の回答が毎回変わる理由<br>`OPS-002` 記憶喪失とハルシネーション入門<br>`OPS-003` 初めての YAML 設定ファイル読解 | ゼロから入門 · [Antigravity Learn](https://antigravity.google/docs/learn/) |
-| **S1 仕様とコンテキスト** | L1 → L2 | `INC-101` 曖昧な仕様による請求ロジック破損<br>`INC-102` コンテキスト肥大化と文脈喪失<br>`INC-103` 無限エージェントループと誤書き込み | [Antigravity Learn](https://antigravity.google/docs/learn/) |
-| **S2 検証とセキュリティ** | L2 → L3 | `INC-201` 過剰モックによる本番ホワイトアウト<br>`INC-202` サンドボックス不在と危険コマンド実行<br>`INC-203` サービスアカウント鍵漏洩と過剰権限 | [Antigravity Guardrails](https://antigravity.google/docs/learn/verification-and-guardrails/) + [GCP Docs](https://docs.cloud.google.com/?hl=ja) |
-| **S3 GCP 基盤・NW・IaC** | L3 → L4 | `INC-301` Cloud Run コールドスタートと課金急騰<br>`INC-302` プライベート GKE/VPC 通信遮断<br>`INC-303` Terraform ドリフトと本番 DB 削除危機 | [Google Cloud Learn](https://cloud.google.com/learn) + [GCP Docs](https://docs.cloud.google.com/?hl=ja) |
-| **S4 レイクハウス＆AI** | L4 総仕上げ | `INC-401` BigQuery 単発クエリの予算超過<br>`INC-402` Vertex AI RAG の部門横断情報漏洩<br>`INC-403` 総点検：エージェント対応オープンレイクハウス | [GCP Architecture Center](https://docs.cloud.google.com/architecture/?hl=ja) + Vertex AI |
+| **🏛️ CS 基礎諸島** | **Evergreen（不変）** | 全 11 講座：0 と 1・論理ゲート → CPU/メモリ/OS → 微積分・線形代数・離散数学 → データ構造と Big-O → LeetCode 6 思考 → HTTP/API・Git・SQL（ACID） | Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、MIT OCW など世界最高水準の無料一次教材と連携 |
+| **🚀 生成 AI 進化諸島** | **Rolling（自動更新）** | 全 9 講座：ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → テスト＆AI Eval → 10 分実践タスク | 最前線モデルとオープンソース動向に合わせて継続進化 |
+| **🎮 クラウド＆AI 指令室 RPG** | **実践障害対応** | 5 セクター × 15 インシデント（行単位トリアージ → ガードレール構築 → 事前予測＆L4 面接試問） | Google Antigravity・Google Cloud Learn・GCP 公式ドキュメント準拠 |
+| **📡 AI 最前線レーダー** | **自動巡回** | 日付付きのオープンソース AI 動向タイムライン | GitHub Actions が 3 日ごとに一次情報を巡回し、全テスト通過後に自動反映 |
 
 ## オフライン実行とテスト
 
-- **オフライン実行**：ダウンロードして `index.html` をダブルクリックするだけ（ビルド不要・API キー不要・`localStorage` 保存＆JSON バックアップ対応）。
+- **オフライン実行**：ダウンロードして `index.html` をダブルクリック（ビルド不要・API キー不要・`localStorage` 保存＆JSON バックアップ対応）。
 - **ローカルプレビュー**：`python3 -m http.server 8791`
-- **自動テスト（Node.js 18+）**：
-  ```bash
-  node --test tests/*.test.js
-  ```
+- **自動テスト（Node.js 22+）**：`node --test tests/*.test.js`
 
 ## ライセンス
 

@@ -543,7 +543,8 @@
     const p = practiceMod && typeof practiceMod.ensurePractice === 'function'
       ? practiceMod.ensurePractice(state)
       : { completedModules: {} };
-    const allModules = (tracksMod && tracksMod.ALL_MODULES) || [];
+    const localizedTracks = i18n.getLocalizedTracks(lang);
+    const allModules = (localizedTracks && localizedTracks.ALL_MODULES) || [];
     const unlockedModules = allModules.filter((m) => Boolean(p.completedModules[m.id]));
 
     if (allModules.length > 0) {
@@ -554,8 +555,8 @@
           dom.el(
             'div',
             { className: 'sector-head' },
-            dom.el('h2', { className: 'sector-name' }, `第一性原理知識卡（已解鎖 ${unlockedModules.length}/${allModules.length}）`),
-            dom.el('div', { style: 'font-size:12px;color:var(--text-muted)' }, '傳統資工底層 ＋ 生成式 AI 演進')
+            dom.el('h2', { className: 'sector-name' }, tr('bpFpTitle', { done: unlockedModules.length, total: allModules.length })),
+            dom.el('div', { style: 'font-size:12px;color:var(--text-muted)' }, tr('bpFpSub'))
           ),
           dom.el(
             'div',
@@ -569,8 +570,8 @@
                   dom.el(
                     'div',
                     { className: 'ticket-top' },
-                    dom.el('span', { className: 'ticket-id' }, `${mod.id} · 未解鎖`),
-                    dom.el('span', { className: 'level-badge' }, mod.worldId === 'cs-core' ? '資工底層' : 'AI 演進')
+                    dom.el('span', { className: 'ticket-id' }, tr('bpLockedMeta', { id: mod.id })),
+                    dom.el('span', { className: 'level-badge' }, mod.worldId === 'cs-core' ? tr('navCs') : tr('navAi'))
                   ),
                   dom.el('h3', { className: 'ticket-title' }, mod.title),
                   dom.el(
@@ -581,7 +582,7 @@
                       style: 'align-self:flex-start',
                       onClick: () => handlers.onOpenModule(mod.id)
                     },
-                    '前往完成刻意練習 →'
+                    tr('bpFpGo')
                   )
                 );
               }
@@ -592,18 +593,18 @@
                   'div',
                   { className: 'ticket-top' },
                   dom.el('span', { className: 'ticket-id' }, `${mod.id} · ${mod.trackName}`),
-                  dom.el('span', { className: 'grade-pill grade-S' }, '✓ 已掌握')
+                  dom.el('span', { className: 'grade-pill grade-S' }, tr('modCleared'))
                 ),
                 dom.el('h3', { className: 'ticket-title' }, mod.title),
-                dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--status-ok)' }, '第一性原理：'), mod.firstPrinciple),
+                dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--status-ok)' }, tr('reviewRecallPrefix')), mod.firstPrinciple),
                 mod.blueprint
-                  ? dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--accent-primary)' }, '帶走原則：'), mod.blueprint.takeaway)
+                  ? dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--accent-primary)' }, tr('modTakeawayLabel')), mod.blueprint.takeaway)
                   : null,
                 rec.reflection
                   ? dom.el(
                       'div',
                       { style: 'background:var(--bg-code);border:1px solid var(--border-subtle);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text-secondary)' },
-                      dom.el('strong', { style: 'color:var(--accent-primary)' }, '你的反思筆記：'),
+                      dom.el('strong', { style: 'color:var(--accent-primary)' }, tr('bpFpNote')),
                       rec.reflection
                     )
                   : null
@@ -618,7 +619,7 @@
       dom.el(
         'div',
         { className: 'sector-head', style: 'margin-bottom:12px' },
-        dom.el('h2', { className: 'sector-name' }, `雲端代理實戰 RPG 架構藍圖（${clearedCount}/${localizedCatalog.TICKETS.length}）`)
+        dom.el('h2', { className: 'sector-name' }, tr('bpRpgSection', { cleared: clearedCount, total: localizedCatalog.TICKETS.length }))
       )
     );
     container.appendChild(grid);

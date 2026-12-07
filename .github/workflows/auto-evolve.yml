@@ -1,8 +1,8 @@
-name: AI 前沿課程全自動排程演化
+name: Auto-Evolve AI Frontier Radar & Link Health
 
 on:
   schedule:
-    # 前期每 3 天自動巡檢一次開源 AI 來源（UTC 02:00 = 台北時間 10:00）
+    # Run every 3 days at 02:00 UTC
     - cron: '0 2 */3 * *'
   workflow_dispatch:
 
@@ -27,19 +27,19 @@ jobs:
         with:
           node-version: '22'
 
-      - name: 執行 AI 前沿開源來源巡檢與雷達更新
+      - name: Scan primary open-source AI feeds and refresh radar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node tools/auto_evolve.js
 
-      - name: 巡檢全站外部開源教材與雷達連結健康度（防死連結腐化）
+      - name: Audit external open-source curriculum & radar link health
         run: node tools/check_links.js --write-report
 
-      - name: 強制自動化護欄閘門（所有測試必須 100% 通過才允許發布）
+      - name: Enforce automated test gate (100% pass required)
         run: node --test tests/*.test.js
 
-      - name: 通過體檢即自動直推 main（免人工合併）
+      - name: Publish verified updates to main
         run: |
           if git diff --quiet src/data/radar-feed.js docs/link-health-report.json; then
             echo "No new AI frontier or link report updates this cycle."
@@ -48,5 +48,5 @@ jobs:
           git config user.name "context-islands-bot"
           git config user.email "context-islands-bot@users.noreply.github.com"
           git add src/data/radar-feed.js docs/link-health-report.json
-          git commit -m "chore(auto-evolve): 自動更新 AI 前沿雷達與連結健康巡檢 ($(date -u +%Y-%m-%d))"
+          git commit -m "chore(auto-evolve): refresh AI frontier radar and link health ($(date -u +%Y-%m-%d))"
           git push origin HEAD:main

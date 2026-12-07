@@ -1,18 +1,24 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     const uiMod = require('./ui.js');
+    const v3UiMod = require('./v3-ui.js');
     const catalogMod = require('../data/catalog.js');
-    module.exports = factory(uiMod, catalogMod, {});
+    const tracksMod = require('../data/tracks.js');
+    const radarMod = require('../data/radar-feed.js');
+    module.exports = factory(uiMod, v3UiMod, catalogMod, tracksMod, radarMod, {});
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
     const api = factory(
       root.CloudAgentOps.I18N_UI,
+      root.CloudAgentOps.I18N_V3_UI || {},
+      root.CloudAgentOps,
+      root.CloudAgentOps,
       root.CloudAgentOps,
       root.CloudAgentOps.I18N_PACKS || {}
     );
     Object.assign(root.CloudAgentOps, api);
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (uiMod, catalogMod, browserPacks) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (uiMod, v3UiMod, catalogMod, tracksMod, radarMod, browserPacks) {
   'use strict';
 
   const LANG_STORAGE_KEY = 'context_islands_lang_v2';
@@ -91,9 +97,19 @@
 
   function t(lang, key, vars) {
     const code = normalizeLang(lang);
-    const dict = uiMod.UI_STRINGS[code] || uiMod.UI_STRINGS[DEFAULT_LANG];
-    const fallback = uiMod.UI_STRINGS[DEFAULT_LANG];
-    let text = dict[key] !== undefined ? dict[key] : fallback[key];
+    const v3Dict = v3UiMod[code] || {};
+    const v3Fallback = v3UiMod[DEFAULT_LANG] || {};
+    const baseDict = uiMod.UI_STRINGS[code] || uiMod.UI_STRINGS[DEFAULT_LANG];
+    const baseFallback = uiMod.UI_STRINGS[DEFAULT_LANG];
+
+    let text = v3Dict[key] !== undefined
+      ? v3Dict[key]
+      : baseDict[key] !== undefined
+      ? baseDict[key]
+      : v3Fallback[key] !== undefined
+      ? v3Fallback[key]
+      : baseFallback[key];
+
     if (text === undefined) return key;
     if (vars && typeof vars === 'object') {
       for (const [k, v] of Object.entries(vars)) {
@@ -138,6 +154,46 @@
       return {
         ...meta,
         tickets: { ...(browserPacks.jaS012 || {}), ...(browserPacks.jaS34 || {}) }
+      };
+    }
+    return null;
+  }
+
+  function getV3Pack(lang) {
+    const code = normalizeLang(lang);
+    if (code === 'zh-Hant') return null;
+
+    if (typeof module === 'object' && module.exports) {
+      if (code === 'zh-Hans') return require('./v3-zh-hans.js');
+      if (code === 'en') {
+        const cs = require('./v3-en-cs.js');
+        const ai = require('./v3-en-ai.js');
+        return { ...cs, modules: { ...(cs.modules || {}), ...(ai.modules || {}) } };
+      }
+      if (code === 'ja') {
+        const cs = require('./v3-ja-cs.js');
+        const ai = require('./v3-ja-ai.js');
+        return { ...cs, modules: { ...(cs.modules || {}), ...(ai.modules || {}) } };
+      }
+    }
+
+    if (code === 'zh-Hans') return browserPacks.v3ZhHans || null;
+    if (code === 'en') {
+      const cs = browserPacks.v3EnCs;
+      const ai = browserPacks.v3EnAi;
+      if (!cs && !ai) return null;
+      return {
+        ...(cs || {}),
+        modules: { ...((cs && cs.modules) || {}), ...((ai && ai.modules) || {}) }
+      };
+    }
+    if (code === 'ja') {
+      const cs = browserPacks.v3JaCs;
+      const ai = browserPacks.v3JaAi;
+      if (!cs && !ai) return null;
+      return {
+        ...(cs || {}),
+        modules: { ...((cs && cs.modules) || {}), ...((ai && ai.modules) || {}) }
       };
     }
     return null;
@@ -206,12 +262,39 @@
     };
   }
 
+  function mergeModule(base, tr) {
+    if (!tr) return base;
+    return {
+      ...base,
+      trackName: tr.trackName || base.trackName,
+      level: tr.level || base.level,
+      era: tr.era || base.era,
+      title: tr.title || base.title,
+      subtitle: tr.subtitle || base.subtitle,
+      firstPrinciple: tr.firstPrinciple || base.firstPrinciple,
+      analogy: tr.analogy || base.analogy,
+      coreQuestions: tr.coreQuestions || base.coreQuestions,
+      drill: tr.drill
+        ? {
+            ...base.drill,
+            ...tr.drill,
+            options: base.drill.options.map((opt) => {
+              const tOpt = tr.drill.options && tr.drill.options[opt.id];
+              return tOpt ? { ...opt, ...tOpt } : opt;
+            })
+          }
+        : base.drill,
+      blueprint: tr.blueprint ? { ...base.blueprint, ...tr.blueprint } : base.blueprint,
+      openResources: tr.openResources || base.openResources
+    };
+  }
+
   function getLocalizedCatalog(lang) {
     const code = normalizeLang(lang);
     const pack = getPack(code);
     if (!pack) {
       return {
-        lang: DEFAULT_LANG,
+        lang: 'zh-Hant',
         DIMENSIONS: catalogMod.DIMENSIONS,
         SECTORS: catalogMod.SECTORS,
         TICKETS: catalogMod.TICKETS,
@@ -250,6 +333,78 @@
     };
   }
 
+  function getLocalizedTracks(lang) {
+    const code = normalizeLang(lang);
+    const pack = getV3Pack(code);
+    if (!pack) {
+      return {
+        lang: 'zh-Hant',
+        OCTALYSIS_DRIVES: tracksMod.OCTALYSIS_DRIVES,
+        WORLDS: tracksMod.WORLDS,
+        CS_MODULES: tracksMod.CS_MODULES,
+        AI_MODULES: tracksMod.AI_MODULES,
+        ALL_MODULES: tracksMod.ALL_MODULES,
+        getModuleById: tracksMod.getModuleById,
+        getModulesByWorld: tracksMod.getModulesByWorld
+      };
+    }
+
+    const OCTALYSIS_DRIVES = tracksMod.OCTALYSIS_DRIVES.map((d) =>
+      pack.octalysis && pack.octalysis[d.id] ? { ...d, ...pack.octalysis[d.id] } : d
+    );
+    const WORLDS = tracksMod.WORLDS.map((w) =>
+      pack.worlds && pack.worlds[w.id] ? { ...w, ...pack.worlds[w.id] } : w
+    );
+    const CS_MODULES = tracksMod.CS_MODULES.map((m) =>
+      mergeModule(m, pack.modules && pack.modules[m.id])
+    );
+    const AI_MODULES = tracksMod.AI_MODULES.map((m) =>
+      mergeModule(m, pack.modules && pack.modules[m.id])
+    );
+    const ALL_MODULES = [...CS_MODULES, ...AI_MODULES];
+    const byId = Object.fromEntries(ALL_MODULES.map((m) => [m.id, m]));
+
+    return {
+      lang: code,
+      OCTALYSIS_DRIVES,
+      WORLDS,
+      CS_MODULES,
+      AI_MODULES,
+      ALL_MODULES,
+      getModuleById(id) {
+        return byId[id] || null;
+      },
+      getModulesByWorld(worldId) {
+        return worldId === 'cs-core' ? CS_MODULES : AI_MODULES;
+      }
+    };
+  }
+
+  function getLocalizedRadar(lang) {
+    const code = normalizeLang(lang);
+    const pack = getV3Pack(code);
+    if (!pack) {
+      return {
+        lang: 'zh-Hant',
+        EVOLUTION_META: radarMod.EVOLUTION_META,
+        RADAR_ITEMS: radarMod.RADAR_ITEMS
+      };
+    }
+
+    const EVOLUTION_META = pack.evolutionMeta
+      ? { ...radarMod.EVOLUTION_META, ...pack.evolutionMeta }
+      : radarMod.EVOLUTION_META;
+    const RADAR_ITEMS = radarMod.RADAR_ITEMS.map((item) =>
+      pack.radarItems && pack.radarItems[item.id] ? { ...item, ...pack.radarItems[item.id] } : item
+    );
+
+    return {
+      lang: code,
+      EVOLUTION_META,
+      RADAR_ITEMS
+    };
+  }
+
   return {
     LANGUAGES: uiMod.LANGUAGES,
     DEFAULT_LANG,
@@ -259,6 +414,8 @@
     detectInitialLang,
     saveLang,
     t,
-    getLocalizedCatalog
+    getLocalizedCatalog,
+    getLocalizedTracks,
+    getLocalizedRadar
   };
 });

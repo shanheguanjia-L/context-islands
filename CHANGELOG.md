@@ -1,0 +1,25 @@
+# Changelog
+
+## 2026-12-07 — v3.2 English-First Internationalization & Unified 4-Language v3.1 Experience
+- **English as Primary Language**: Promoted English to the default language across the web app, `README.md`, `CHANGELOG.md`, design spec, GitHub Actions workflows, Issue templates, and repository metadata.
+- **First-Visit Language Picker Bar**: Added a prominent one-click language selector bar (`English`, `繁體中文`, `简体中文`, `日本語`) on first entry so visitors can immediately pick their preferred language with full shared progress.
+- **Full 4-Language v3.1 Localization**: Translated all 20 Dual-World lessons (11 CS Core + 9 GenAI Frontier), all 3 interactive sandboxes, the AI Frontier Radar, Octalysis 8 drives, Pomodoro/Snowball telemetry, and Spaced Repetition UI into English, Traditional Chinese, Simplified Chinese (OpenCC), and Japanese.
+- **Restored v3.1 Script Bundles & Hardened i18n Tests**: Fixed `index.html` script loading for all v3.1 modules and expanded `tests/i18n.test.js` to assert zero untranslated CJK characters in English across all 15 RPG missions, 20 Dual-World lessons, Radar items, Sandboxes, and UI dictionaries.
+
+## 2026-12-07 — v3.1 Curriculum Expansion, 3 Interactive Sandboxes, Spaced Repetition & Link Auditor
+- Expanded CS Core to 11 lessons (`CS-009` Discrete Math & Graphs, `CS-010` Databases & SQL ACID, `CS-011` LeetCode 6 Patterns) and GenAI Frontier to 9 lessons (`AI-008` Software Testing & AI Evals, `AI-009` 10-Minute Everyday Workflows).
+- Added 3 zero-code interactive sandboxes (`src/ui/render-sandbox.js`): Binary Switchboard (`CS-001`), Algorithm Race `O(n)` vs. `O(log n)` (`CS-006`), and Context Rot & `/compact` Simulator (`AI-003`).
+- Implemented Ebbinghaus Spaced Repetition (`1 → 3 → 7 → 21 → 60` days) and automated external link auditing (`tools/check_links.js`).
+
+## 2026-12-07 — v3.0 Dual-World Architecture & Zero-Touch Auto-Evolve
+- Split curriculum into **CS Core Islands (Evergreen)** and **GenAI Frontier Islands (Rolling)** while preserving the full 15-mission Cloud & Agent Ops RPG.
+- Added First-Principles breakdown cards, Octalysis 8 Core Drives dashboard, Pomodoro timer (15/25/5 min), Compound Snowball (`1.01^n`), and automated 3-day GitHub Actions evolution (`tools/auto_evolve.js`, `.github/workflows/auto-evolve.yml`).
+
+## 2026-12-07 — v2.1 Four-Language Runtime i18n
+- Added zero-dependency 4-language runtime switching (`en`, `zh-Hant`, `zh-Hans`, `ja`) with shared `localStorage` progress and URL `?lang=` support.
+
+## 2026-12-07 — v2.0 Complete Gameplay Refactor (L0 → L4 War Room RPG)
+- Refactored Context Islands into an interactive SRE Incident Command RPG covering 5 Sectors × 15 progressive missions aligned with Google Antigravity Learn, Google Cloud Learn, and GCP Docs.
+
+## 2026-11-27 — v1.x Initial Release
+- Original 12-week zero-basis Prompt & Context Engineering static course (preserved in Git history).

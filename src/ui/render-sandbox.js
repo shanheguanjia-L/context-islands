@@ -1,34 +1,31 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./dom.js'));
+    module.exports = factory(require('./dom.js'), require('../i18n/index.js'));
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, i18n) {
   'use strict';
 
-  /**
-   * 3 個免寫程式微型互動沙盒（Interactive Labs）：
-   * 1. binary  (CS-001)：二進位開關燈泡實驗室
-   * 2. race    (CS-006)：二分搜尋 vs. 逐一掃描賽跑
-   * 3. context (AI-003)：Context 視窗水位與失憶模擬器
-   */
-
   const CONTEXT_CARDS = [
-    { id: 'rules', label: '公司最新退貨條款全文', tokens: 1200, kind: 'signal', desc: '高價值事實依據' },
-    { id: 'spec', label: '本次任務規格與驗收標準', tokens: 800, kind: 'signal', desc: '核心目標邊界' },
-    { id: 'chatlog', label: '前 60 輪試錯與閒聊紀錄', tokens: 38000, kind: 'noise', desc: '大量過期試錯雜訊' },
-    { id: 'logs', label: '未篩選的 200 份伺服器雜訊日誌', tokens: 52000, kind: 'noise', desc: '淹沒模型注意力' },
-    { id: 'oldpolicy', label: '半年前已廢除的舊規定草稿', tokens: 18000, kind: 'conflict', desc: '與新規衝突引發幻覺' }
+    { id: 'rules', labelKey: 'sbCtxCardRules', descKey: 'sbCtxCardRulesDesc', tokens: 1200, kind: 'signal' },
+    { id: 'spec', labelKey: 'sbCtxCardSpec', descKey: 'sbCtxCardSpecDesc', tokens: 800, kind: 'signal' },
+    { id: 'chatlog', labelKey: 'sbCtxCardChat', descKey: 'sbCtxCardChatDesc', tokens: 38000, kind: 'noise' },
+    { id: 'logs', labelKey: 'sbCtxCardLogs', descKey: 'sbCtxCardLogsDesc', tokens: 52000, kind: 'noise' },
+    { id: 'oldpolicy', labelKey: 'sbCtxCardOld', descKey: 'sbCtxCardOldDesc', tokens: 18000, kind: 'conflict' }
   ];
 
   const RACE_SIZES = [
-    { id: '100', n: 100, label: '100 筆' },
-    { id: '10k', n: 10000, label: '1 萬筆' },
-    { id: '1m', n: 1000000, label: '100 萬筆' },
-    { id: '4b', n: 4000000000, label: '40 億筆' }
+    { id: '100', n: 100, labelKey: 'sbRaceSize100' },
+    { id: '10k', n: 10000, labelKey: 'sbRaceSize10k' },
+    { id: '1m', n: 1000000, labelKey: 'sbRaceSize1m' },
+    { id: '4b', n: 4000000000, labelKey: 'sbRaceSize4b' }
   ];
+
+  function tr(lang, key, vars) {
+    return i18n && typeof i18n.t === 'function' ? i18n.t(lang || 'en', key, vars) : key;
+  }
 
   function createInitialSandboxState() {
     return {
@@ -46,7 +43,7 @@
     return weights.reduce((sum, w, idx) => sum + (bits[idx] ? w : 0), 0);
   }
 
-  function computeAlgoRace(n) {
+  function computeAlgoRace(n, lang) {
     const linearAvg = Math.max(1, Math.round(n / 2));
     const binaryMax = Math.max(1, Math.ceil(Math.log2(n)));
     const speedup = Math.round(linearAvg / binaryMax);
@@ -56,15 +53,15 @@
     while (remain > 1 && step < 7) {
       step += 1;
       remain = Math.ceil(remain / 2);
-      trace.push(`第 ${step} 步 → 砍半剩 ${remain.toLocaleString()} 筆`);
+      trace.push(tr(lang, 'sbRaceStep', { step, remain: remain.toLocaleString() }));
     }
     if (remain > 1) {
-      trace.push(`... 共 ${binaryMax} 步鎖定唯一目標！`);
+      trace.push(tr(lang, 'sbRaceDone', { max: binaryMax }));
     }
     return { n, linearAvg, binaryMax, speedup, trace };
   }
 
-  function computeContextMetrics(selectedIds) {
+  function computeContextMetrics(selectedIds, lang) {
     const set = new Set(selectedIds || []);
     const picked = CONTEXT_CARDS.filter((c) => set.has(c.id));
     const capacity = 100000;
@@ -83,23 +80,23 @@
     const snr = totalTokens > 0 ? Math.round((signalTokens / totalTokens) * 100) : 0;
 
     let accuracy = 20;
-    let verdict = '桌面空空的：AI 看不到規則，只能瞎猜。';
+    let verdictKey = 'sbCtxEmpty';
     let level = 'warn';
     if (signalTokens >= 1200 && noiseTokens === 0) {
       accuracy = 96;
-      verdict = '黃金工作集！高訊噪比、零衝突，模型幾乎能穩定精準作答。';
+      verdictKey = 'sbCtxGolden';
       level = 'ok';
     } else if (totalTokens > capacity) {
       accuracy = 32;
-      verdict = '視窗爆表（Context Overflow）！早期核心規則被截斷，AI 開始嚴重失憶。';
+      verdictKey = 'sbCtxOverflow';
       level = 'danger';
     } else if (hasConflict || snr < 15) {
       accuracy = 48;
-      verdict = '注意力稀釋（Context Rot）！雜訊與舊條款淹沒重點，AI 容易口徑反覆或亂編。';
+      verdictKey = 'sbCtxRot';
       level = 'danger';
     } else if (signalTokens > 0) {
       accuracy = 74;
-      verdict = '可用但偏雜：建議執行 /compact 壓縮無關紀錄，能同時省 Token 又提準確度。';
+      verdictKey = 'sbCtxNoisy';
       level = 'warn';
     }
 
@@ -111,12 +108,12 @@
       fillPct,
       snr,
       accuracy,
-      verdict,
+      verdict: tr(lang, verdictKey),
       level
     };
   }
 
-  function buildBinarySandboxNode(sb, handlers) {
+  function buildBinarySandboxNode(sb, lang, handlers) {
     const weights = [8, 4, 2, 1];
     const bits = sb.binaryBits || [1, 0, 1, 0];
     const value = computeBinaryValue(bits);
@@ -130,14 +127,16 @@
       dom.el(
         'div',
         { className: 'sandbox-head' },
-        dom.el('div', null,
-          dom.el('div', { className: 'sandbox-title' }, '💡 二進位開關燈泡實驗室（CS-001 互動體驗）'),
-          dom.el('div', { className: 'sandbox-sub' }, '點擊下方 4 顆電晶體開關（亮=1、暗=0），親手感受 4 個位元如何拼出 0～15 所有數字')
+        dom.el(
+          'div',
+          null,
+          dom.el('div', { className: 'sandbox-title' }, tr(lang, 'sbBinTitle')),
+          dom.el('div', { className: 'sandbox-sub' }, tr(lang, 'sbBinSub'))
         ),
         dom.el(
           'div',
           { className: `sandbox-target${hit ? ' hit' : ''}` },
-          hit ? `🎯 命中目標 ${sb.binaryTarget}！` : `🎯 挑戰：請撥出數字 ${sb.binaryTarget}`
+          hit ? tr(lang, 'sbBinHit', { target: sb.binaryTarget }) : tr(lang, 'sbBinGoal', { target: sb.binaryTarget })
         )
       ),
       dom.el(
@@ -161,9 +160,9 @@
       dom.el(
         'div',
         { className: 'sandbox-readout' },
-        dom.el('span', { className: 'readout-chip' }, `二進位：${binStr}`),
-        dom.el('span', { className: 'readout-chip strong' }, `十進位：${value}`),
-        dom.el('span', { className: 'readout-chip' }, `十六進位：${hexStr}`),
+        dom.el('span', { className: 'readout-chip' }, tr(lang, 'sbBinReadBin', { val: binStr })),
+        dom.el('span', { className: 'readout-chip strong' }, tr(lang, 'sbBinReadDec', { val: value })),
+        dom.el('span', { className: 'readout-chip' }, tr(lang, 'sbBinReadHex', { val: hexStr })),
         dom.el(
           'button',
           {
@@ -171,15 +170,15 @@
             className: 'btn btn-ghost btn-sm',
             onClick: handlers.onNextBinaryTarget
           },
-          '🎲 換一個目標數字'
+          tr(lang, 'sbBinNext')
         )
       )
     );
   }
 
-  function buildAlgoRaceNode(sb, handlers) {
+  function buildAlgoRaceNode(sb, lang, handlers) {
     const sizeObj = RACE_SIZES.find((r) => r.id === sb.raceSizeId) || RACE_SIZES[2];
-    const res = computeAlgoRace(sizeObj.n);
+    const res = computeAlgoRace(sizeObj.n, lang);
     const binBarPct = Math.max(2, Math.min(100, Math.round((res.binaryMax / Math.max(1, res.linearAvg)) * 100)));
 
     return dom.el(
@@ -188,11 +187,13 @@
       dom.el(
         'div',
         { className: 'sandbox-head' },
-        dom.el('div', null,
-          dom.el('div', { className: 'sandbox-title' }, '🏁 演算法賽跑：逐一掃描 O(n) vs. 二分搜尋 O(log n)（CS-006）'),
-          dom.el('div', { className: 'sandbox-sub' }, '切換資料規模，親眼看「資料放大 100 萬倍時，好演算法快了多少倍」')
+        dom.el(
+          'div',
+          null,
+          dom.el('div', { className: 'sandbox-title' }, tr(lang, 'sbRaceTitle')),
+          dom.el('div', { className: 'sandbox-sub' }, tr(lang, 'sbRaceSub'))
         ),
-        dom.el('span', { className: 'sandbox-target hit' }, `⚡ 二分搜尋快了 ${res.speedup.toLocaleString()} 倍`)
+        dom.el('span', { className: 'sandbox-target hit' }, tr(lang, 'sbRaceSpeedup', { x: res.speedup.toLocaleString() }))
       ),
       dom.el(
         'div',
@@ -205,7 +206,7 @@
               className: `btn btn-sm${sz.id === sizeObj.id ? ' btn-primary' : ' btn-ghost'}`,
               onClick: () => handlers.onSelectRaceSize(sz.id)
             },
-            sz.label
+            tr(lang, sz.labelKey)
           )
         )
       ),
@@ -215,13 +216,13 @@
         dom.el(
           'div',
           { className: 'race-row' },
-          dom.el('div', { className: 'race-label' }, `🐢 逐一掃描 O(n) 平均需檢查：${res.linearAvg.toLocaleString()} 次`),
+          dom.el('div', { className: 'race-label' }, tr(lang, 'sbRaceLinear', { val: res.linearAvg.toLocaleString() })),
           dom.el('div', { className: 'dim-bar' }, dom.el('div', { className: 'dim-fill race-slow', style: 'width:100%' }))
         ),
         dom.el(
           'div',
           { className: 'race-row' },
-          dom.el('div', { className: 'race-label' }, `🚀 二分搜尋 O(log₂ n) 最多只需：${res.binaryMax} 次`),
+          dom.el('div', { className: 'race-label' }, tr(lang, 'sbRaceBinary', { val: res.binaryMax })),
           dom.el('div', { className: 'dim-bar' }, dom.el('div', { className: 'dim-fill race-fast', style: `width:${binBarPct}%` }))
         )
       ),
@@ -233,9 +234,9 @@
     );
   }
 
-  function buildContextRotNode(sb, handlers) {
+  function buildContextRotNode(sb, lang, handlers) {
     const selectedSet = new Set(sb.contextSelected || []);
-    const m = computeContextMetrics(sb.contextSelected);
+    const m = computeContextMetrics(sb.contextSelected, lang);
 
     return dom.el(
       'div',
@@ -243,9 +244,11 @@
       dom.el(
         'div',
         { className: 'sandbox-head' },
-        dom.el('div', null,
-          dom.el('div', { className: 'sandbox-title' }, '🧪 Context 視窗水位與失憶模擬器（AI-003 互動體驗）'),
-          dom.el('div', { className: 'sandbox-sub' }, '勾選要擺上 AI 書桌的文件，觀察塞入太多雜訊時「訊噪比」與「回答準確度」怎麼雪崩')
+        dom.el(
+          'div',
+          null,
+          dom.el('div', { className: 'sandbox-title' }, tr(lang, 'sbCtxTitle')),
+          dom.el('div', { className: 'sandbox-sub' }, tr(lang, 'sbCtxSub'))
         ),
         dom.el(
           'button',
@@ -254,7 +257,7 @@
             className: 'btn btn-primary btn-sm',
             onClick: handlers.onCompactContextSandbox
           },
-          '🧹 執行 /compact 清雜訊'
+          tr(lang, 'sbCtxCompact')
         )
       ),
       dom.el(
@@ -272,10 +275,10 @@
             dom.el(
               'div',
               { className: 'ctx-card-top' },
-              dom.el('strong', null, `${active ? '☑' : '☐'} ${card.label}`),
+              dom.el('strong', null, `${active ? '☑' : '☐'} ${tr(lang, card.labelKey)}`),
               dom.el('span', { className: 'ctx-tok' }, `${(card.tokens / 1000).toFixed(1)}k tok`)
             ),
-            dom.el('div', { className: 'ctx-card-desc' }, card.desc)
+            dom.el('div', { className: 'ctx-card-desc' }, tr(lang, card.descKey))
           );
         })
       ),
@@ -285,39 +288,39 @@
         dom.el(
           'div',
           { className: 'sandbox-readout', style: 'margin-bottom:6px' },
-          dom.el('span', { className: 'readout-chip' }, `視窗水位：${(m.totalTokens / 1000).toFixed(1)}k / 100k (${m.fillPct}%)`),
-          dom.el('span', { className: 'readout-chip' }, `訊噪比：${m.snr}%`),
-          dom.el('span', { className: 'readout-chip strong' }, `預估回答準確度：${m.accuracy}%`)
+          dom.el('span', { className: 'readout-chip' }, tr(lang, 'sbCtxFill', { pct: m.fillPct, tokens: `${(m.totalTokens / 1000).toFixed(1)}k` })),
+          dom.el('span', { className: 'readout-chip' }, tr(lang, 'sbCtxSnr', { snr: m.snr })),
+          dom.el('span', { className: 'readout-chip strong' }, tr(lang, 'sbCtxAcc', { acc: m.accuracy }))
         ),
         dom.el('div', { style: 'font-size:13px' }, m.verdict)
       )
     );
   }
 
-  function renderSandboxForModule(moduleId, sb, handlers) {
-    if (moduleId === 'CS-001') return buildBinarySandboxNode(sb, handlers);
-    if (moduleId === 'CS-006') return buildAlgoRaceNode(sb, handlers);
-    if (moduleId === 'AI-003') return buildContextRotNode(sb, handlers);
+  function renderSandboxForModule(moduleId, sb, lang, handlers) {
+    if (moduleId === 'CS-001') return buildBinarySandboxNode(sb, lang, handlers);
+    if (moduleId === 'CS-006') return buildAlgoRaceNode(sb, lang, handlers);
+    if (moduleId === 'AI-003') return buildContextRotNode(sb, lang, handlers);
     return null;
   }
 
-  function renderHubSandboxSection(sb, handlers) {
+  function renderHubSandboxSection(sb, lang, handlers) {
     const active = sb.activeTab || 'binary';
     const tabs = [
-      { id: 'binary', label: '💡 二進位開關（CS-001）' },
-      { id: 'race', label: '🏁 演算法賽跑（CS-006）' },
-      { id: 'context', label: '🧪 Context 失憶模擬（AI-003）' }
+      { id: 'binary', label: tr(lang, 'sbTabBinary') },
+      { id: 'race', label: tr(lang, 'sbTabRace') },
+      { id: 'context', label: tr(lang, 'sbTabContext') }
     ];
 
     let bodyNode = null;
-    if (active === 'race') bodyNode = buildAlgoRaceNode(sb, handlers);
-    else if (active === 'context') bodyNode = buildContextRotNode(sb, handlers);
-    else bodyNode = buildBinarySandboxNode(sb, handlers);
+    if (active === 'race') bodyNode = buildAlgoRaceNode(sb, lang, handlers);
+    else if (active === 'context') bodyNode = buildContextRotNode(sb, lang, handlers);
+    else bodyNode = buildBinarySandboxNode(sb, lang, handlers);
 
     return dom.el(
       'section',
       { className: 'card sandbox-card' },
-      dom.el('div', { className: 'hero-kicker' }, 'INTERACTIVE PLAYGROUND · 免寫程式微型互動沙盒'),
+      dom.el('div', { className: 'hero-kicker' }, tr(lang, 'sbHubKicker')),
       dom.el(
         'div',
         { className: 'topic-filter-row', style: 'margin-top:6px;margin-bottom:12px' },

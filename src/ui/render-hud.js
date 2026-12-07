@@ -41,7 +41,7 @@
     const clearedCount = Object.keys(state.completed || {}).length;
     const totalModules = tracksMod && Array.isArray(tracksMod.ALL_MODULES) ? tracksMod.ALL_MODULES.length : 0;
     const snowball = practiceMod && typeof practiceMod.computeSnowball === 'function'
-      ? practiceMod.computeSnowball(state)
+      ? practiceMod.computeSnowball(state, lang)
       : { multiplier: 1, streakDays: 0, modulesCleared: 0 };
 
     const fileInput = dom.el('input', {
@@ -95,7 +95,7 @@
         { className: 'hud-metrics' },
         dom.el(
           'div',
-          { className: 'snowball-pill', title: '複利雪球與連續刻意練習天數' },
+          { className: 'snowball-pill', title: tr('snowballTooltip') },
           dom.el('span', { className: 'snowball-pill-val' }, `❄️ x${snowball.multiplier.toFixed(2)}`),
           dom.el('span', { className: 'snowball-pill-meta' }, `🔥 ${snowball.streakDays}d`)
         ),

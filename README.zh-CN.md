@@ -1,0 +1,29 @@
+# 脉络群岛 3.0：非营利开源共学基地（传统计科底层 × 生成式 AI 自动演进）
+
+[English](README.md) · [繁體中文](README.zh-TW.md) · **简体中文** · [日本語](README.ja.md)
+
+一套**零安装、打开浏览器就能玩、非营利且可全自动持续更新**的四语系游戏化学习平台（支持 English、繁體中文、简体中文、日本語，进入即可一键选择语言、四语进度完全共享）：结合 **第一性原理（First Principles）**、**八角框架（Octalysis）**、**番茄钟（Pomodoro）**、**复利滚雪球（Compound Snowball）** 与 **刻意练习（Deliberate Practice）**，让零基础学习者也能每天花 15 分钟无痛起步、学以致用。
+
+- **在线直接玩（简体中文）**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hans>
+- **English (Default)**：<https://shanheguanjia-l.github.io/context-islands/>
+- **繁體中文**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hant>
+- **日本語**：<https://shanheguanjia-l.github.io/context-islands/?lang=ja>
+
+## 双世界混合架构：底层固化 × AI 全自动迭代
+
+| 世界 | 生命周期 | 内容范围 | 更新策略 |
+| :--- | :--- | :--- | :--- |
+| **🏛️ 传统计科底层群岛** | **Evergreen（固化）** | 11 堂课：0 与 1／逻辑门 → CPU/内存/OS → 微积分／线性代数／离散数学 → 数据结构与算法（Big-O）→ LeetCode 6 大思维 → 编程思维、HTTP/API、Git 与 SQL（ACID） | 底层逻辑数十年不变，串联 Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、Hello Algo、MIT OCW 等免费开源教材 |
+| **🚀 生成式 AI 演进群岛** | **Rolling（持续迭代）** | 9 堂课：ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → 软件测试与 AI Eval → 10 分钟生活落地任务 | 随前沿模型与开源生态持续自动迭代 |
+| **🎮 云端代理指挥中心 RPG** | **实战值班室** | 5 大战区 × 15 张 L0→L4 真实事故工单（逐行找茬 → 护栏组装 → 先预测再上线＋追问验收） | 对齐 Google Antigravity、Google Cloud Learn 与 GCP 官方技术文档 |
+| **📡 AI 前沿雷达站** | **全自动定时** | 标注时间点的开源 AI 演进时间轴 | 由 GitHub Actions 每 3 天自动巡检开源来源、通过全站测试后直推 `main` |
+
+## 离线游玩与本地测试
+
+- **直接离线开玩**：下载项目后双击打开 `index.html`（零依赖、免 API Key、进度存于 `localStorage` 并支持 JSON 导入导出）。
+- **本地预览**：`python3 -m http.server 8791`
+- **运行完整测试（Node.js 22+）**：`node --test tests/*.test.js`
+
+## 授权
+
+本项目采用 [知识共享署名-相同方式共享 4.0 国际（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 许可协议，全文见 [LICENSE](LICENSE)。

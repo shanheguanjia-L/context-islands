@@ -1,4 +1,4 @@
-name: 課程體檢
+name: 遊戲引擎與題庫測試
 on:
   push:
     branches: [main]
@@ -7,16 +7,11 @@ on:
 permissions:
   contents: read
 jobs:
-  check:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: pip install OpenCC==1.4.2   # 跟產生簡體版時用的同一版，轉出來才會一模一樣
-      - run: python3 tools/check.py
-      - run: python3 -m unittest discover -s tests
+      - run: node --test tests/*.test.js

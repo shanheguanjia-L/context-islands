@@ -16,6 +16,7 @@ const path = require('node:path');
 const tracks = require('../src/data/tracks.js');
 const radar = require('../src/data/radar-feed.js');
 const catalog = require('../src/data/catalog.js');
+const i18n = require('../src/i18n/index.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.json');
@@ -52,6 +53,24 @@ function collectAllUrls() {
     }
   }
 
+  for (const lang of ['en', 'ja', 'zh-Hans']) {
+    const locTracks = i18n.getLocalizedTracks(lang);
+    for (const mod of locTracks.ALL_MODULES || []) {
+      for (const res of mod.openResources || []) {
+        add(res.url, `module:${mod.id}:${lang}`);
+      }
+    }
+    const locCatalog = i18n.getLocalizedCatalog(lang);
+    for (const src of locCatalog.OFFICIAL_SOURCES || []) {
+      add(src.url, `official:${src.id}:${lang}`);
+    }
+    for (const tk of locCatalog.TICKETS || []) {
+      for (const ref of (tk.blueprint && tk.blueprint.references) || []) {
+        add(ref.url, `ticket:${tk.id}:${lang}`);
+      }
+    }
+  }
+
   if (fs.existsSync(SOURCES_PATH)) {
     const cfg = JSON.parse(fs.readFileSync(SOURCES_PATH, 'utf8'));
     for (const s of cfg.sources || []) {
@@ -70,6 +89,20 @@ function classifyHttpStatus(statusCode) {
   return 'warn';
 }
 
+function isSuspiciousRedirect(originalUrl, finalUrl) {
+  if (!finalUrl || finalUrl === originalUrl) return false;
+  try {
+    const a = new URL(originalUrl);
+    const b = new URL(finalUrl);
+    // Flag locale downgrade (e.g., /ja -> /en) or non-root article path collapsing into /news/ or root /
+    if (/^\/ja(\/|$)/.test(a.pathname) && /^\/en(\/|$)/.test(b.pathname)) return true;
+    if (a.pathname.length > 1 && ((b.pathname === '/' && !b.search) || b.pathname === '/news/')) return true;
+  } catch (_err) {
+    return false;
+  }
+  return false;
+}
+
 async function probeUrl(url, timeoutMs = 8000) {
   const headers = {
     'User-Agent': 'Mozilla/5.0 (compatible; context-islands-link-checker/3.1)'
@@ -80,11 +113,15 @@ async function probeUrl(url, timeoutMs = 8000) {
     try {
       const res = await fetch(url, { method, redirect: 'follow', headers, signal: controller.signal });
       clearTimeout(timer);
-      const kind = classifyHttpStatus(res.status);
+      let kind = classifyHttpStatus(res.status);
       if (method === 'HEAD' && (res.status === 405 || res.status === 403 || res.status === 404)) {
         continue;
       }
-      return { url, status: res.status, kind };
+      const redirected = Boolean(res.url && res.url !== url);
+      if (kind === 'ok' && isSuspiciousRedirect(url, res.url)) {
+        kind = 'warn';
+      }
+      return { url, finalUrl: res.url || url, redirected, status: res.status, kind };
     } catch (err) {
       clearTimeout(timer);
       if (method === 'GET') {
@@ -99,6 +136,7 @@ async function runCli() {
   const args = new Set(process.argv.slice(2));
   const dryRun = args.has('--dry-run');
   const writeReport = args.has('--write-report');
+  const strict = args.has('--strict');
   const urls = collectAllUrls();
 
   if (dryRun) {
@@ -141,6 +179,10 @@ async function runCli() {
     fs.writeFileSync(REPORT_PATH, JSON.stringify(summary, null, 2) + '\n', 'utf8');
     console.log(`[LINK-CHECK] 已輸出健康報表至 ${REPORT_PATH}`);
   }
+
+  if (strict && (summary.broken > 0 || summary.warn > 0)) {
+    throw new Error(`連結巡檢未通過：broken=${summary.broken}, warn=${summary.warn}`);
+  }
 }
 
 if (require.main === module) {
@@ -152,5 +194,6 @@ if (require.main === module) {
 
 module.exports = {
   collectAllUrls,
-  classifyHttpStatus
+  classifyHttpStatus,
+  isSuspiciousRedirect
 };

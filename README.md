@@ -16,25 +16,25 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
 | **🏛️ CS Core Islands** | **Evergreen** | 11 lessons: 0s & 1s / Logic Gates → CPU, RAM & OS → Calculus, Linear Algebra & Discrete Math → Data Structures & Big-O → LeetCode 6 Patterns → HTTP/API, Git & SQL (ACID) | Timeless fundamentals curated once and paired with Harvard CS50, Nand2Tetris, 3Blue1Brown, VisuAlgo, MIT OCW, CMU & NeetCode |
 | **🚀 GenAI Frontier Islands** | **Rolling** | 9 lessons: ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → Software Testing & AI Evals → 10-Minute Everyday Workflows | Continuously iterated alongside frontier models (Gemini 4, Claude, GPT) and open-source agent ecosystems |
 | **🎮 Cloud & Agent Ops RPG** | **Hands-On Lab** | 5 Sectors × 15 real-world L0→L4 incident missions (line-by-line code/config triage → guardrail pipeline assembly → pre-deploy edge-case prediction + L4 interview defense) | Aligned with [Google Antigravity Learn](https://antigravity.google/docs/learn/), [Google Cloud Learn](https://cloud.google.com/learn), and [GCP Docs](https://docs.cloud.google.com/) |
-| **📡 AI Frontier Radar** | **Auto-Scheduled** | Timestamped (`publishedAt`) open-source AI timeline across Prompt, Context, Harness, MCP, Skills, Agents, and Models | Refreshed every 3 days via GitHub Actions, validated by full unit test gates before publishing to `main` |
+| **📡 AI Frontier Radar** | **Verified Feed** | Timestamped (`publishedAt`) open-source AI timeline across Prompt, Context, Harness, MCP, Skills, Agents, and Models | Curated from primary open-source feeds and validated by full unit test & link health gates |
 
 ## Built-In Learning Psychology & Interactive Labs
 
-1. **First Principles**: Every lesson starts with one irreducible truth + a zero-jargon everyday analogy instead of rote syntax memorization.
-2. **Octalysis 8 Core Drives**: Live dashboard tracking all 8 motivation drives (Epic Meaning, Accomplishment, Empowerment, Ownership, Social Influence, Scarcity, Curiosity, Loss Avoidance).
-3. **Built-In Pomodoro Timer**: 15-minute starter sprints (low activation friction), 25-minute deep focus, and 5-minute breaks that automatically compound your focus streak.
-4. **Compound Snowball (`1.01^n`)**: Visualizes daily 1% compounding with 30 / 90 / 365-day projections.
-5. **Deliberate Practice + Spaced Repetition**: Recommends exactly 1 CS Core lesson + 1 GenAI lesson per day, paired with Ebbinghaus forgetting-curve reviews (`1 → 3 → 7 → 21 → 60` days).
+1. **First Principles** (Aristotle): Every lesson starts with one irreducible truth + a zero-jargon everyday analogy instead of rote syntax memorization.
+2. **Octalysis 8 Core Drives** (Yu-kai Chou, *Actionable Gamification*): Live dashboard tracking all 8 motivation drives (Epic Meaning, Accomplishment, Empowerment, Ownership, Social Influence, Scarcity, Curiosity, Loss Avoidance).
+3. **Built-In Pomodoro Timer** (Francesco Cirillo): 15-minute starter sprints (project adaptation for low activation friction), classic 25-minute deep focus, and 5-minute breaks that automatically compound your focus streak.
+4. **Compound Snowball (`1.01^n`)** (popularized by James Clear, *Atomic Habits*): Shows 30 / 90 / 365-day compounding benchmarks alongside a live activity-weighted multiplier (`1.01^units`).
+5. **Deliberate Practice** (K. Anders Ericsson) **+ Spaced Repetition**: Recommends focused CS Core + GenAI drills paired with a practical `1 → 3 → 7 → 21 → 60`-day review schedule (inspired by Ebbinghaus's forgetting curve and modern spaced-repetition systems).
 6. **3 Zero-Code Interactive Sandboxes**:
    - 💡 **Binary Switchboard Lab (`CS-001`)**: Toggle 4 transistor switches to feel how bits encode numbers.
    - 🏁 **Algorithm Race (`CS-006`)**: Scale datasets up to 4 billion rows and race Linear Scan `O(n)` vs. Binary Search `O(log n)`.
    - 🧪 **Context Rot & `/compact` Simulator (`AI-003`)**: Add/remove desk documents to see Signal-to-Noise Ratio and accuracy drop—and recover with `/compact`.
 
-## Zero-Touch Auto-Evolve Pipeline
+## Radar Feed & Verification Pipeline
 
-- **Workflow**: [.github/workflows/auto-evolve.yml](.github/workflows/auto-evolve.yml) (runs every 3 days + manual `workflow_dispatch`)
-- **Primary Sources**: [src/data/sources.json](src/data/sources.json) (Anthropic Engineering, MCP Spec, Anthropic Skills, Google Gemini SDK, OpenAI Agents SDK, Hugging Face Blog, Simon Willison)
-- **Automated Harness Gate**: [tools/auto_evolve.js](tools/auto_evolve.js) fetches, classifies, deduplicates, and writes [src/data/radar-feed.js](src/data/radar-feed.js); [tools/check_links.js](tools/check_links.js) audits external link health; and **`node --test tests/*.test.js` must pass 100%** before committing to `main`.
+- **Workflow**: [.github/workflows/auto-evolve.yml](.github/workflows/auto-evolve.yml) (manual `workflow_dispatch` read-only feed & link health audit)
+- **Feed Sources**: [src/data/sources.json](src/data/sources.json) — 6 official sources (MCP Spec, Anthropic Skills, Google Gemini SDK, OpenAI Agents SDK, Hugging Face Blog, Simon Willison) + 1 community RSS mirror (`Olshansk/rss-feeds` for Anthropic Engineering)
+- **Automated Harness Gate**: [tools/auto_evolve.js](tools/auto_evolve.js) fetches, classifies, deduplicates, and validates [src/data/radar-feed.js](src/data/radar-feed.js); [tools/check_links.js](tools/check_links.js) audits external link health; and **`node --test tests/*.test.js` must pass 100%** before any local commit.
 
 ## Play Offline & Local Development
 
@@ -51,12 +51,18 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
   ```bash
   node tools/auto_evolve.js --dry-run
   ```
+- **Local Preflight Gate (Tests + Link Health + Secret Scan)**:
+  ```bash
+  node tools/auto_publish.js             # run zh-Hans sync, unit tests, link audit & secret scan (read-only preview)
+  node tools/auto_publish.js --commit    # create a local commit after all gates pass (never pushes automatically)
+  ```
 
 ## Documentation
 
+- [SOURCES.md](SOURCES.md) — Complete provenance, original theorist/paper attributions, verified dates, and feed trust tiers
 - [CHANGELOG.md](CHANGELOG.md) — Release history (v1.x through v3.2)
 - [docs/design-spec.md](docs/design-spec.md) — System architecture, curriculum structure, and verification spec
 
 ## License
 
-All curriculum content and source code are licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for full terms.
+All curriculum content, source code, and original project icons (`icons/favicon.svg`, `icons/favicon-32.png`, `icons/apple-touch-icon.png`) are licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for full terms.

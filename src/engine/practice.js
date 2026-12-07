@@ -3,12 +3,13 @@
     const tracksMod = require('../data/tracks.js');
     const radarMod = require('../data/radar-feed.js');
     const i18nMod = require('../i18n/index.js');
-    module.exports = factory(tracksMod, radarMod, i18nMod);
+    const recommenderMod = require('./recommender.js');
+    module.exports = factory(tracksMod, radarMod, i18nMod, recommenderMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (tracksMod, radarMod, i18nMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (tracksMod, radarMod, i18nMod, recommenderMod) {
   'use strict';
 
   const POMODORO_PRESETS = Object.freeze([
@@ -55,7 +56,10 @@
       longestStreak: 0,
       lastPracticeDate: '',
       practiceDates: [],
-      radarReadIds: []
+      radarReadIds: [],
+      profile: recommenderMod && typeof recommenderMod.createDefaultProfile === 'function'
+        ? recommenderMod.createDefaultProfile()
+        : null
     };
   }
 
@@ -69,7 +73,10 @@
       longestStreak: Number.isFinite(p.longestStreak) && p.longestStreak >= 0 ? Math.floor(p.longestStreak) : 0,
       lastPracticeDate: typeof p.lastPracticeDate === 'string' ? p.lastPracticeDate : '',
       practiceDates: Array.isArray(p.practiceDates) ? p.practiceDates.filter((d) => typeof d === 'string').slice(-90) : [],
-      radarReadIds: Array.isArray(p.radarReadIds) ? Array.from(new Set(p.radarReadIds.filter((id) => typeof id === 'string'))) : []
+      radarReadIds: Array.isArray(p.radarReadIds) ? Array.from(new Set(p.radarReadIds.filter((id) => typeof id === 'string'))) : [],
+      profile: recommenderMod && typeof recommenderMod.sanitizeProfile === 'function'
+        ? recommenderMod.sanitizeProfile(p.profile)
+        : (p.profile && typeof p.profile === 'object' ? { ...p.profile } : null)
     };
   }
 
@@ -150,7 +157,7 @@
             completedAt: existing ? existing.completedAt : nowIso,
             lastPracticedAt: nowIso,
             attempts: existing ? (existing.attempts || 1) + 1 : 1,
-            reflection: cleanNote || (existing ? existing.reflection : ''),
+            reflection: typeof reflectionText === 'string' ? cleanNote : (existing ? existing.reflection : ''),
             reviewStage: nextStage,
             reviewCount: existing ? (existing.reviewCount || 0) + 1 : 0,
             nextReviewAt: addDays(today, intervalDays)

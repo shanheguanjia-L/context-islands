@@ -8,3 +8,6 @@ __pycache__/
 
 # 演化引擎的帳本與報表（只在本機）
 .evolve/
+
+# Google Stitch 視覺風格比稿草圖（只在本機）
+docs/stitch-gallery/

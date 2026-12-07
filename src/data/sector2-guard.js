@@ -233,8 +233,8 @@
         ]
       },
       triage: {
-        prompt: '檢視下方代理安全設定 JSON，點選最致命的 3 行錯誤配置，並選出正確的防禦強化方案。',
-        fileName: '.antigravity/security-policy.json',
+        prompt: '檢視下方簡化概念示意的代理安全設定 JSON（實際 Antigravity 以 `agy --sandbox` / `"enableTerminalSandbox": true`、Permissions 與 Lifecycle Hooks 設定），點選最致命的 3 行錯誤配置，並選出正確的防禦強化方案。',
+        fileName: 'config/agent-security-policy.example.json',
         language: 'json',
         lines: [
           '{',
@@ -347,7 +347,7 @@
             label: '若白名單允許存取公開 GitHub／Slack Webhook，攻擊者可將專案程式碼塞進 URL 參數或 Issue 留言外帶（Data Exfiltration）',
             correct: true,
             delta: { sla: 0, budget: 0, security: 0 },
-            explanation: '非常敏銳！這叫「利用合法白名單通道外帶資料」，因此讀取外部不受信任內容時，同時不應掛載對外發文／發信的寫入工具（Lethal Trifecta）。'
+            explanation: '非常敏銳！這叫「利用合法白名單通道外帶資料」，因此讀取外部不受信任內容時，同時不應掛載對外發文／發信的寫入工具（即 Simon Willison 於 2025 年提出的「致命三角 Lethal Trifecta」）。'
           },
           {
             id: 'b2',

@@ -708,7 +708,7 @@
         ]
       },
       triage: {
-        prompt: '以下の CLI エージェント起動スクリプトを確認し、コンテキスト爆発とノイズ汚染を引き起こす 2 行を選び、最適な修正方法を選択してください。',
+        prompt: '以下の学習用 CLI エージェント起動ラッパースクリプト（概念説明用の簡略構文であり、特定 CLI の実在フラグ仕様ではありません）を確認し、コンテキスト爆発とノイズ汚染を引き起こす 2 行を選び、最適な修正方法を選択してください。',
         fileName: 'scripts/run-debug-session.sh',
         language: 'bash',
         lines: [
@@ -1214,8 +1214,8 @@
         ]
       },
       triage: {
-        prompt: '以下のエージェントセキュリティポリシー JSON を確認し、最も致命的な 3 行の設定不備を選択したうえで、正しい防御強化案を選んでください。',
-        fileName: '.antigravity/security-policy.json',
+        prompt: '以下の簡略化された概念モデル用エージェントセキュリティポリシー JSON（実際の Antigravity では `agy --sandbox` / `"enableTerminalSandbox": true`、Permissions、Lifecycle Hooks で設定）を確認し、最も致命的な 3 行の設定不備を選択したうえで、正しい防御強化案を選んでください。',
+        fileName: 'config/agent-security-policy.example.json',
         language: 'json',
         lines: [
           '{',

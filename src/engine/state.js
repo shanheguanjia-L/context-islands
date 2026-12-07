@@ -1,12 +1,13 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     const i18nMod = require('../i18n/index.js');
-    module.exports = factory(i18nMod);
+    const recommenderMod = require('./recommender.js');
+    module.exports = factory(i18nMod, recommenderMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (i18nMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (i18nMod, recommenderMod) {
   'use strict';
 
   const STATE_VERSION = 1;
@@ -88,7 +89,18 @@
         longestStreak: 0,
         lastPracticeDate: '',
         practiceDates: [],
-        radarReadIds: []
+        radarReadIds: [],
+        profile: recommenderMod && typeof recommenderMod.createDefaultProfile === 'function'
+          ? recommenderMod.createDefaultProfile()
+          : {
+              completed: false,
+              dismissed: false,
+              background: 'non-cs',
+              goal: 'hands-on-rpg',
+              style: 'top-down',
+              dailyMinutes: '15',
+              updatedAt: ''
+            }
       }
     };
   }

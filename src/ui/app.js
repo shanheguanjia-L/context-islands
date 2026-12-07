@@ -23,13 +23,17 @@
       : null;
 
     let draft = createEmptyDraft();
-    let moduleDraft = { selectedOptionId: null, reflection: '', feedback: null };
+    let moduleDraft = { selectedOptionId: null, reflection: null, feedback: null };
     let sandboxState = ops.createInitialSandboxState();
     let activeRadarTopic = 'all';
+    const initialProfile = ops.getProfileFromState(state);
+    let onboardingOpen = ops.shouldShowOnboarding(state);
+    let onboardingDraft = { ...initialProfile };
+    const initialPomoMinutes = initialProfile.dailyMinutes === '25' ? 25 : 15;
     let pomodoro = {
-      presetId: 'quick',
-      minutes: 15,
-      remainingSeconds: 15 * 60,
+      presetId: initialPomoMinutes === 25 ? 'classic' : 'quick',
+      minutes: initialPomoMinutes,
+      remainingSeconds: initialPomoMinutes * 60,
       running: false,
       timerId: null
     };
@@ -133,6 +137,67 @@
         clearToast();
         commitState(ops.navigateView(state, view));
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      onOpenOnboarding() {
+        onboardingDraft = { ...ops.getProfileFromState(state) };
+        onboardingOpen = true;
+        if (state.activeView !== 'board') {
+          commitState(ops.navigateView(state, 'board'));
+        } else {
+          render();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      onSelectOnboardingOption(field, value) {
+        onboardingDraft = { ...onboardingDraft, [field]: value };
+        render();
+      },
+
+      onSubmitOnboarding() {
+        const next = ops.saveOnboardingProfile(state, onboardingDraft);
+        onboardingOpen = false;
+        const targetPreset = onboardingDraft.dailyMinutes === '25' ? 'classic' : 'quick';
+        const preset = ops.POMODORO_PRESETS.find((pr) => pr.id === targetPreset) || ops.POMODORO_PRESETS[0];
+        if (!pomodoro.running) {
+          pomodoro.presetId = preset.id;
+          pomodoro.minutes = preset.minutes;
+          pomodoro.remainingSeconds = preset.minutes * 60;
+        }
+        showToast(ops.t(lang, 'obToastSaved'), false);
+        commitState(next);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      onDismissOnboarding() {
+        onboardingOpen = false;
+        commitState(ops.dismissOnboardingProfile(state));
+      },
+
+      onLaunchRecommendedStep(step) {
+        if (!step) return;
+        if (step.kind === 'module') {
+          handlers.onOpenModule(step.id);
+          return;
+        }
+        if (step.kind === 'ticket') {
+          const ticket = localizedCatalog.getTicketById(step.id);
+          if (!ticket) return;
+          let workingState = state;
+          if (!ops.isTicketUnlocked(workingState, ticket, localizedCatalog.TICKETS)) {
+            workingState = ops.setMode(workingState, 'free');
+          }
+          const next = ops.openTicket(workingState, ticket, localizedCatalog.TICKETS);
+          const session = next.sessions[ticket.id];
+          draft = createEmptyDraft(session);
+          if (ticket.guardrails.slots.length > 0) {
+            draft.activeSlotId = ticket.guardrails.slots[0].id;
+          }
+          clearToast();
+          commitState(next);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       },
 
       onOpenModule(moduleId) {
@@ -442,7 +507,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `context-islands-v2-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `context-islands-backup-${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -472,13 +537,21 @@
           return;
         }
         draft = createEmptyDraft();
-        commitState(ops.resetAllProgress());
+        const resetState = ops.resetAllProgress();
+        onboardingDraft = { ...ops.getProfileFromState(resetState) };
+        onboardingOpen = true;
+        commitState(resetState);
         showToast(ops.t(lang, 'toastReset'), false);
       }
     };
 
     function render() {
       const mastery = ops.computeMastery(state, localizedCatalog.TICKETS, localizedCatalog.DIMENSIONS, lang);
+      const onboardingCtx = {
+        open: onboardingOpen,
+        draftProfile: onboardingDraft,
+        localizedCatalog
+      };
       ops.renderHud(hudRoot, state, localizedCatalog.TICKETS.length, lang, handlers);
       renderToast();
 
@@ -486,7 +559,7 @@
         const ticket = getActiveTicket();
         if (ticket) {
           const session = state.sessions[ticket.id] || ops.createEmptySession(ticket.id, state.metrics);
-          ops.renderIncidentView(mainRoot, state, ticket, session, draft, localizedCatalog, lang, handlers);
+          ops.renderIncidentView(mainRoot, state, ticket, session, draft, localizedCatalog, lang, handlers, localizedTracks);
         } else {
           ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, showLangBar, handlers);
         }
@@ -501,14 +574,14 @@
         if (mod) {
           ops.renderModuleView(mainRoot, state, mod, moduleDraft, sandboxState, localizedTracks, lang, handlers);
         } else {
-          ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers);
+          ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers, onboardingCtx);
         }
       } else if (state.activeView === 'radar') {
         ops.renderRadarView(mainRoot, state, activeRadarTopic, localizedRadar, lang, handlers);
       } else if (state.activeView === 'blueprints') {
         ops.renderBlueprintsView(mainRoot, state, localizedCatalog, lang, handlers);
       } else {
-        ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers);
+        ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers, onboardingCtx);
       }
 
       ops.renderOutageModal(modalRoot, state.outage, lang, handlers);

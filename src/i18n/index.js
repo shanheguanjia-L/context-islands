@@ -394,9 +394,17 @@
     const EVOLUTION_META = pack.evolutionMeta
       ? { ...radarMod.EVOLUTION_META, ...pack.evolutionMeta }
       : radarMod.EVOLUTION_META;
-    const RADAR_ITEMS = radarMod.RADAR_ITEMS.map((item) =>
-      pack.radarItems && pack.radarItems[item.id] ? { ...item, ...pack.radarItems[item.id] } : item
-    );
+    const RADAR_ITEMS = radarMod.RADAR_ITEMS.map((item) => {
+      const staticOverride = pack.radarItems && pack.radarItems[item.id];
+      const inlineOverride = item.i18n && (item.i18n[code] || (code === 'en' ? item.i18n.en : null));
+      const merged = staticOverride
+        ? { ...item, ...staticOverride }
+        : inlineOverride
+        ? { ...item, ...inlineOverride }
+        : { ...item };
+      delete merged.i18n;
+      return merged;
+    });
 
     return {
       lang: code,

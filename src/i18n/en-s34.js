@@ -197,7 +197,7 @@
         businessImpact: 'All AI inference and file-processing workloads on GKE ground to a halt.',
         initialLogs: [
           '[GKE-POD] HTTPSConnectionPool(host="aiplatform.googleapis.com"): ConnectTimeoutError',
-          '[VPC-FLOW] src=10.20.1.14 dst=199.36.153.8:443 bytes_sent=180 disposition=DENIED_EGRESS',
+          '[VPC-FLOW] src=10.20.1.14 dst=199.36.153.4:443 bytes_sent=180 disposition=DENIED_EGRESS (restricted.googleapis.com)',
           '[SUBNET] privateIpGoogleAccess: false'
         ]
       },

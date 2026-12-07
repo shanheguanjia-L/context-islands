@@ -41,6 +41,9 @@ test('AI 前沿雷達站與自動排程來源清單（sources.json）格式皆�
   const cfg = JSON.parse(fs.readFileSync(sourcesPath, 'utf8'));
   assert.ok(cfg.cadence && typeof cfg.cadence.scheduleCron === 'string');
   assert.ok(Array.isArray(cfg.sources) && cfg.sources.length >= 5);
+  for (const src of cfg.sources) {
+    assert.ok(['official', 'community-mirror'].includes(src.tier), `來源 ${src.id} 必須標註 tier (official/community-mirror)`);
+  }
 });
 
 test('番茄鐘、連續天數、刻意練習推演與複利雪球計算正確', () => {
@@ -146,10 +149,12 @@ test('全自動演化腳本可正確解析 RSS/Atom、分類主題、去重並�
   const m1 = autoEvolve.mergeRadarItems(radar.RADAR_ITEMS, [norm1, norm1, norm2], 60, 8);
   assert.equal(m1.addedCount, 2);
 
-  // 產出的 JS 程式碼應包含 EVOLUTION_META 與 RADAR_ITEMS
+  // 產出的 JS 程式碼應包含 EVOLUTION_META 與 RADAR_ITEMS，且自動擷取項目須內附零 CJK 英文 fallback
   const rendered = autoEvolve.renderRadarFeedJs(radar.EVOLUTION_META, m1.merged);
   assert.ok(rendered.includes('EVOLUTION_META'));
   assert.ok(rendered.includes('https://example.org/mcp-guardrails'));
+  assert.ok(norm1.i18n && norm1.i18n.en);
+  assert.equal(/[\u4e00-\u9fff]/.test(JSON.stringify(norm1.i18n.en)), false, '自動演化條目的英文 fallback 不得含 CJK 字元');
 });
 
 test('三大微型互動沙盒計算正確（二進位、演算法賽跑、Context 失憶模擬）', () => {
@@ -211,4 +216,7 @@ test('自動死連結巡檢器可收集全部開源連結並正確分類 HTTP �
   assert.equal(checkLinks.classifyHttpStatus(429), 'bot-guarded');
   assert.equal(checkLinks.classifyHttpStatus(404), 'broken');
   assert.equal(checkLinks.classifyHttpStatus(410), 'broken');
+  assert.equal(checkLinks.isSuspiciousRedirect('https://openai.com/index/', 'https://openai.com/news/'), true);
+  assert.equal(checkLinks.isSuspiciousRedirect('https://visualgo.net/ja', 'https://visualgo.net/en'), true);
+  assert.equal(checkLinks.isSuspiciousRedirect('https://www.3blue1brown.com/topics/calculus', 'https://www.3blue1brown.com/?topic=calculus'), false);
 });

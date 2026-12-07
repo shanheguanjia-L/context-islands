@@ -1,0 +1,103 @@
+{
+  "defaultProjectId": "7502807902658257613",
+  "defaultProjectTitle": "Context Islands 3.0 — Multi-Style Gallery",
+  "defaultDeviceType": "DESKTOP",
+  "styles": [
+    {
+      "id": "sunny-archipelago",
+      "name": "陽光群島 Sunny Archipelago",
+      "category": "bright",
+      "mood": "明快海島・推薦預設",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a joyful desktop web application for 'Context Islands 3.0', an open-source gamified Computer Science and Generative AI learning platform. Style: Sunny Illustrated Archipelago inspired by joyful modern education apps like Duolingo and Nintendo island maps. Bright airy ocean-mint to sunlit cream canvas (#F0FDFA to #FFFBF2), crisp white rounded cards (16px radius) with soft teal elevation, vibrant turquoise (#0EA5A4) primary actions, warm coral orange (#F97316) highlights. Include: (1) floating top HUD bar with CI3 badge, Snowball streak pill (x1.45, 7d), language selector, and theme switcher; (2) cheerful island-compass companion greeting for a 15-minute daily session; (3) large illustrated interactive archipelago map with 5 colorful islands connected by dotted sailing routes (CS-001 Bits & Logic, CS-006 Algorithms, AI-003 Context Island, War Room RPG, AI-007 Agents) plus selected lesson quick-start card; (4) right modular sidebar with a 15:00 Pomodoro timer, interactive 5-bit Binary Switchboard mini-sandbox, and Ocean Wave ambient audio toggle."
+    },
+    {
+      "id": "warm-paper-study",
+      "name": "暖紙書房 Warm Paper Study",
+      "category": "calm",
+      "mood": "護眼紙感・長文閱讀",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a serene desktop web application for 'Context Islands 3.0', an open-source first-principles Computer Science and Generative AI curriculum. Style: Warm Japanese Stationery & Editorial Study Journal inspired by Hobonichi Techo, Muji stationery, and Notion. Warm ivory cream paper background (#F8F4EC) with subtle dot-grid texture, off-white cards (#FFFDF9), thin warm taupe borders (#E5DCCB), deep charcoal espresso ink (#27221C), muted terracotta amber (#B45309) and olive sage (#3F6212) accents. Include minimalist editorial header with view toggle (Map / Desk / Zen), two-column Dual-World curriculum cards (Evergreen CS Core vs Rolling GenAI Frontier) with clean progress underlines, circular 15:00 Pomodoro study dial, ruled-paper First-Principles Note scratchpad widget, and calm rain/library sound selector."
+    },
+    {
+      "id": "matcha-calm-studio",
+      "name": "抹茶森系 Matcha Calm",
+      "category": "calm",
+      "mood": "平靜舒緩・專注刷題",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a calming desktop web application for 'Context Islands 3.0', an open-source modular Computer Science and Generative AI learning platform. Style: Biophilic Matcha Greenhouse Studio inspired by Scandinavian botanical productivity apps. Gentle misty sage-green and warm oat canvas (#EDF4EE to #F6F8F2), creamy matte-white rounded bento cards (#FCFDF9) with soft eucalyptus borders (#CDDFCE), deep matcha forest green (#2E7D52) primary buttons, warm honey amber (#D97706) accents. Feature a top bar with View switcher (Island Map / Study Bento / Zen Focus) and customizable Modules button, a peaceful botanical archipelago map hero card, and toggleable modular student widgets: 15:00 Pomodoro focus timer, Lo-fi ambient soundscape selector (Rain / Ocean / Cafe), Spaced-Repetition daily flashcard, and botanical achievement badges."
+    },
+    {
+      "id": "cozy-pixel-rpg",
+      "name": "像素掌機 Cozy Pixel RPG",
+      "category": "playful",
+      "mood": "RPG 闖關・硬派可愛",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a playful desktop web application for 'Context Islands 3.0', an open-source gamified CS, GenAI, and Cloud Agent War Room RPG learning platform. Style: Cozy Retro Pixel RPG Academy inspired by Stardew Valley and handheld adventure games (bright and cheerful, not dark). Warm butter-cream background (#FEF9EF), crisp white panels with sharp 2px midnight-indigo outlines (#232136) and 4px solid hard offset shadows, cobalt indigo (#4F46E5) primary buttons, arcade gold (#FDE047), mint emerald (#34D399), and berry coral (#F43F5E) badges. Include retro RPG HUD bar with CI3 shield, Snowball XP multiplier, segmented SLA/Budget/Security meters, pixel-art island quest map with dotted adventure paths, active L1 War Room incident quest dialog, chunky 15:00 Pomodoro quest timer, arcade Binary Switchboard sandbox, and pixel trophy shelf."
+    },
+    {
+      "id": "sakura-stationery",
+      "name": "櫻花手帳 Sakura Pastel",
+      "category": "bright",
+      "mood": "柔和日系・輕鬆療癒",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a gentle, uplifting desktop web application for 'Context Islands 3.0', an open-source gamified CS and GenAI learning platform. Style: Japanese Sakura Pastel Stationery Planner. Soft blossom blush and lavender-cream gradient canvas (#FFF5F7 to #FDF8FF), airy white cards with large 18px rounded corners and delicate rose borders (#F3D4E0), berry rose (#DB2777) primary actions, soft lilac (#9333EA) and mint teal (#0D9488) pastel tags. Include warm encouraging companion greeting, pastel archipelago map with soft ribbon routes, 15-minute Pomodoro timer card, cute sticker-style achievement badges, and interactive daily flashcard widget."
+    },
+    {
+      "id": "tactical-night",
+      "name": "戰情深夜 Tactical Night",
+      "category": "dark",
+      "mood": "經典暗色・SRE 指揮室",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a polished dark-mode desktop web application for 'Context Islands 3.0', an open-source CS, GenAI, and Cloud Agent SRE War Room RPG learning platform. Style: Refined Tactical Night Command Deck. Deep slate obsidian canvas (#0A0E14), elevated charcoal cards (#111722) with crisp hairline borders (#1F2B3D), electric sky-cyan (#38BDF8) primary accents, emerald SLA (#22C55E) and amber Budget (#F59E0B) telemetry pills. Include unified HUD with Snowball multiplier and live operational gauges, glowing dark-mode interactive archipelago topology map, active L1 incident triage code inspector, Pomodoro sprint clock, and interactive binary/context sandbox."
+    },
+    {
+      "id": "claymorphism-playground",
+      "name": "3D 黏土積木 Claymorphism",
+      "category": "playful",
+      "mood": "立體軟 Q・新手最愛",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a joyful desktop web app for 'Context Islands 3.0', an open-source gamified CS & GenAI learning platform, in a bright Claymorphism 3D Playground aesthetic. Soft lavender-to-sky pastel canvas (#EEF2FF to #ECFEFF), puffy 3D marshmallow white cards (24px radius, inner highlight and soft pillow drop shadows), vibrant violet (#7C3AED), cyan (#06B6D4), and coral (#FB7185) candy-tactile buttons. Include a top HUD with Snowball streak, an illustrated floating 3D-toy archipelago map with dotted learning routes (CS-001, CS-006, AI-003, War Room RPG), a 15-min Pomodoro module, and an interactive Spaced-Repetition Flashcard widget."
+    },
+    {
+      "id": "swiss-blueprint",
+      "name": "瑞士藍圖 Swiss Blueprint",
+      "category": "minimal",
+      "mood": "精準網格・建築美學",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a crisp desktop web app for 'Context Islands 3.0', an open-source CS & GenAI curriculum platform, in a Swiss Architectural Blueprint aesthetic. Light drafting-table paper background (#F4F7FC) with subtle 20px cobalt blueprint gridlines, razor-sharp 1px #1D4ED8 borders, zero heavy shadows, technical coordinate labels (SEC.01 // CS-CORE), bold Space Grotesk typography, a deep-blueprint navy interactive island topology diagram, and modular side panels for Pomodoro timer and spaced-repetition flashcards."
+    },
+    {
+      "id": "lofi-study-cafe",
+      "name": "深夜咖啡館 Lo-fi Study Café",
+      "category": "dark",
+      "mood": "暖光暗色・Lo-fi 讀書",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a cozy desktop web app for 'Context Islands 3.0', an open-source CS & GenAI study platform, in a warm Lo-fi Late-Night Study Cafe dark theme. Rich espresso-mahogany background (#1D1612) with subtle warm desk-lamp amber glow (#F0A85B), matte cocoa cards (#2B211B), warm cream serif headings (#F3E6D8), sage-green accents (#84CC9A). Feature an archipelago night-lantern map, a 15-min Pomodoro focus clock, an ambient rain/cafe audio module, and a spaced-repetition flashcard deck."
+    },
+    {
+      "id": "aurora-glass",
+      "name": "極光玻璃 Aurora Glass",
+      "category": "bright",
+      "mood": "毛玻璃光感・未來學院",
+      "deviceType": "DESKTOP",
+      "prompt": "Design an uplifting desktop web app for 'Context Islands 3.0', an open-source CS & GenAI learning platform, in a bright Aurora Frosted Glass aesthetic. Soft luminous sky-cyan, mint, and periwinkle aurora mesh background (#F2F7FF), translucent frosted glassmorphic cards (backdrop blur, crisp white 1px highlight borders), deep navy legible typography, glowing node-connected island map, Pomodoro pulse widget, and interactive flashcard module."
+    },
+    {
+      "id": "storybook-sketch",
+      "name": "繪本手繪島 Storybook Sketch",
+      "category": "playful",
+      "mood": "水彩冒險・故事書感",
+      "deviceType": "DESKTOP",
+      "prompt": "Design a charming desktop web app for 'Context Islands 3.0', an open-source CS & GenAI learning platform, in a warm Ghibli-inspired Illustrated Storybook Sketch aesthetic. Watercolor sky-to-parchment background (#E7F4F9 to #FCF6E8), warm cream cards (#FFFDF6) with hand-drawn sepia ink borders (#8A795D), botanical forest green (#3D7A5C) and warm terracotta (#D97736) accents, illustrated island voyage map, serif storybook titles, Pomodoro sandglass module, and study flashcard widget."
+    },
+    {
+      "id": "neo-pop-zine",
+      "name": "波普漫畫風 Neo-Pop Zine",
+      "category": "playful",
+      "mood": "高能量活力・潮流貼紙",
+      "deviceType": "DESKTOP",
+      "prompt": "Design an energetic desktop web app for 'Context Islands 3.0', an open-source gamified CS & GenAI learning platform, in a vibrant Neo-Pop Zine / Comic Studio aesthetic. Bright lemon-cream background (#FFFDE7) with subtle halftone dot texture, bold 2.5px ink-black borders and crisp 5px offset hard shadows, punchy coral-pink (#FF4D6D) and electric-cyan (#00BBF9) sticker badges, playful island quest map, chunky Pomodoro sprint widget, and interactive flip flashcard."
+    }
+  ]
+}

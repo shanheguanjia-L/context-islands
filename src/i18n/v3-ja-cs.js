@@ -67,41 +67,41 @@
     },
 
     radarItems: {
-      'RADAR-2026-12-HARNESS': {
+      'RADAR-2026-11-MODELS': {
+        topicLabel: 'フロンティアモデルの進化',
+        title: 'Gemini 4 世代のマルチモーダル＆長距離推論モデル：ツール呼び出しと自律デバッグが標準装備に',
+        summary: 'Google DeepMind が 2026 年 9〜11 月に展開した Gemini 4（Argon / Carbon / Hydrogen / Neon）をはじめ、長文コンテキストと多段階ツール呼び出しが基本性能となり、学びの軸は問題分解と検証設計へ移行した。',
+        firstPrincipleHint: 'モデルの更新サイクルが速いほど、変わらない第一原理と検証習慣を握りしめる価値が増す。'
+      },
+      'RADAR-2026-07-MCP': {
+        topicLabel: 'MCP ツールプロトコル',
+        title: 'MCP 仕様の進化（2026-07-28 版）：ファイル・ブラウザ・DB・クラウドを統一規格で接続',
+        summary: '2024 年 11 月の公開以来、MCP はツール連携の標準規格として成熟。標準 MCP Server で AI の手足を拡張しつつ、読み取り専用デフォルトや人手承認境界によるセキュリティ統制が不可欠になっている。',
+        firstPrincipleHint: '標準プロトコルは M×N の統合作業を M+N に削減する。権限を開く前にまず最小権限でロックせよ。'
+      },
+      'RADAR-2026-02-HARNESS': {
         topicLabel: 'Harness & 検証エンジニアリング',
-        title: 'Prompt から Harness へ：2026 年のエージェント開発の中核は「自動検証ループ」にシフト',
-        summary: '次世代推論モデルの性能向上に伴い、ボトルネックは「モデルが書けるか」ではなく、外側にサンドボックス・自動テスト・仕様チェック・ロールバック機構を備えているかに移った。',
+        title: 'Prompt から Harness へ：OpenAI が「Harness Engineering」を公開し自動検証ループを確立',
+        summary: 'OpenAI エンジニアリングチームがエージェント主導開発の実践を公開。ボトルネックは「モデルが書けるか」ではなく、外側にサンドボックス・アーキテクチャ境界・自動テストとフィードバックループを備えているかに移った。',
         firstPrincipleHint: 'AI への期待を「口頭の注意書き」から「実行可能な自動テストゲート」へ変換せよ。'
       },
-      'RADAR-2026-11-SKILLS': {
+      'RADAR-2025-09-CONTEXT': {
+        topicLabel: 'Context Engineering',
+        title: '実践 Context Engineering：文脈圧縮・作業セット分離・外部メモリ階層化',
+        summary: 'Anthropic の技術記事が示す通り、コンテキストウィンドウが長くても無計画に情報を詰め込んでよいわけではない。能動的な要約（Compaction）、サブエージェントによる調査分離、構造化メモで長期タスクの記憶喪失を抑えられる。',
+        firstPrincipleHint: '高 S/N 比の小さなコンテキストは、ノイズだらけの巨大ウィンドウに必ず勝つ。'
+      },
+      'RADAR-2025-09-SKILLS': {
         topicLabel: 'Skills スキルカプセル化',
-        title: '段階的開示（Progressive Disclosure）型 Skill が主流に：SOP を必要時のみ読み込みコンテキスト肥大化を防止',
+        title: 'Agent Skills 公式リポジトリ公開：段階的開示型 `SKILL.md` で SOP を必要時のみ読み込み',
         summary: 'あらゆる手順を単一の巨大なシステムプロンプトへ詰め込むのをやめ、独立した `SKILL.md` として分割。エージェントが該当タスクを検知したときだけ詳細とスクリプトを読み込む。',
         firstPrincipleHint: '日常で 3 回以上繰り返す作業は、すべて独立した Skill に切り出して複利化しよう。'
       },
-      'RADAR-2026-10-CONTEXT': {
-        topicLabel: 'Context Engineering',
-        title: '実践 Context Engineering：文脈圧縮・作業セット分離・外部メモリ階層化',
-        summary: 'コンテキストウィンドウが長くても無計画に情報を詰め込んでよいわけではない。能動的な要約（Compaction）、サブエージェントによる調査分離、構造化メモによって長期タスクでの記憶喪失とドリフトを大幅に抑えられる。',
-        firstPrincipleHint: '高 S/N 比の小さなコンテキストは、ノイズだらけの巨大ウィンドウに必ず勝つ。'
-      },
-      'RADAR-2026-09-MCP': {
-        topicLabel: 'MCP ツールプロトコル',
-        title: 'MCP エコシステムの成熟：ファイル・ブラウザ・DB・クラウドを統一規格で接続',
-        summary: '開発者も一般ユーザーも標準化された MCP Server を通じて AI の手足を拡張できるようになった一方、読み取り専用デフォルトや人手承認境界によるセキュリティ統制が不可欠になっている。',
-        firstPrincipleHint: '標準プロトコルは M×N の統合作業を M+N に削減する。権限を開く前にまず最小権限でロックせよ。'
-      },
-      'RADAR-2026-08-AGENTS': {
+      'RADAR-2025-06-AGENTS': {
         topicLabel: 'AI Agents & マルチエージェント',
-        title: 'マルチエージェント協調パターン：コーディネーター分担・並列調査サブエージェント・独立レビュー役',
-        summary: '巨大な単一タスクを「探索役・実装役・検証役」に役割分担することで、1 つのコンテキストに目的が混在するのを防ぎ、複雑な作業を制御可能かつ検証可能にする。',
+        title: 'マルチエージェント調査システム設計：コーディネーター分担・並列サブエージェント・検証役',
+        summary: 'Anthropic がマルチエージェント調査システムの実践を公開。巨大な単一タスクを「探索役・実装役・検証役」に役割分担し、コンテキストの混在を防いで制御可能かつ検証可能にする。',
         firstPrincipleHint: '分業の本質はコンテキストの隔離と相互クロス検証にある。'
-      },
-      'RADAR-2026-07-MODELS': {
-        topicLabel: 'フロンティアモデルの進化',
-        title: '次世代マルチモーダル＆長距離推論モデル：ツール呼び出しと自律デバッグが標準装備に',
-        summary: 'Gemini 4 をはじめとする最先端モデルが長文コンテキスト・コード推論・多段階ツール呼び出しで躍進する中、学ぶべき軸は問題分解・アーキテクチャ直感・実生活への応用力へと移っている。',
-        firstPrincipleHint: 'モデルの更新サイクルが速いほど、変わらない第一原理と検証習慣を握りしめる価値が増す。'
       }
     },
 
@@ -183,7 +183,7 @@
         },
         openResources: [
           { label: 'OSTEP：Operating Systems: Three Easy Pieces（無料公開の名著）', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', source: 'UW-Madison' },
-          { label: 'Latency Numbers Every Programmer Should Know（エンジニア必携のレイテンシ一覧）', url: 'https://gist.github.com/jboner/2841832', source: 'GitHub' }
+          { label: 'Latency Numbers Every Programmer Should Know（原出典：Jeff Dean / Peter Norvig、2012 年基準）', url: 'https://gist.github.com/jboner/2841832', source: 'Jeff Dean / jboner' }
         ]
       },
 
@@ -302,7 +302,7 @@
           pitfall: 'データ規模を考えず何でもリストの線形走査（二重ループなど）で書いてしまい、本番データが増えた瞬間に性能が崩壊する。'
         },
         openResources: [
-          { label: 'VisuAlgo（データ構造とアルゴリズムの直感アニメーション）', url: 'https://visualgo.net/ja', source: 'NUS VisuAlgo' },
+          { label: 'VisuAlgo（データ構造とアルゴリズムの直感アニメーション・英語）', url: 'https://visualgo.net/en', source: 'NUS VisuAlgo' },
           { label: 'Hello Algo（オープンソース図解アルゴリズム入門書）', url: 'https://www.hello-algo.com/en/', source: 'Hello Algo' }
         ]
       },
@@ -342,7 +342,7 @@
           pitfall: '前提条件（データがソート済みであることなど）を確認せずに二分探索を適用し、正しい答えが永遠に見つからなくなる。'
         },
         openResources: [
-          { label: 'Hello Algo：計算量解析と探索・ソート図解', url: 'https://www.hello-algo.com/en/', source: 'Hello Algo' },
+          { label: 'Hello Algo：計算量解析と探索・ソート図解', url: 'https://www.hello-algo.com/en/chapter_computational_complexity/', source: 'Hello Algo' },
           { label: 'MIT 6.006 Introduction to Algorithms（公開講義）', url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/', source: 'MIT OCW' }
         ]
       },
@@ -463,7 +463,7 @@
         },
         openResources: [
           { label: 'MIT 6.042J Mathematics for Computer Science（離散数学の王道公開講義）', url: 'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/', source: 'MIT OCW' },
-          { label: 'VisuAlgo：グラフ構造と最短経路アニメーション', url: 'https://visualgo.net/ja', source: 'NUS VisuAlgo' }
+          { label: 'VisuAlgo：グラフ構造と最短経路アニメーション（英語）', url: 'https://visualgo.net/en/graphds', source: 'NUS VisuAlgo' }
         ]
       },
 

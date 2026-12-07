@@ -22,14 +22,62 @@ const SOURCES_PATH = path.join(ROOT, 'src', 'data', 'sources.json');
 const RADAR_PATH = path.join(ROOT, 'src', 'data', 'radar-feed.js');
 
 const TOPIC_MAP = {
-  prompt: { label: 'Prompt Engineering', moduleId: 'AI-002', hint: '回到第一性原理：把模糊期待寫成具體目標、範例與邊界約束。' },
-  context: { label: 'Context Engineering', moduleId: 'AI-003', hint: '高訊噪比的小脈絡，永遠比塞滿歷史雜訊的超大視窗更準確。' },
-  harness: { label: 'Harness & 驗證工程', moduleId: 'AI-004', hint: '別靠口頭祈禱 AI 不犯錯，用自動化測試與沙盒鎖住品質下限。' },
-  mcp: { label: 'MCP 工具協定', moduleId: 'AI-005', hint: '標準協定讓 AI 接上外部工具，開啟能力前先鎖住最小權限。' },
-  skill: { label: 'Skills 技能封裝', moduleId: 'AI-006', hint: '把重複做超過 3 次的好做法封裝成 Skill，讓經驗產生複利。' },
-  agent: { label: 'AI Agents & 多代理', moduleId: 'AI-007', hint: 'Agent = 大腦＋脈絡＋工具＋技能＋護欄；先唯讀試跑再自動化。' },
-  models: { label: '前沿模型迭代', moduleId: 'AI-001', hint: '模型越強，越要把精力放在問題拆解、架構直覺與真實生活應用。' },
-  'ml-dl': { label: 'ML / DL 與開源權重', moduleId: 'AI-001', hint: '看懂向量、梯度下降與 Attention，就不怕新名詞層出不窮。' }
+  prompt: {
+    label: 'Prompt Engineering',
+    enLabel: 'Prompt Engineering',
+    moduleId: 'AI-002',
+    hint: '回到第一性原理：把模糊期待寫成具體目標、範例與邊界約束。',
+    enHint: 'First principle: turn vague wishes into concrete goals, examples, and boundary constraints.'
+  },
+  context: {
+    label: 'Context Engineering',
+    enLabel: 'Context Engineering',
+    moduleId: 'AI-003',
+    hint: '高訊噪比的小脈絡，永遠比塞滿歷史雜訊的超大視窗更準確。',
+    enHint: 'A small, high signal-to-noise context always beats a giant window stuffed with noise.'
+  },
+  harness: {
+    label: 'Harness & 驗證工程',
+    enLabel: 'Harness & Verification Engineering',
+    moduleId: 'AI-004',
+    hint: '別靠口頭祈禱 AI 不犯錯，用自動化測試與沙盒鎖住品質下限。',
+    enHint: 'Never rely on verbal wishes alone—lock down quality floors with automated tests and sandboxes.'
+  },
+  mcp: {
+    label: 'MCP 工具協定',
+    enLabel: 'MCP Tool Protocol',
+    moduleId: 'AI-005',
+    hint: '標準協定讓 AI 接上外部工具，開啟能力前先鎖住最小權限。',
+    enHint: 'Standard protocols connect AI to external tools—enforce least-privilege access before enabling writes.'
+  },
+  skill: {
+    label: 'Skills 技能封裝',
+    enLabel: 'Skill Packaging',
+    moduleId: 'AI-006',
+    hint: '把重複做超過 3 次的好做法封裝成 Skill，讓經驗產生複利。',
+    enHint: 'Package any workflow repeated more than three times into a standalone Skill for compounding leverage.'
+  },
+  agent: {
+    label: 'AI Agents & 多代理',
+    enLabel: 'AI Agents & Multi-Agent Systems',
+    moduleId: 'AI-007',
+    hint: 'Agent = 大腦＋脈絡＋工具＋技能＋護欄；先唯讀試跑再自動化。',
+    enHint: 'Agent = reasoning + context + tools + skills + guardrails; dry-run read-only before automating.'
+  },
+  models: {
+    label: '前沿模型迭代',
+    enLabel: 'Frontier Model Evolution',
+    moduleId: 'AI-001',
+    hint: '模型越強，越要把精力放在問題拆解、架構直覺與真實生活應用。',
+    enHint: 'As models advance, invest your energy in problem decomposition, architectural intuition, and verification.'
+  },
+  'ml-dl': {
+    label: 'ML / DL 與開源權重',
+    enLabel: 'ML / DL & Open Weights',
+    moduleId: 'AI-001',
+    hint: '看懂向量、梯度下降與 Attention，就不怕新名詞層出不窮。',
+    enHint: 'Master vectors, gradient descent, and Attention once so new buzzwords never overwhelm you.'
+  }
 };
 
 function decodeXmlEntities(str) {
@@ -105,13 +153,20 @@ function parseFeedItems(xmlText, source) {
   return items;
 }
 
+function stripCjk(str) {
+  return String(str || '').replace(/[\u4e00-\u9fff]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 function normalizeRadarEntry(rawItem) {
   const combined = `${rawItem.title} ${rawItem.rawSummary || ''}`;
   const topic = classifyTopic(combined, rawItem.source && rawItem.source.defaultTopic);
   const topicInfo = TOPIC_MAP[topic] || TOPIC_MAP.agent;
   const hash = crypto.createHash('sha1').update(rawItem.url).digest('hex').slice(0, 8).toUpperCase();
   const publishedAt = toIsoDate(rawItem.publishedAt);
-  const cleanSummary = (rawItem.rawSummary || '').slice(0, 180) || `${rawItem.source.name} 最新開源更新：${rawItem.title}`;
+  const sourceName = rawItem.source ? rawItem.source.name : 'Open Source';
+  const enTitle = stripCjk(rawItem.enTitle || rawItem.title).slice(0, 120) || `${sourceName} update`;
+  const enSummary = stripCjk(rawItem.enSummary || rawItem.rawSummary || '').slice(0, 180) || `Latest open-source update from ${sourceName}: ${enTitle}`;
+  const cleanSummary = (rawItem.rawSummary || '').slice(0, 180) || `${sourceName} 最新開源更新：${rawItem.title}`;
 
   return {
     id: `RADAR-${publishedAt.slice(0, 7)}-${hash}`,
@@ -119,12 +174,20 @@ function normalizeRadarEntry(rawItem) {
     topic,
     topicLabel: topicInfo.label,
     status: 'evolving',
-    source: rawItem.source ? rawItem.source.name : 'Open Source',
+    source: sourceName,
     title: rawItem.title.slice(0, 120),
     summary: cleanSummary,
     firstPrincipleHint: topicInfo.hint,
     relatedModuleId: topicInfo.moduleId,
-    url: rawItem.url
+    url: rawItem.url,
+    i18n: {
+      en: {
+        topicLabel: topicInfo.enLabel,
+        title: enTitle,
+        summary: enSummary,
+        firstPrincipleHint: topicInfo.enHint
+      }
+    }
   };
 }
 
@@ -182,13 +245,19 @@ async function fetchSourceItems(source) {
     if (!Array.isArray(json)) return [];
     return json
       .filter((r) => r && !r.draft && r.html_url)
-      .map((r) => ({
-        title: `${source.name} ${r.tag_name || r.name || 'Release'}${r.name && r.name !== r.tag_name ? `：${r.name}` : ''}`,
-        url: r.html_url,
-        publishedAt: toIsoDate(r.published_at || r.created_at),
-        rawSummary: decodeXmlEntities(r.body || '').slice(0, 180),
-        source
-      }));
+      .map((r) => {
+        const releaseLabel = `${source.name} ${r.tag_name || r.name || 'Release'}${r.name && r.name !== r.tag_name ? `: ${r.name}` : ''}`;
+        const bodyClean = decodeXmlEntities(r.body || '').slice(0, 180);
+        return {
+          title: releaseLabel,
+          enTitle: releaseLabel,
+          url: r.html_url,
+          publishedAt: toIsoDate(r.published_at || r.created_at),
+          rawSummary: bodyClean,
+          enSummary: bodyClean,
+          source
+        };
+      });
   }
 
   if (source.type === 'github-commits') {
@@ -204,9 +273,11 @@ async function fetchSourceItems(source) {
         const firstLine = String(c.commit.message).split('\n')[0].trim();
         return {
           title: `${source.name} 更新：${firstLine}`,
+          enTitle: `${source.name} update: ${firstLine}`,
           url: c.html_url,
           publishedAt: toIsoDate(c.commit.author && c.commit.author.date),
           rawSummary: `來自 ${source.repo} 的開源提交紀錄：${firstLine}`,
+          enSummary: `Open-source commit in ${source.repo}: ${firstLine}`,
           source
         };
       });

@@ -234,7 +234,7 @@
         ]
       },
       triage: {
-        prompt: '檢視下方團隊的 CLI 代理啟動腳本，點選造成 Context 爆炸與雜訊污染的 2 行，並選最佳修法。',
+        prompt: '檢視下方團隊的 CLI 代理啟動腳本（教學示意包裝腳本，非特定 CLI 真實旗標規格），點選造成 Context 爆炸與雜訊污染的 2 行，並選最佳修法。',
         fileName: 'scripts/run-debug-session.sh',
         language: 'bash',
         lines: [

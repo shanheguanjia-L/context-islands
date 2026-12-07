@@ -4,7 +4,9 @@
       require('./dom.js'),
       require('../engine/practice.js'),
       require('../i18n/index.js'),
-      require('./render-sandbox.js')
+      require('./render-sandbox.js'),
+      require('../engine/recommender.js'),
+      require('./render-onboarding.js')
     );
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
@@ -14,11 +16,13 @@
         root.CloudAgentOps,
         root.CloudAgentOps,
         root.CloudAgentOps,
+        root.CloudAgentOps,
+        root.CloudAgentOps,
         root.CloudAgentOps
       )
     );
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, practiceMod, i18n, sandboxMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, practiceMod, i18n, sandboxMod, recommenderMod, onboardingUi) {
   'use strict';
 
   const REPO_ISSUES_URL = 'https://github.com/shanheguanjia-L/context-islands/issues/new';
@@ -150,7 +154,7 @@
     );
   }
 
-  function renderHubView(container, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers) {
+  function renderHubView(container, state, mastery, pomodoro, sandboxState, localizedTracks, localizedRadar, lang, showLangBar, handlers, onboardingCtx) {
     dom.clearNode(container);
     const tr = (key, vars) => i18n.t(lang, key, vars);
     const snowball = practiceMod.computeSnowball(state, lang);
@@ -162,8 +166,33 @@
     const csWorld = localizedTracks.WORLDS.find((w) => w.id === 'cs-core') || localizedTracks.WORLDS[0];
     const aiWorld = localizedTracks.WORLDS.find((w) => w.id === 'ai-frontier') || localizedTracks.WORLDS[1];
 
+    const ctx = onboardingCtx || {};
+    const profile = recommenderMod && typeof recommenderMod.getProfileFromState === 'function'
+      ? recommenderMod.getProfileFromState(state)
+      : { completed: false };
+    const showCompass = Boolean(ctx.open);
+    const catalogForPlan = ctx.localizedCatalog || null;
+
     if (showLangBar) {
       container.appendChild(renderLanguageWelcomeBar(lang, handlers));
+    }
+
+    // 0. Onboarding Compass (first-visit or user-triggered) OR Personalized Route Card
+    if (showCompass && onboardingUi && typeof onboardingUi.renderOnboardingCompass === 'function') {
+      const draftProfile = ctx.draftProfile || profile;
+      const previewState = {
+        ...state,
+        practice: {
+          ...(state.practice || {}),
+          profile: { ...draftProfile, completed: true }
+        }
+      };
+      const previewPlan = recommenderMod.buildPersonalizedPlan(previewState, localizedTracks, catalogForPlan);
+      container.appendChild(onboardingUi.renderOnboardingCompass(draftProfile, previewPlan, lang, handlers));
+    } else if (profile.completed && onboardingUi && typeof onboardingUi.renderPersonalizedPlanCard === 'function') {
+      const plan = recommenderMod.buildPersonalizedPlan(state, localizedTracks, catalogForPlan);
+      const planNode = onboardingUi.renderPersonalizedPlanCard(plan, lang, handlers);
+      if (planNode) container.appendChild(planNode);
     }
 
     // 1. Hero banner
@@ -179,7 +208,18 @@
           { className: 'hub-meta-strip' },
           dom.el('span', { className: 'meta-pill cs' }, `🏛️ ${meta.csPolicy}`),
           dom.el('span', { className: 'meta-pill ai' }, `🚀 ${meta.aiPolicy}`),
-          dom.el('span', { className: 'meta-pill auto' }, tr('hubAutoLabel', { date: meta.lastRunAt.slice(0, 10), cadence: meta.cadenceLabel }))
+          dom.el('span', { className: 'meta-pill auto' }, tr('hubAutoLabel', { date: meta.lastRunAt.slice(0, 10), cadence: meta.cadenceLabel })),
+          !showCompass && handlers && typeof handlers.onOpenOnboarding === 'function'
+            ? dom.el(
+                'button',
+                {
+                  type: 'button',
+                  className: 'btn btn-primary btn-sm',
+                  onClick: () => handlers.onOpenOnboarding()
+                },
+                profile.completed ? tr('obRetakeBtn') : tr('obOpenBtn')
+              )
+            : null
         )
       )
     );
@@ -636,7 +676,7 @@
       dom.el(
         'section',
         { className: 'card fp-card' },
-        dom.el('div', { className: 'hero-kicker' }, 'STEP 1 · FIRST PRINCIPLES'),
+        dom.el('div', { className: 'hero-kicker' }, tr('modStep1Kicker')),
         dom.el(
           'div',
           { className: 'fp-core-box' },
@@ -713,9 +753,9 @@
           dom.el('textarea', {
             id: 'module-reflection-input',
             className: 'reason-input',
-            rows: '2',
+            rows: '3',
             placeholder: tr('modReflectPlaceholder'),
-            value: moduleDraft.reflection || (done ? done.reflection : ''),
+            value: typeof moduleDraft.reflection === 'string' ? moduleDraft.reflection : (done ? done.reflection || '' : ''),
             onInput: (e) => handlers.onUpdateModuleReflection(e.target.value)
           })
         ),
@@ -931,7 +971,15 @@
                 dom.el('span', { className: 'level-badge' }, item.topicLabel),
                 dom.el('span', { className: 'tag' }, item.source)
               ),
-              dom.el('span', { className: `status-dot status-${item.status}` }, item.status === 'active' ? tr('radarStatusActive') : tr('radarStatusEvolving'))
+              dom.el(
+                'span',
+                { className: `status-dot status-${item.status}` },
+                item.status === 'active'
+                  ? tr('radarStatusActive')
+                  : item.status === 'classic'
+                  ? tr('radarStatusClassic')
+                  : tr('radarStatusEvolving')
+              )
             ),
             dom.el('h3', { className: 'ticket-title', style: 'margin-top:8px' }, item.title),
             dom.el('p', { className: 'ticket-sub' }, item.summary),

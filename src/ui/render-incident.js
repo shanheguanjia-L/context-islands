@@ -1,11 +1,16 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./dom.js'), require('../i18n/index.js'));
+    module.exports = factory(
+      require('./dom.js'),
+      require('../i18n/index.js'),
+      require('../engine/recommender.js'),
+      require('./render-onboarding.js')
+    );
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, i18n) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, i18n, recommenderMod, onboardingUi) {
   'use strict';
 
   function renderDeltaChips(delta, lang) {
@@ -486,7 +491,7 @@
         dom.el(
           'div',
           { style: 'display:flex;gap:8px;flex-wrap:wrap' },
-          dom.el('button', { type: 'button', className: 'btn', onClick: () => handlers.onNavigate('board') }, tr('btnBackBoard')),
+          dom.el('button', { type: 'button', className: 'btn', onClick: () => handlers.onNavigate('rpg') }, tr('btnBackBoard')),
           dom.el('button', { type: 'button', className: 'btn btn-ghost', onClick: () => handlers.onOpenTicket(ticket.id) }, tr('btnReplay'))
         ),
         nextTicket
@@ -546,7 +551,7 @@
     );
   }
 
-  function renderIncidentView(container, state, ticket, session, draft, localizedCatalog, lang, handlers) {
+  function renderIncidentView(container, state, ticket, session, draft, localizedCatalog, lang, handlers, localizedTracks) {
     dom.clearNode(container);
     const tr = (key, vars) => i18n.t(lang, key, vars);
 
@@ -575,7 +580,7 @@
         {
           type: 'button',
           className: 'btn',
-          onClick: () => handlers.onNavigate('board')
+          onClick: () => handlers.onNavigate('rpg')
         },
         tr('btnBackBoard')
       )
@@ -625,13 +630,20 @@
       stageNode = renderCompletedStage(ticket, session, localizedCatalog, lang, handlers);
     }
 
+    const jitModules = recommenderMod && typeof recommenderMod.getJustInTimeModulesForTicket === 'function'
+      ? recommenderMod.getJustInTimeModulesForTicket(ticket, state, localizedTracks)
+      : [];
+    const jitNode = onboardingUi && typeof onboardingUi.renderJustInTimeIncidentCard === 'function'
+      ? onboardingUi.renderJustInTimeIncidentCard(ticket, session, jitModules, lang, handlers)
+      : null;
+
     container.appendChild(header);
     container.appendChild(stepper);
     container.appendChild(
       dom.el(
         'div',
         { className: 'incident-layout' },
-        dom.el('div', null, briefBox, renderPrimerCard(ticket, lang), stageNode),
+        dom.el('div', null, briefBox, renderPrimerCard(ticket, lang), stageNode, jitNode),
         renderTerminalPanel(session, ticket, lang)
       )
     );
@@ -659,7 +671,7 @@
         dom.el(
           'div',
           { className: 'action-row' },
-          dom.el('button', { type: 'button', className: 'btn btn-ghost', onClick: () => handlers.onNavigate('board') }, tr('outageBack')),
+          dom.el('button', { type: 'button', className: 'btn btn-ghost', onClick: () => handlers.onNavigate('rpg') }, tr('outageBack')),
           dom.el('button', { type: 'button', className: 'btn btn-primary', onClick: handlers.onRecoverOutage }, tr('outageRecover'))
         )
       )

@@ -704,7 +704,7 @@
         ]
       },
       triage: {
-        prompt: 'Inspect the team’s CLI debug launcher script below, flag the 2 lines causing context bloat and noise pollution, and pick the best fix.',
+        prompt: 'Inspect the team’s illustrative CLI debug wrapper script below (simplified pedagogical syntax, not verbatim CLI flags), flag the 2 lines causing context bloat and noise pollution, and pick the best fix.',
         language: 'bash',
         lines: [
           '#!/usr/bin/env bash',
@@ -1207,7 +1207,7 @@
         ]
       },
       triage: {
-        prompt: 'Inspect the agent security policy JSON below, flag the 3 most critical misconfigurations, and choose the right hardening plan.',
+        prompt: 'Inspect the simplified conceptual agent security policy JSON below (real Antigravity configures `agy --sandbox` / `"enableTerminalSandbox": true`, Permissions, and Lifecycle Hooks), flag the 3 most critical misconfigurations, and choose the right hardening plan.',
         language: 'json',
         lines: [
           '{',

@@ -111,7 +111,7 @@
           },
           {
             label: 'Google Antigravity Learn: Prompting',
-            url: 'https://antigravity.google/docs/learn/',
+            url: 'https://antigravity.google/docs/learn/prompting/',
             source: 'Antigravity'
           }
         ]
@@ -159,7 +159,7 @@
           },
           {
             label: 'Google Antigravity Learn: Context & Tokens',
-            url: 'https://antigravity.google/docs/learn/',
+            url: 'https://antigravity.google/docs/learn/context-and-tokens/',
             source: 'Antigravity'
           }
         ]
@@ -211,8 +211,8 @@
             source: 'Antigravity'
           },
           {
-            label: 'OpenAI: Harness Engineering Practices & Articles',
-            url: 'https://openai.com/index/',
+            label: 'OpenAI: Harness engineering: leveraging Codex in an agent-first world (2026-02-11)',
+            url: 'https://openai.com/index/harness-engineering/',
             source: 'OpenAI'
           }
         ]
@@ -403,8 +403,8 @@
         },
         openResources: [
           {
-            label: 'Anthropic: Demystifying Evals for AI Agents',
-            url: 'https://www.anthropic.com/engineering',
+            label: 'Anthropic: Demystifying Evals for AI Agents (2026-01-09)',
+            url: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents',
             source: 'Anthropic'
           },
           {

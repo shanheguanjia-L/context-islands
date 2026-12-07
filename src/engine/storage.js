@@ -2,12 +2,13 @@
   if (typeof module === 'object' && module.exports) {
     const stateMod = require('./state.js');
     const i18nMod = require('../i18n/index.js');
-    module.exports = factory(stateMod, i18nMod);
+    const recommenderMod = require('./recommender.js');
+    module.exports = factory(stateMod, i18nMod, recommenderMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod, i18nMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod, i18nMod, recommenderMod) {
   'use strict';
 
   const STORAGE_KEY = 'cloud_agent_ops_state_v1';
@@ -81,7 +82,10 @@
         : [],
       radarReadIds: Array.isArray(rawPractice.radarReadIds)
         ? Array.from(new Set(rawPractice.radarReadIds.filter((id) => typeof id === 'string')))
-        : []
+        : [],
+      profile: recommenderMod && typeof recommenderMod.sanitizeProfile === 'function'
+        ? recommenderMod.sanitizeProfile(rawPractice.profile)
+        : (rawPractice.profile && typeof rawPractice.profile === 'object' ? { ...rawPractice.profile } : base.practice.profile)
     };
 
     return {

@@ -89,7 +89,7 @@
         openResources: [
           { label: 'Anthropic Prompt Engineering ガイド', url: 'https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview', source: 'Anthropic' },
           { label: 'Google Gemini Prompting Strategies', url: 'https://ai.google.dev/gemini-api/docs/prompting-strategies', source: 'Google' },
-          { label: 'Google Antigravity Learn：Prompting', url: 'https://antigravity.google/docs/learn/', source: 'Antigravity' }
+          { label: 'Google Antigravity Learn：Prompting', url: 'https://antigravity.google/docs/learn/prompting/', source: 'Antigravity' }
         ]
       },
 
@@ -129,7 +129,7 @@
         },
         openResources: [
           { label: 'Anthropic：Effective Context Engineering for AI Agents', url: 'https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents', source: 'Anthropic' },
-          { label: 'Google Antigravity Learn：Context & Tokens', url: 'https://antigravity.google/docs/learn/', source: 'Antigravity' }
+          { label: 'Google Antigravity Learn：Context & Tokens', url: 'https://antigravity.google/docs/learn/context-and-tokens/', source: 'Antigravity' }
         ]
       },
 
@@ -170,7 +170,7 @@
         openResources: [
           { label: 'Anthropic：Building Effective Agents', url: 'https://www.anthropic.com/engineering/building-effective-agents', source: 'Anthropic' },
           { label: 'Google Antigravity：Verification & Guardrails', url: 'https://antigravity.google/docs/learn/verification-and-guardrails/', source: 'Antigravity' },
-          { label: 'OpenAI：Harness Engineering 実践リファレンス', url: 'https://openai.com/index/', source: 'OpenAI' }
+          { label: 'OpenAI：Harness engineering: leveraging Codex in an agent-first world（2026-02-11）', url: 'https://openai.com/index/harness-engineering/', source: 'OpenAI' }
         ]
       },
 
@@ -330,7 +330,7 @@
           pitfall: 'プロンプトを調整するたびに直近の 1 問が直ったことだけを見て、過去ケースを再実行せず「A を直して B を壊す」を繰り返すこと。'
         },
         openResources: [
-          { label: 'Anthropic：Demystifying Evals for AI Agents（必読の評価実践ガイド）', url: 'https://www.anthropic.com/engineering', source: 'Anthropic' },
+          { label: 'Anthropic：Demystifying Evals for AI Agents（2026-01-09 評価実践ガイド）', url: 'https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents', source: 'Anthropic' },
           { label: 'OpenAI Evals オープンソース評価フレームワーク（GitHub）', url: 'https://github.com/openai/evals', source: 'GitHub' }
         ]
       },

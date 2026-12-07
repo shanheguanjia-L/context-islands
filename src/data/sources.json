@@ -9,7 +9,9 @@
   "sources": [
     {
       "id": "anthropic-engineering",
-      "name": "Anthropic Engineering",
+      "name": "Anthropic Engineering (Community RSS Mirror)",
+      "tier": "community-mirror",
+      "upstreamOwner": "Olshansk/rss-feeds (unofficial mirror of anthropic.com/engineering)",
       "type": "rss",
       "url": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
       "defaultTopic": "agent",
@@ -18,6 +20,7 @@
     {
       "id": "mcp-spec-releases",
       "name": "Model Context Protocol (MCP)",
+      "tier": "official",
       "type": "github-releases",
       "repo": "modelcontextprotocol/modelcontextprotocol",
       "defaultTopic": "mcp",
@@ -26,6 +29,7 @@
     {
       "id": "anthropic-skills-commits",
       "name": "Anthropic Skills Repo",
+      "tier": "official",
       "type": "github-commits",
       "repo": "anthropics/skills",
       "defaultTopic": "skill",
@@ -34,6 +38,7 @@
     {
       "id": "google-gemini-sdk",
       "name": "Google Gemini JS SDK Releases",
+      "tier": "official",
       "type": "github-releases",
       "repo": "googleapis/js-genai",
       "defaultTopic": "models",
@@ -42,6 +47,7 @@
     {
       "id": "openai-agents-sdk",
       "name": "OpenAI Agents SDK Releases",
+      "tier": "official",
       "type": "github-releases",
       "repo": "openai/openai-agents-python",
       "defaultTopic": "agent",
@@ -50,6 +56,7 @@
     {
       "id": "huggingface-blog",
       "name": "Hugging Face Blog",
+      "tier": "official",
       "type": "rss",
       "url": "https://huggingface.co/blog/feed.xml",
       "defaultTopic": "ml-dl",
@@ -58,6 +65,7 @@
     {
       "id": "simon-willison-ai",
       "name": "Simon Willison Weblog (AI & Tools)",
+      "tier": "official",
       "type": "rss",
       "url": "https://simonwillison.net/atom/everything/",
       "defaultTopic": "context",

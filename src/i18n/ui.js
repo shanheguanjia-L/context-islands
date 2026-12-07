@@ -34,7 +34,7 @@
       langLabel: '語言',
 
       heroKicker: '當前階段｜{label}',
-      heroTitle: '脈絡群島 2.0：從零開始到 L4 雲端代理指揮中心',
+      heroTitle: '脈絡群島 3.0：從零開始到 L4 雲端代理指揮中心',
       heroDesc: '完全不會寫程式也能從 S0 啟航訓練營起步，每關皆附白話名詞速讀；已有開發經驗者可一鍵開啟自由模式直跳 L3→L4 雲端架構實戰。全 15 張工單對齊 Antigravity、Google Cloud Learn 與官方技術文件。',
       statCleared: '已結案工單',
       statOverall: 'L0→L4 綜合戰力',
@@ -155,7 +155,7 @@
       causeBudget: '預算水位耗盡（雲端與 Token 成本失控）',
       causeSecurity: '資安護盾擊穿（權限或資料外洩事件）',
       postmortemLog: '[POSTMORTEM] 已完成 P0 事故回滾，三條指標恢復至最低應急水位（60%），重新進入排查。',
-      errImportFormat: '匯入檔案格式不符或版本不相容（需為脈絡群島 v2 備份）。',
+      errImportFormat: '匯入檔案格式不符或版本不相容（需為脈絡群島備份檔）。',
       errImportJson: 'JSON 解析失敗，請確認檔案未損毀。',
 
       valTriageNeed: '請先點選至少 1 行有問題的內容，並選擇一個修復方案。',
@@ -213,7 +213,7 @@
       langLabel: '语言',
 
       heroKicker: '当前阶段｜{label}',
-      heroTitle: '脉络群岛 2.0：从零开始到 L4 云端代理指挥中心',
+      heroTitle: '脉络群岛 3.0：从零开始到 L4 云端代理指挥中心',
       heroDesc: '完全不会写代码也能从 S0 启航训练营起步，每关皆附白话名词速读；已有开发经验者可一键开启自由模式直跳 L3→L4 云端架构实战。全 15 张工单对齐 Antigravity、Google Cloud Learn 与官方技术文档。',
       statCleared: '已结案工单',
       statOverall: 'L0→L4 综合战力',
@@ -333,7 +333,7 @@
       causeBudget: '预算水位耗尽（云端与 Token 成本失控）',
       causeSecurity: '安全护盾击穿（权限或数据泄漏事件）',
       postmortemLog: '[POSTMORTEM] 已完成 P0 事故回滚，三条指标恢复至最低应急水位（60%），重新进入排查。',
-      errImportFormat: '导入文件格式不符或版本不兼容（需为脉络群岛 v2 备份）。',
+      errImportFormat: '导入文件格式不符或版本不兼容（需为脉络群岛备份文件）。',
       errImportJson: 'JSON 解析失败，请确认文件未损坏。',
 
       valTriageNeed: '请先点选至少 1 行有问题的内容，并选择一个修复方案。',
@@ -391,7 +391,7 @@
       langLabel: 'Language',
 
       heroKicker: 'CURRENT TIER | {label}',
-      heroTitle: 'Context Islands 2.0: From Zero to L4 Cloud & AI Agent Ops',
+      heroTitle: 'Context Islands 3.0: From Zero to L4 Cloud & AI Agent Ops',
       heroDesc: 'Start with zero coding experience in Sector 0 with plain-English primers on every mission, or unlock Free Mode to jump straight into L3→L4 cloud architecture & agentic guardrails. All 15 missions map directly to Google Antigravity, Google Cloud Learn, and GCP Docs.',
       statCleared: 'Missions Cleared',
       statOverall: 'L0→L4 Mastery',
@@ -511,7 +511,7 @@
       causeBudget: 'Budget Runway depleted (Runaway Cloud/Token Cost)',
       causeSecurity: 'Security Shield breached (Privilege or Data Leak)',
       postmortemLog: '[POSTMORTEM] P0 rollback complete. All metrics restored to emergency floor (60%). Restarting triage.',
-      errImportFormat: 'Invalid backup format or unsupported version (expected Context Islands v2 backup).',
+      errImportFormat: 'Invalid backup format or unsupported version (expected Context Islands backup).',
       errImportJson: 'Failed to parse JSON. Please verify the file is intact.',
 
       valTriageNeed: 'Please flag at least 1 buggy line and pick a remediation option.',
@@ -569,7 +569,7 @@
       langLabel: '言語',
 
       heroKicker: '現在の到達度｜{label}',
-      heroTitle: 'コンテキスト諸島 2.0：ゼロから学ぶ L4 クラウド＆エージェント指令室',
+      heroTitle: 'コンテキスト諸島 3.0：ゼロから学ぶ L4 クラウド＆エージェント指令室',
       heroDesc: 'プログラミング未経験でも S0 入門キャンプから始められ、全ミッションに 30 秒用語ガイド付き。開発経験者は自由モードで L3→L4 のクラウド障害対応へ直行できます。全 15 問が Google Antigravity・Google Cloud Learn・公式ドキュメントに対応。',
       statCleared: '解決済みインシデント',
       statOverall: 'L0→L4 総合習熟度',
@@ -689,7 +689,7 @@
       causeBudget: '予算残量が枯渇（クラウド・トークン費用の暴走）',
       causeSecurity: 'セキュリティ盾が突破（権限昇格・情報漏洩）',
       postmortemLog: '[POSTMORTEM] P0 ロールバック完了。全指標を緊急復旧ライン（60%）へ戻し、トリアージを再開します。',
-      errImportFormat: 'バックアップ形式またはバージョンが不正です（コンテキスト諸島 v2 形式が必要です）。',
+      errImportFormat: 'バックアップ形式またはバージョンが不正です（コンテキスト諸島のバックアップ形式が必要です）。',
       errImportJson: 'JSON の解析に失敗しました。ファイルが破損していないか確認してください。',
 
       valTriageNeed: '問題のある行を 1 行以上選択し、修正方針も選んでください。',

@@ -87,7 +87,7 @@
           'div',
           null,
           dom.el('div', { className: 'brand-title' }, tr('brandTitle')),
-          dom.el('div', { className: 'brand-sub' }, 'CS CORE × AI FRONTIER × RPG')
+          dom.el('div', { className: 'brand-sub' }, tr('brandSub'))
         )
       ),
       dom.el(

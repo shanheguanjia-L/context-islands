@@ -2,7 +2,7 @@
 
 [English](README.md) · **繁體中文** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-一套**零安裝、打開瀏覽器就能玩、非營利且可全自動持續更新**的四語系遊戲化學習平台（支援 English、繁體中文、简体中文、日本語，開門即可一鍵選擇語言、四語進度完全共用）：結合 **第一性原理（First Principles）**、**八角框架（Octalysis）**、**番茄鐘（Pomodoro）**、**複利滾雪球（Compound Snowball）** 與 **刻意練習（Deliberate Practice）**，讓完全零基礎的人也能每天花 15 分鐘無痛起步、學以致用。
+一套**零安裝、打開瀏覽器就能玩、非營利且可全自動持續更新**的四語系遊戲化學習平台（支援 English、繁體中文、简体中文、日本語，開門即可一鍵選擇語言、四語進度完全共用）：結合 **第一性原理（First Principles）**、**八角框架（Octalysis，周郁凱提出）**、**番茄鐘（Pomodoro，Francesco Cirillo）**、**複利滾雪球（`1.01^n`，James Clear 推廣）** 與 **刻意練習（K. Anders Ericsson）**，讓完全零基礎的人也能每天花 15 分鐘無痛起步、學以致用。完整出處與來源查核見 [SOURCES.md](SOURCES.md)。
 
 - **線上直接玩（繁體中文）**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hant>
 - **English (Default)**：<https://shanheguanjia-l.github.io/context-islands/>
@@ -16,13 +16,14 @@
 | **🏛️ 傳統資工底層群島** | **Evergreen（固化）** | 11 堂課：0 與 1／邏輯閘 → CPU/記憶體/OS → 微積分／線性代數／離散數學與圖論 → 資料結構與演算法（Big-O）→ LeetCode 6 大思維 × APCS 觀念 → 程式思維、HTTP/API、Git 與資料庫 SQL（ACID） | 底層邏輯數十年不變，一次整理固化，串聯 Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、Hello Algo、MIT、CMU、NeetCode 等免費開源教材 |
 | **🚀 生成式 AI 演進群島** | **Rolling（持續迭代）** | 9 堂課：ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → 軟體測試與 AI Eval 驗收官 → 10 分鐘生活落地任務包 | 隨前沿模型（Gemini 4、Claude、GPT 新代）與開源工具持續迭代 |
 | **🎮 雲端代理指揮中心 RPG** | **實戰值班室** | 5 大戰區 × 15 張 L0→L4 真實事故工單（逐行找碴 → 護欄組裝 → 先預測再上線＋追問驗收） | 對齊 Google Antigravity、Google Cloud Learn 與 GCP 官方技術文件 |
-| **📡 AI 前沿雷達站** | **全自動排程** | 標註時間點（`publishedAt`）的開源 AI 動態時間軸 | 由 GitHub Actions 每 3 天自動巡檢開源來源、通過全站測試後直推 `main` |
+| **📡 AI 前沿雷達站** | **滾動查核** | 標註已查核發布日期（`publishedAt`）的開源 AI 動態時間軸 | 巡檢 [sources.json](src/data/sources.json)（6 個官方源＋1 個社群 RSS 鏡像），通過全站測試與死連結體檢後更新 |
 
 ## 離線遊玩與本機驗證
 
 - **直接離線開玩**：下載專案後雙擊打開 `index.html`（零外部依賴、免 API Key、進度存於 `localStorage` 並支援 JSON 匯出／匯入）。
 - **本機靜態伺服器**：`python3 -m http.server 8791`
 - **執行完整測試（Node.js 22+）**：`node --test tests/*.test.js`
+- **本機發布前安全閘門**：`node tools/auto_publish.js`（預設只讀預覽，檢查簡中同步、全站測試、4 語連結巡檢與密鑰掃描；加 `--commit` 僅建立本機提交，不自動推送）
 
 ## 授權
 

@@ -872,7 +872,7 @@
         ]
       },
       "triage": {
-        "prompt": "查看下方团队的 CLI 代理启动脚本，点击造成 Context 爆炸与杂讯污染的 2 行，并选最佳修法。",
+        "prompt": "查看下方团队的 CLI 代理启动脚本（教学示意包装脚本，非特定 CLI 真实旗标规格），点击造成 Context 爆炸与杂讯污染的 2 行，并选最佳修法。",
         "language": "bash",
         "lines": [
           "#!/usr/bin/env bash",
@@ -1429,7 +1429,7 @@
         ]
       },
       "triage": {
-        "prompt": "查看下方代理安全设置 JSON，点击最致命的 3 行错误配置，并选出正确的防御强化方案。",
+        "prompt": "查看下方简化概念示意的代理安全设置 JSON（实际 Antigravity 以 `agy --sandbox` / `\"enableTerminalSandbox\": true`、Permissions 与 Lifecycle Hooks 设置），点击最致命的 3 行错误配置，并选出正确的防御强化方案。",
         "language": "json",
         "lines": [
           "{",
@@ -1523,7 +1523,7 @@
         "boundaryOptions": {
           "b1": {
             "label": "若白名单允许访问公开 GitHub／Slack Webhook，攻击者可将项目代码塞进 URL 参数或 Issue 留言外带（Data Exfiltration）",
-            "explanation": "非常敏锐！这叫「利用合法白名单通道外带数据」，因此读取外部不受信任内容时，同时不应挂载对外发文／发信的写入工具（Lethal Trifecta）。"
+            "explanation": "非常敏锐！这叫「利用合法白名单通道外带数据」，因此读取外部不受信任内容时，同时不应挂载对外发文／发信的写入工具（即 Simon Willison 于 2025 年提出的「致命三角 Lethal Trifecta」）。"
           },
           "b2": {
             "label": "设置档使用 JSON 格式会被浏览器缓存",
@@ -1987,7 +1987,7 @@
         "businessImpact": "GKE 上的 AI 推论与文件处理工作负载全部停摆。",
         "initialLogs": [
           "[GKE-POD] HTTPSConnectionPool(host=\"aiplatform.googleapis.com\"): ConnectTimeoutError",
-          "[VPC-FLOW] src=10.20.1.14 dst=199.36.153.8:443 bytes_sent=180 disposition=DENIED_EGRESS",
+          "[VPC-FLOW] src=10.20.1.14 dst=199.36.153.4:443 bytes_sent=180 disposition=DENIED_EGRESS (restricted.googleapis.com)",
           "[SUBNET] privateIpGoogleAccess: false"
         ]
       },

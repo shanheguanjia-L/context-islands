@@ -67,41 +67,41 @@
     },
 
     radarItems: {
-      'RADAR-2026-12-HARNESS': {
+      'RADAR-2026-11-MODELS': {
+        topicLabel: 'Frontier Model Evolution',
+        title: 'Gemini 4 Generation Multimodal & Long-Horizon Reasoning Models: Tool Calling Becomes Baseline',
+        summary: 'As Google DeepMind rolled out Gemini 4 (Argon, Carbon, Hydrogen, Neon) across Sep–Nov 2026, long context, code reasoning, and multi-step tool use became baseline—shifting learning focus to problem decomposition and verification.',
+        firstPrincipleHint: 'The faster models evolve, the more valuable unchanging first principles and verification habits become.'
+      },
+      'RADAR-2026-07-MCP': {
+        topicLabel: 'MCP Tool Protocol',
+        title: 'MCP Spec Evolves (2026-07-28): Universal Connector for Files, Browsers, Databases, and Cloud Services',
+        summary: 'Since its Nov 2024 launch, MCP has matured into a cross-ecosystem protocol for extending AI capabilities while managing security risk with read-only defaults and human-in-the-loop approval boundaries.',
+        firstPrincipleHint: 'Standard protocols shrink M x N integration cost to M + N—always lock down least-privilege access before enabling tools.'
+      },
+      'RADAR-2026-02-HARNESS': {
         topicLabel: 'Harness & Verification Engineering',
-        title: 'From Prompts to Harnesses: 2026 Agent Engineering Centers on Automated Verification Loops',
-        summary: 'As next-generation reasoning models leap ahead, the bottleneck is no longer whether the model can write the code, but whether the surrounding harness provides sandboxes, automated tests, spec checks, and rollback safeguards.',
+        title: 'From Prompts to Harnesses: OpenAI Publishes "Harness Engineering" on Automated Verification Loops',
+        summary: 'OpenAI engineering detailed building an agent-first product: the bottleneck is no longer whether the model can write code, but whether the surrounding harness enforces sandboxes, architectural boundaries, and automated feedback loops.',
         firstPrincipleHint: 'Turn expectations for AI from verbal reminders into executable automated test gates.'
       },
-      'RADAR-2026-11-SKILLS': {
+      'RADAR-2025-09-CONTEXT': {
+        topicLabel: 'Context Engineering',
+        title: 'Effective Context Engineering: Compaction, Working-Set Isolation, and Tiered External Memory',
+        summary: 'Anthropic engineering highlights that a huge context window is not a license to dump everything in; proactive compaction, subagent isolation, and structured notes dramatically reduce drift and amnesia on long tasks.',
+        firstPrincipleHint: 'A small, high signal-to-noise context always beats a giant window stuffed with historical noise.'
+      },
+      'RADAR-2025-09-SKILLS': {
         topicLabel: 'Skill Packaging',
-        title: 'Progressive-Disclosure Skills Go Mainstream: Load SOPs on Demand Without Blowing Up Context',
+        title: 'Agent Skills Open-Source Repo Launches: Progressive-Disclosure `SKILL.md` Cards Save Context',
         summary: 'Instead of cramming every instruction into one massive system prompt, teams split workflows into standalone `SKILL.md` cards so agents load details and scripts only when a matching task appears.',
         firstPrincipleHint: 'Anything you repeat more than three times is worth extracting into a standalone Skill for compounding leverage.'
       },
-      'RADAR-2026-10-CONTEXT': {
-        topicLabel: 'Context Engineering',
-        title: 'Effective Context Engineering: Compaction, Working-Set Isolation, and Tiered External Memory',
-        summary: 'A huge context window is not a license to dump everything in; proactive compaction, subagent research isolation, and structured notes dramatically reduce drift and amnesia on long tasks.',
-        firstPrincipleHint: 'A small, high signal-to-noise context always beats a giant window stuffed with historical noise.'
-      },
-      'RADAR-2026-09-MCP': {
-        topicLabel: 'MCP Tool Protocol',
-        title: 'MCP Ecosystem Matures: A Universal Connector for Files, Browsers, Databases, and Cloud Services',
-        summary: 'Both developers and everyday users can extend AI capabilities through standardized MCP servers while controlling security risk with read-only defaults and human-in-the-loop approval boundaries.',
-        firstPrincipleHint: 'Standard protocols shrink M x N integration cost to M + N—always lock down least-privilege access before enabling tools.'
-      },
-      'RADAR-2026-08-AGENTS': {
+      'RADAR-2025-06-AGENTS': {
         topicLabel: 'AI Agents & Multi-Agent Systems',
-        title: 'Multi-Agent Collaboration Patterns: Coordinator Dispatch, Parallel Research Subagents, and Independent Verifiers',
-        summary: 'Splitting one sprawling task across Explorer, Builder, and Reviewer roles keeps each context window focused on a single objective, making complex work controllable and verifiable.',
+        title: 'Multi-Agent Research System Architecture: Coordinator Dispatch, Parallel Subagents, and Verification',
+        summary: 'Anthropic documented its multi-agent research system: splitting sprawling work across Explorer, Builder, and Reviewer roles keeps each context window focused and verifiable.',
         firstPrincipleHint: 'Division of labor is fundamentally about isolating context and cross-verifying outputs.'
-      },
-      'RADAR-2026-07-MODELS': {
-        topicLabel: 'Frontier Model Evolution',
-        title: 'Next-Gen Multimodal & Long-Horizon Reasoning Models: Tool Calling and Autonomous Debugging Become Baseline',
-        summary: 'With Gemini 4 and peer frontier models pushing boundaries in long context, code reasoning, and multi-step tool use, the focus of learning shifts to problem decomposition, architectural intuition, and real-world workflows.',
-        firstPrincipleHint: 'The faster models evolve, the more valuable unchanging first principles and verification habits become.'
       }
     },
 
@@ -183,7 +183,7 @@
         },
         openResources: [
           { label: 'OSTEP: Operating Systems: Three Easy Pieces (Free Open Textbook)', url: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', source: 'UW-Madison' },
-          { label: 'Latency Numbers Every Programmer Should Know', url: 'https://gist.github.com/jboner/2841832', source: 'GitHub' }
+          { label: 'Latency Numbers Every Programmer Should Know (orig. Jeff Dean / Peter Norvig, ~2012 baseline)', url: 'https://gist.github.com/jboner/2841832', source: 'Jeff Dean / jboner' }
         ]
       },
 
@@ -342,7 +342,7 @@
           pitfall: 'Applying binary search without verifying its precondition (like sorted order), resulting in silently wrong answers.'
         },
         openResources: [
-          { label: 'Hello Algo: Complexity Analysis & Search/Sort Animations', url: 'https://www.hello-algo.com/en/', source: 'Hello Algo' },
+          { label: 'Hello Algo: Complexity Analysis & Search/Sort Animations', url: 'https://www.hello-algo.com/en/chapter_computational_complexity/', source: 'Hello Algo' },
           { label: 'MIT 6.006 Introduction to Algorithms (OpenCourseWare)', url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/', source: 'MIT OCW' }
         ]
       },
@@ -463,7 +463,7 @@
         },
         openResources: [
           { label: 'MIT 6.042J Mathematics for Computer Science (Classic Discrete Math OCW)', url: 'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/', source: 'MIT OCW' },
-          { label: 'VisuAlgo: Graph Traversal & Shortest Path Animations', url: 'https://visualgo.net/en', source: 'NUS VisuAlgo' }
+          { label: 'VisuAlgo: Graph Traversal & Shortest Path Animations', url: 'https://visualgo.net/en/graphds', source: 'NUS VisuAlgo' }
         ]
       },
 

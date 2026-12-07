@@ -64,41 +64,41 @@
     "aiPolicy": "生成式 AI 与前沿工具持续自动迭代（Rolling）"
   },
   "radarItems": {
-    "RADAR-2026-12-HARNESS": {
+    "RADAR-2026-11-MODELS": {
+      "topicLabel": "前沿模型迭代",
+      "title": "Gemini 4 世代多模态与长程推理模型登场：工具调用与自主调试成为基本盘",
+      "summary": "随 Google DeepMind 于 2026 年 9–11 月陆续推出 Gemini 4（Argon / Carbon / Hydrogen / Neon），长上下文、代码推演与多步骤工具调用成为基本能力，学习重心转向问题拆解与验证设计。",
+      "firstPrincipleHint": "模型迭代越快，越要抓住不变的第一性原理与验证习惯。"
+    },
+    "RADAR-2026-07-MCP": {
+      "topicLabel": "MCP 工具协定",
+      "title": "MCP 规格持续演进（2026-07-28 版）：统一接头连接文件、浏览器、数据库与云端服务",
+      "summary": "自 2024 年 11 月发布以来，MCP 已成熟为跨工具标准协定；开发者与一般用户可透过标准化 MCP Server 扩充 AI 手脚，同时搭配唯读默认与人工确认边界控管安全风险。",
+      "firstPrincipleHint": "标准协定把 M×N 的集成成本降为 M+N，打开权限前先锁最小权限。"
+    },
+    "RADAR-2026-02-HARNESS": {
       "topicLabel": "Harness & 验证工程",
-      "title": "从 Prompt 到 Harness：2026 代理工程的核心已转向「自动验证循环」",
-      "summary": "随着新一代推理模型能力大幅跃升，瓶颈不再是「模型写不写得出来」，而是外围有没有沙盒、自动化测试、规格检查与回滚机制。",
+      "title": "从 Prompt 到 Harness：OpenAI 发表〈Harness Engineering〉确立「自动验证循环」范式",
+      "summary": "OpenAI 工程团队分享以代理优先方式建置产品的经验：瓶颈不再是模型写不写得出来，而是外围是否具备沙盒环境、架构边界检查、自动化测试与回馈修正循环。",
       "firstPrincipleHint": "把对 AI 的期待，从「口头提醒」转换成「可运行的自动化测试闸门」。"
     },
-    "RADAR-2026-11-SKILLS": {
+    "RADAR-2025-09-CONTEXT": {
+      "topicLabel": "Context Engineering",
+      "title": "Effective Context Engineering：上下文压缩、工作集隔离与外部记忆分层",
+      "summary": "Anthropic 工程专文指出：长窗口不代表可以无脑塞数据；主动摘要（Compaction）、子代理隔离研究与结构化笔记，能显著减少长任务失忆与漂移。",
+      "firstPrincipleHint": "高讯噪比的小脉络，永远打赢塞满历史杂讯的超大窗口。"
+    },
+    "RADAR-2025-09-SKILLS": {
       "topicLabel": "Skills 技能封装",
-      "title": "渐进揭露型 Skill 成为主流：按需加载 SOP 避免撑爆 Context",
+      "title": "Agent Skills 开源仓库上线：以渐进揭露 `SKILL.md` 按需加载 SOP 避免撑爆 Context",
       "summary": "不再把所有指令塞进单一超大系统提示词，而是拆成独立 `SKILL.md` 技能卡，让 Agent 只在侦测到对应任务时才加载细节与脚本。",
       "firstPrincipleHint": "日常重复做超过 3 次的事，都值得抽成独立 Skill 产生复利。"
     },
-    "RADAR-2026-10-CONTEXT": {
-      "topicLabel": "Context Engineering",
-      "title": "Effective Context Engineering：上下文压缩、工作集隔离与外部记忆分层",
-      "summary": "长窗口不代表可以无脑塞数据；主动摘要（Compaction）、子代理隔离研究与结构化笔记，能显著减少长任务失忆与漂移。",
-      "firstPrincipleHint": "高讯噪比的小脉络，永远打赢塞满历史杂讯的超大窗口。"
-    },
-    "RADAR-2026-09-MCP": {
-      "topicLabel": "MCP 工具协定",
-      "title": "MCP 生态成熟：统一接头连接文件、浏览器、数据库与云端服务",
-      "summary": "开发者与一般用户都能透过标准化 MCP Server 扩充 AI 手脚，同时搭配唯读默认与人工确认边界控管安全风险。",
-      "firstPrincipleHint": "标准协定把 M×N 的集成成本降为 M+N，打开权限前先锁最小权限。"
-    },
-    "RADAR-2026-08-AGENTS": {
+    "RADAR-2025-06-AGENTS": {
       "topicLabel": "AI Agents & 多代理",
-      "title": "多代理协作模式：协调者分派、子代理平行研究与独立验证角色",
-      "summary": "将单一庞大任务拆给「探索者、实作者、审查者」分工，避免单一窗口混杂太多目标，让复杂任务可控且可验证。",
+      "title": "多代理研究系统架构：协调者分派、子代理平行研究与独立验证角色",
+      "summary": "Anthropic 公开多代理研究系统实战：将单一庞大任务拆给「探索者、实作者、审查者」分工，避免单一窗口混杂太多目标，让复杂任务可控且可验证。",
       "firstPrincipleHint": "分工的本质是隔离脉络与互相交叉验收。"
-    },
-    "RADAR-2026-07-MODELS": {
-      "topicLabel": "前沿模型迭代",
-      "title": "新一代多模态与长程推理模型：工具调用与自主调试成为基本盘",
-      "summary": "随着 Gemini 4 与各大前沿模型在长上下文、代码推演与多步骤工具调用持续突破，学习重心已转向问题拆解、架构直觉与真实生活应用。",
-      "firstPrincipleHint": "模型迭代越快，越要抓住不变的第一性原理与验证习惯。"
     }
   },
   "modules": {
@@ -195,9 +195,9 @@
           "source": "UW-Madison"
         },
         {
-          "label": "Latency Numbers Every Programmer Should Know",
+          "label": "Latency Numbers Every Programmer Should Know（原出自 Jeff Dean / Peter Norvig，2012 基准表）",
           "url": "https://gist.github.com/jboner/2841832",
-          "source": "GitHub"
+          "source": "Jeff Dean / jboner"
         }
       ]
     },
@@ -728,7 +728,7 @@
         },
         {
           "label": "Google Antigravity Learn：Prompting",
-          "url": "https://antigravity.google/docs/learn/",
+          "url": "https://antigravity.google/docs/learn/prompting/",
           "source": "Antigravity"
         }
       ]
@@ -775,7 +775,7 @@
         },
         {
           "label": "Google Antigravity Learn：Context & Tokens",
-          "url": "https://antigravity.google/docs/learn/",
+          "url": "https://antigravity.google/docs/learn/context-and-tokens/",
           "source": "Antigravity"
         }
       ]
@@ -826,8 +826,8 @@
           "source": "Antigravity"
         },
         {
-          "label": "OpenAI：Harness Engineering 实践参考",
-          "url": "https://openai.com/index/",
+          "label": "OpenAI：Harness engineering: leveraging Codex in an agent-first world（2026-02-11）",
+          "url": "https://openai.com/index/harness-engineering/",
           "source": "OpenAI"
         }
       ]
@@ -1014,8 +1014,8 @@
       },
       "openResources": [
         {
-          "label": "Anthropic：Demystifying Evals for AI Agents（必读评测实战）",
-          "url": "https://www.anthropic.com/engineering",
+          "label": "Anthropic：Demystifying Evals for AI Agents（2026-01-09 评测实战）",
+          "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
           "source": "Anthropic"
         },
         {

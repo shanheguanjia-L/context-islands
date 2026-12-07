@@ -2,7 +2,7 @@
 
 [English](README.md) · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · **日本語**
 
-**インストール不要・ブラウザを開くだけですぐ学べる** 4 言語対応（English・繁體中文・简体中文・日本語／トップ画面からワンクリック選択・進捗完全共有）の非営利オープンソース学習プラットフォームです。**第一原理思考**・**オクタリシス（8 駆動力）**・**ポモドーロ**・**複利スノーボール（`1.01^n`）**・**忘却曲線復習**を組み合わせ、未経験から L4 クラウド＆AI エージェント設計まで 1 日 15 分で積み上げられます。
+**インストール不要・ブラウザを開くだけですぐ学べる** 4 言語対応（English・繁體中文・简体中文・日本語／トップ画面からワンクリック選択・進捗完全共有）の非営利オープンソース学習プラットフォームです。**第一原理思考**・**オクタリシス（Yu-kai Chou 提唱）**・**ポモドーロ（Francesco Cirillo）**・**複利スノーボール（`1.01^n`、James Clear）**・**間隔反復復習**を組み合わせ、未経験から L4 クラウド＆AI エージェント設計まで 1 日 15 分で積み上げられます。出典と一次情報の完全一覧は [SOURCES.md](SOURCES.md) を参照してください。
 
 - **オンラインでプレイ（日本語）**：<https://shanheguanjia-l.github.io/context-islands/?lang=ja>
 - **English (Default)**：<https://shanheguanjia-l.github.io/context-islands/>
@@ -16,7 +16,7 @@
 | **🏛️ CS 基礎諸島** | **Evergreen（不変）** | 全 11 講座：0 と 1・論理ゲート → CPU/メモリ/OS → 微積分・線形代数・離散数学 → データ構造と Big-O → LeetCode 6 思考 → HTTP/API・Git・SQL（ACID） | Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、MIT OCW など世界最高水準の無料一次教材と連携 |
 | **🚀 生成 AI 進化諸島** | **Rolling（自動更新）** | 全 9 講座：ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → テスト＆AI Eval → 10 分実践タスク | 最前線モデルとオープンソース動向に合わせて継続進化 |
 | **🎮 クラウド＆AI 指令室 RPG** | **実践障害対応** | 5 セクター × 15 インシデント（行単位トリアージ → ガードレール構築 → 事前予測＆L4 面接試問） | Google Antigravity・Google Cloud Learn・GCP 公式ドキュメント準拠 |
-| **📡 AI 最前線レーダー** | **自動巡回** | 日付付きのオープンソース AI 動向タイムライン | GitHub Actions が 3 日ごとに一次情報を巡回し、全テスト通過後に自動反映 |
+| **📡 AI 最前線レーダー** | **継続検証** | 一次情報に基づき検証した公開日付き AI タイムライン | [sources.json](src/data/sources.json)（公式 6 ソース＋コミュニティ RSS ミラー 1 件）を巡回し、全自動テストとリンク検査を通過後に反映 |
 
 ## オフライン実行とテスト
 

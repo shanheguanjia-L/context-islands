@@ -1,4 +1,6 @@
 :root {
+  color-scheme: dark;
+
   /* Core Tactical SRE Dark Surfaces */
   --bg-canvas: #0a0e14;
   --bg-surface: #111722;

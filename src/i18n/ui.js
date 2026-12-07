@@ -17,8 +17,8 @@
 
   const UI_STRINGS = {
     'zh-Hant': {
-      docTitle: '脈絡群島 2.0｜從零到 L4 雲端代理指揮中心',
-      brandTitle: '脈絡群島 2.0',
+      docTitle: '脈絡群島 3.0｜傳統資工底層 × 生成式 AI 演進共學基地',
+      brandTitle: '脈絡群島 3.0',
       brandSub: 'L0→L4 CLOUD AGENT OPS',
       metricSla: 'SLA 穩定度',
       metricBudget: '預算水位',
@@ -185,12 +185,19 @@
       predictFailTitle: '邊界預測偏離真實風險',
       interviewPassTitle: '工單結案！評級 {grade}',
       interviewPassLog: '[RESOLVED] 工單 {id} 結案！評級 {grade}（失誤 {mistakes} 次），三條指標回復 +10%。',
-      interviewFailTitle: '追問驗收未過關'
+      interviewFailTitle: '追問驗收未過關',
+      navHub: '總覽中樞',
+      navCs: '🏛️ 資工底層',
+      navAi: '🚀 AI 演進',
+      navRpg: '🎮 實戰 RPG',
+      navRadar: '📡 前沿雷達',
+      toastPomodoroDone: '🍅 完成 1 顆番茄鐘（+{min} 分鐘）！複利雪球持續滾動中。',
+      toastModuleCleared: '✓ 已掌握 {id}！複利雪球已推進，藍圖已收錄圖鑑。'
     },
 
     'zh-Hans': {
-      docTitle: '脉络群岛 2.0｜从零到 L4 云端代理指挥中心',
-      brandTitle: '脉络群岛 2.0',
+      docTitle: '脉络群岛 3.0｜传统资工底层 × 生成式 AI 演进共学基地',
+      brandTitle: '脉络群岛 3.0',
       brandSub: 'L0→L4 CLOUD AGENT OPS',
       metricSla: 'SLA 稳定度',
       metricBudget: '预算水位',
@@ -356,12 +363,19 @@
       predictFailTitle: '边界预测偏离真实风险',
       interviewPassTitle: '工单结案！评级 {grade}',
       interviewPassLog: '[RESOLVED] 工单 {id} 结案！评级 {grade}（失误 {mistakes} 次），三条指标恢复 +10%。',
-      interviewFailTitle: '追问验收未过关'
+      interviewFailTitle: '追问验收未过关',
+      navHub: '总览中枢',
+      navCs: '🏛️ 资工底层',
+      navAi: '🚀 AI 演进',
+      navRpg: '🎮 实战 RPG',
+      navRadar: '📡 前沿雷达',
+      toastPomodoroDone: '🍅 完成 1 颗番茄钟（+{min} 分钟）！复利雪球持续滚动中。',
+      toastModuleCleared: '✓ 已掌握 {id}！复利雪球已推进，蓝图已收录图鉴。'
     },
 
     en: {
-      docTitle: 'Context Islands 2.0 | From Zero to L4 Cloud Agent War Room',
-      brandTitle: 'Context Islands 2.0',
+      docTitle: 'Context Islands 3.0 | CS First Principles x Auto-Evolving GenAI Hub',
+      brandTitle: 'Context Islands 3.0',
       brandSub: 'L0→L4 CLOUD AGENT OPS',
       metricSla: 'SLA Stability',
       metricBudget: 'Budget Runway',
@@ -527,12 +541,19 @@
       predictFailTitle: 'Prediction Missed the Primary Risk',
       interviewPassTitle: 'Incident Resolved! Grade {grade}',
       interviewPassLog: '[RESOLVED] {id} closed with Grade {grade} ({mistakes} mistake(s)). Metrics recovered +10%.',
-      interviewFailTitle: 'Defense Answer Needs More Rigor'
+      interviewFailTitle: 'Defense Answer Needs More Rigor',
+      navHub: 'Hub',
+      navCs: 'CS Core',
+      navAi: 'AI Frontier',
+      navRpg: 'Ops RPG',
+      navRadar: 'AI Radar',
+      toastPomodoroDone: 'Pomodoro complete (+{min} min)! Your compound snowball grew.',
+      toastModuleCleared: 'Mastered {id}! Compound snowball updated and blueprint saved.'
     },
 
     ja: {
-      docTitle: 'コンテキスト諸島 2.0｜ゼロから L4 クラウド＆AIエージェント指令室',
-      brandTitle: 'コンテキスト諸島 2.0',
+      docTitle: 'コンテキスト諸島 3.0｜CS基礎 × 生成AI自動進化ラーニングハブ',
+      brandTitle: 'コンテキスト諸島 3.0',
       brandSub: 'L0→L4 CLOUD AGENT OPS',
       metricSla: 'SLA 安定度',
       metricBudget: '予算残量',
@@ -698,7 +719,14 @@
       predictFailTitle: '境界リスクの予測が外れました',
       interviewPassTitle: 'インシデント解決！評価 {grade}',
       interviewPassLog: '[RESOLVED] {id} 解決！評価 {grade}（ミス {mistakes} 回）、全指標 +10% 回復。',
-      interviewFailTitle: '口頭試問の回答が不十分です'
+      interviewFailTitle: '口頭試問の回答が不十分です',
+      navHub: '総合ハブ',
+      navCs: '🏛️ CS 基礎',
+      navAi: '🚀 AI 進化',
+      navRpg: '🎮 実戦 RPG',
+      navRadar: '📡 AI レーダー',
+      toastPomodoroDone: '🍅 ポモドーロ完了（+{min} 分）！複利スノーボールが成長しました。',
+      toastModuleCleared: '✓ {id} を習得しました！知識図鑑に保存されました。'
     }
   };
 

@@ -1,63 +1,53 @@
-# 脈絡群島 2.0：從零開始到 L4 雲端代理指揮中心
+# 脈絡群島 3.0：非營利開源共學基地（傳統資工底層 × 生成式 AI 自動演進）
 
 [English](README.en.md) ・ [日本語](README.ja.md)
 
-一套**零安裝、打開瀏覽器就能玩**的四語系互動式學習遊戲（**繁體中文／简体中文／English／日本語**，右上角可隨時即時切換且進度完全共用）：帶你從**完全不會寫程式（L0）**起步，一路練到能獨立審查 AI 代理、讀懂關鍵程式碼／設定檔、設計 **Google Cloud（GCP）＋ Antigravity 護欄**的 **L4 實戰水準**。
+一套**零安裝、打開瀏覽器就能玩、非營利且可全自動持續更新**的遊戲化學習平台：結合 **第一性原理（First Principles）**、**八角框架（Octalysis）**、**番茄鐘（Pomodoro）**、**複利滾雪球（Compound Snowball）** 與 **刻意練習（Deliberate Practice）**，讓完全零基礎的人也能每天花 15 分鐘無痛起步、學以致用。
 
 - **線上直接玩（繁體中文）**：<https://shanheguanjia-l.github.io/context-islands/>
 - **简体中文版**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hans>
 - **English**：<https://shanheguanjia-l.github.io/context-islands/?lang=en>
 - **日本語**：<https://shanheguanjia-l.github.io/context-islands/?lang=ja>
 
-## 誰適合玩？雙起點分流設計
+## 雙世界混合架構：底層固化 × AI 全自動迭代
 
-- **🌱 完全零基礎（L0 → L4 完整旅程）**：從 **S0 啟航訓練營**開始，不需任何程式基礎，先用純中文客服與會議案例建立核心觀念，再無痛跨入看懂第一份帶中文註解的 YAML 設定檔；每一關上方皆附「**30 秒白話觀念速讀與名詞卡**」。
-- **⚡ 已有 AI 系統或開發經驗（L3 → L4 跳級實戰）**：首頁一鍵開啟「**自由演練模式**」，直接切入 Antigravity 代理護欄、Cloud Run、VPC、Terraform、BigQuery 與 Vertex AI RAG 事故工單。
-
-## 核心玩法：SRE 事故指揮中心 RPG
-
-玩家扮演虛構公司「星嶼雲端（StarIsle Ops，資料全虛構，網域皆用 `.example`）」的值班人員，同時守住三條即時指標：
-
-- **SLA 穩定度（0–100%）**：服務可用性、口徑一致與防隱性 bug
-- **預算水位（0–100%）**：Token 消耗、BigQuery 掃描量與雲端擴縮成本
-- **資安護盾（0–100%）**：最小權限、無金鑰驗證、沙盒與防資料外洩
-
-每張工單皆採 **3 階段實戰閉環**（任一指標歸零將觸發 P0 緊急回滾，不會清除已通關紀錄）：
-
-1. **階段一｜逐行找碴**：親手點出有問題的指令、設定或程式碼行號，並選對修復方案（可消耗 `-5%` 預算啟動靜態掃描提示）。
-2. **階段二｜護欄組裝**：從組件池挑出正確防線填入管線槽位，體驗不同架構取捨的真實後果。
-3. **階段三｜先預測再上線＋追問驗收**：先預測這套修法在哪個邊界仍會失效並寫下至少 12 字理由（自動收錄進你的實戰圖鑑），執行金絲雀部署後回答關主／L4 面試官追問，結案評級（S / A / B）並更新 **五維能力雷達**。
-
-## 5 大戰區 × 15 張漸進式工單（對齊三份 Google 官方教材）
-
-| 戰區 | 程度 | 工單編號與主題 | 知識來源對齊 |
+| 世界 | 生命週期 | 內容範圍 | 更新策略 |
 | :--- | :--- | :--- | :--- |
-| **S0 啟航訓練營** | L0 → L1 | `OPS-001` 為什麼 AI 回答反覆？<br>`OPS-002` 為什麼 AI 失憶又亂編？<br>`OPS-003` 看懂第一份 YAML 設定檔 | 零基礎入門 · [Antigravity Learn](https://antigravity.google/docs/learn/) |
-| **S1 代理規格與脈絡** | L1 → L2 | `INC-101` 模糊規格改壞月結報表<br>`INC-102` Context 膨脹與失憶風暴<br>`INC-103` 代理無限迴圈與工具誤觸 | [Antigravity Learn](https://antigravity.google/docs/learn/)（Prompting / Tokens / Agents） |
-| **S2 驗證護欄與安全** | L2 → L3 | `INC-201` 單元測試全綠但線上白畫面<br>`INC-202` 缺沙盒與危險指令放行<br>`INC-203` Service Account 金鑰外洩 | [Antigravity Guardrails](https://antigravity.google/docs/learn/verification-and-guardrails/) + [GCP IAM 文件](https://docs.cloud.google.com/?hl=zh-tw) |
-| **S3 GCP 運算與網路** | L3 → L4 | `INC-301` Cloud Run 冷啟動與帳單雙爆<br>`INC-302` GKE／VPC 跨區斷線謎案<br>`INC-303` Terraform 漂移險刪正式庫 | [Google Cloud Learn](https://cloud.google.com/learn) + [GCP 繁中文件](https://docs.cloud.google.com/?hl=zh-tw) |
-| **S4 資料湖倉與代理 AI** | L4 終極 | `INC-401` BigQuery 一條查詢燒穿預算<br>`INC-402` Vertex AI RAG 跨部門幻覺外洩<br>`INC-403` 終極演練：代理式開放資料湖倉 | [GCP Architecture Center](https://docs.cloud.google.com/architecture/?hl=zh-tw) + Vertex AI |
+| **🏛️ 傳統資工底層群島** | **Evergreen（固化）** | 0 與 1／邏輯閘 → CPU/記憶體/OS → 微積分與向量機率直覺 → 資料結構與演算法（Big-O）→ 程式思維、HTTP/API 與 Git | 底層邏輯數十年不變，一次整理固化，串聯 Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、Hello Algo、MIT 等頂級免費開源教材 |
+| **🚀 生成式 AI 演進群島** | **Rolling（持續迭代）** | ML/DL/Transformer → Prompt Engineering → Context Engineering → Harness Engineering → MCP → Skills → AI Agents 與生活落地 | 隨前沿模型（Gemini 4、Claude、GPT 新代）與開源工具持續迭代 |
+| **🎮 雲端代理指揮中心 RPG** | **完整保留 2.0 精華** | 5 大戰區 × 15 張 L0→L4 真實事故工單（逐行找碴 → 護欄組裝 → 先預測再上線＋追問驗收） | 支援四語系即時切換與五維能力雷達 |
+| **📡 AI 前沿雷達站** | **全自動排程** | 標註時間點（`publishedAt`）的開源 AI 動態時間軸，依 Prompt / Context / Harness / MCP / Skills / Agents / Models 分類 | 由 GitHub Actions 每 3 天自動巡檢開源來源、通過全部單元測試後直推 `main`（免人工合併） |
 
-## 離線遊玩與本機開發
+## 內建五大遊戲化學習機制
+
+1. **第一性原理（First Principles）**：每堂課先拆解「不可再拆的一句底層真相」＋「零基礎生活類比」，拒絕死背公式與語法。
+2. **八角框架（Octalysis 8 Core Drives）**：即時追蹤 8 大人類學習驅動力（重大使命、成就感、即時回饋、知識所有權、開源共學、稀缺節奏、前沿好奇、損失避免）。
+3. **內建番茄鐘（Pomodoro）**：支援 **15 分入門番茄**（大幅降低啟動阻力）、**25 分標準番茄** 與 **5 分休息**，完成自動累積專注分鐘。
+4. **複利與滾雪球（Compound Snowball）**：以 `1.01^n` 呈現每日 1% 累積效應與 30 / 90 / 365 天複利預估。
+5. **每日刻意練習（Deliberate Practice）**：首頁永遠只推「1 課傳統資工＋1 課 AI 演進」，避免選擇癱瘓；每題附帶「一句話反思筆記」，自動永久收錄進個人知識圖鑑。
+
+## 全自動排程演化機制（Zero-Touch Auto-Evolve）
+
+- **排程設定**：[.github/workflows/auto-evolve.yml](.github/workflows/auto-evolve.yml)（預設每 3 天執行一次，亦支援手動觸發 `workflow_dispatch`）
+- **開源來源清單**：[src/data/sources.json](src/data/sources.json)（Anthropic Engineering、MCP Spec、Anthropic Skills、Google Gemini SDK、OpenAI Agents SDK、Hugging Face Blog、Simon Willison 等一手開源來源）
+- **自動化護欄（Harness Gate）**：[tools/auto_evolve.js](tools/auto_evolve.js) 擷取、分類、去重並產出 [src/data/radar-feed.js](src/data/radar-feed.js) 後，**強制執行 `node --test tests/*.test.js`**；全部 100% 通過才會自動提交並直推 `main` 觸發 GitHub Pages 更新，任何驗證失敗則自動攔截中止。
+- **選配 AI 白話摘要**：若於 GitHub Repository Secrets 設定 `GEMINI_API_KEY`，排程會自動將新擷取的英文開源動態精煉成台灣繁體中文白話摘要；未設定時亦可零金鑰完整運作。
+
+## 離線遊玩與本機驗證
 
 - **直接離線開玩**：下載專案後雙擊打開 `index.html`（零外部依賴、不需 API Key、進度存於瀏覽器 `localStorage`，支援右上角 JSON 匯出／匯入備份）。
 - **本機靜態伺服器預覽**：
   ```bash
   python3 -m http.server 8791
   ```
-- **執行自動化測試（需 Node.js 18+）**：
+- **執行完整自動化測試（需 Node.js 22+）**：
   ```bash
   node --test tests/*.test.js
   ```
-
-## 檔案架構
-
-- `index.html`：主入口頁
-- `styles/`：`tokens.css`（SRE 戰術指揮中心色票變數）、`app.css`（響應式版面與互動樣式）
-- `src/data/`：`schema.js`（題庫驗證規格）、`primers.js`（白話名詞速讀）、`sector0-zero.js` ～ `sector4-aiops.js`、`catalog.js`
-- `src/engine/`：`state.js`、`evaluator.js`、`mastery.js`、`storage.js`（純函式引擎，無 DOM 依賴）
-- `src/ui/`：`dom.js`（全 `textContent` 防 XSS）、`render-hud.js`、`render-board.js`、`render-incident.js`、`app.js`
-- `tests/`：Node 內建測試套件（題庫體檢、脫敏掃描、15 關通關模擬與存檔容錯）
+- **手動試跑自動演化管線（不寫檔）**：
+  ```bash
+  node tools/auto_evolve.js --dry-run
+  ```
 
 ## 授權
 

@@ -3,13 +3,18 @@
     module.exports = factory(
       require('./dom.js'),
       require('../engine/state.js'),
-      require('../i18n/index.js')
+      require('../i18n/index.js'),
+      require('../data/tracks.js'),
+      require('../engine/practice.js')
     );
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
+    Object.assign(
+      root.CloudAgentOps,
+      factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps)
+    );
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, stateMod, i18n) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, stateMod, i18n, tracksMod, practiceMod) {
   'use strict';
 
   function buildRadarSvg(dimensions, ariaLabel) {
@@ -510,6 +515,87 @@
       })
     );
 
+    const p = practiceMod && typeof practiceMod.ensurePractice === 'function'
+      ? practiceMod.ensurePractice(state)
+      : { completedModules: {} };
+    const allModules = (tracksMod && tracksMod.ALL_MODULES) || [];
+    const unlockedModules = allModules.filter((m) => Boolean(p.completedModules[m.id]));
+
+    if (allModules.length > 0) {
+      container.appendChild(
+        dom.el(
+          'section',
+          { className: 'sector-block', style: 'margin-bottom:24px' },
+          dom.el(
+            'div',
+            { className: 'sector-head' },
+            dom.el('h2', { className: 'sector-name' }, `第一性原理知識卡（已解鎖 ${unlockedModules.length}/${allModules.length}）`),
+            dom.el('div', { style: 'font-size:12px;color:var(--text-muted)' }, '傳統資工底層 ＋ 生成式 AI 演進')
+          ),
+          dom.el(
+            'div',
+            { className: 'blueprint-grid' },
+            allModules.map((mod) => {
+              const rec = p.completedModules[mod.id];
+              if (!rec) {
+                return dom.el(
+                  'article',
+                  { className: 'blueprint-card locked' },
+                  dom.el(
+                    'div',
+                    { className: 'ticket-top' },
+                    dom.el('span', { className: 'ticket-id' }, `${mod.id} · 未解鎖`),
+                    dom.el('span', { className: 'level-badge' }, mod.worldId === 'cs-core' ? '資工底層' : 'AI 演進')
+                  ),
+                  dom.el('h3', { className: 'ticket-title' }, mod.title),
+                  dom.el(
+                    'button',
+                    {
+                      type: 'button',
+                      className: 'btn btn-sm',
+                      style: 'align-self:flex-start',
+                      onClick: () => handlers.onOpenModule(mod.id)
+                    },
+                    '前往完成刻意練習 →'
+                  )
+                );
+              }
+              return dom.el(
+                'article',
+                { className: 'blueprint-card' },
+                dom.el(
+                  'div',
+                  { className: 'ticket-top' },
+                  dom.el('span', { className: 'ticket-id' }, `${mod.id} · ${mod.trackName}`),
+                  dom.el('span', { className: 'grade-pill grade-S' }, '✓ 已掌握')
+                ),
+                dom.el('h3', { className: 'ticket-title' }, mod.title),
+                dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--status-ok)' }, '第一性原理：'), mod.firstPrinciple),
+                mod.blueprint
+                  ? dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--accent-primary)' }, '帶走原則：'), mod.blueprint.takeaway)
+                  : null,
+                rec.reflection
+                  ? dom.el(
+                      'div',
+                      { style: 'background:var(--bg-code);border:1px solid var(--border-subtle);border-radius:6px;padding:8px 10px;font-size:12px;color:var(--text-secondary)' },
+                      dom.el('strong', { style: 'color:var(--accent-primary)' }, '你的反思筆記：'),
+                      rec.reflection
+                    )
+                  : null
+              );
+            })
+          )
+        )
+      );
+    }
+
+    container.appendChild(
+      dom.el(
+        'div',
+        { className: 'sector-head', style: 'margin-bottom:12px' },
+        dom.el('h2', { className: 'sector-name' }, `雲端代理實戰 RPG 架構藍圖（${clearedCount}/${localizedCatalog.TICKETS.length}）`)
+      )
+    );
     container.appendChild(grid);
   }
 

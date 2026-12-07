@@ -1,0 +1,68 @@
+{
+  "cadence": {
+    "mode": "adaptive-rolling",
+    "scheduleCron": "0 2 */3 * *",
+    "description": "前期每 3 天自動巡檢一次開源 AI 來源，通過測試閘門後自動更新雷達站與時間軸並直推 main；無需人工合併。",
+    "maxNewItemsPerRun": 8,
+    "maxTotalRadarItems": 60
+  },
+  "sources": [
+    {
+      "id": "anthropic-engineering",
+      "name": "Anthropic Engineering",
+      "type": "rss",
+      "url": "https://www.anthropic.com/engineering/rss.xml",
+      "fallbackUrl": "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml",
+      "defaultTopic": "agent",
+      "tags": ["Anthropic", "Context", "Harness", "Agents"]
+    },
+    {
+      "id": "mcp-spec-releases",
+      "name": "Model Context Protocol (MCP)",
+      "type": "github-releases",
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "defaultTopic": "mcp",
+      "tags": ["MCP", "Protocol", "Tools"]
+    },
+    {
+      "id": "anthropic-skills-commits",
+      "name": "Anthropic Skills Repo",
+      "type": "github-commits",
+      "repo": "anthropics/skills",
+      "defaultTopic": "skill",
+      "tags": ["Skills", "Workflow", "Open Source"]
+    },
+    {
+      "id": "google-gemini-sdk",
+      "name": "Google Gemini JS SDK Releases",
+      "type": "github-releases",
+      "repo": "googleapis/js-genai",
+      "defaultTopic": "models",
+      "tags": ["Gemini", "Google", "SDK"]
+    },
+    {
+      "id": "openai-agents-sdk",
+      "name": "OpenAI Agents SDK Releases",
+      "type": "github-releases",
+      "repo": "openai/openai-agents-python",
+      "defaultTopic": "agent",
+      "tags": ["OpenAI", "Agents", "Harness"]
+    },
+    {
+      "id": "huggingface-blog",
+      "name": "Hugging Face Blog",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "defaultTopic": "ml-dl",
+      "tags": ["Open Weights", "ML/DL", "Transformers"]
+    },
+    {
+      "id": "simon-willison-ai",
+      "name": "Simon Willison Weblog (AI & Tools)",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "defaultTopic": "context",
+      "tags": ["Prompt", "Context", "Practical AI"]
+    }
+  ]
+}

@@ -20,6 +20,30 @@
       : null;
 
     let draft = createEmptyDraft();
+    let moduleDraft = { selectedOptionId: null, reflection: '', feedback: null };
+    let activeRadarTopic = 'all';
+    let pomodoro = {
+      presetId: 'quick',
+      minutes: 15,
+      remainingSeconds: 15 * 60,
+      running: false,
+      timerId: null
+    };
+
+    function stopPomodoroTimer() {
+      if (pomodoro.timerId) {
+        clearInterval(pomodoro.timerId);
+        pomodoro.timerId = null;
+      }
+      pomodoro.running = false;
+    }
+
+    function updateClockDom() {
+      const el = document.getElementById('pomodoro-clock');
+      if (el && typeof ops.formatClock === 'function') {
+        el.textContent = ops.formatClock(pomodoro.remainingSeconds);
+      }
+    }
 
     function applyDocumentLangMeta() {
       const info = ops.LANGUAGES.find((l) => l.id === lang) || ops.LANGUAGES[0];
@@ -102,6 +126,109 @@
         clearToast();
         commitState(ops.navigateView(state, view));
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      onOpenModule(moduleId) {
+        const mod = ops.getModuleById(moduleId);
+        if (!mod) return;
+        const p = ops.ensurePractice(state);
+        const existing = p.completedModules[moduleId];
+        moduleDraft = {
+          selectedOptionId: null,
+          reflection: existing ? existing.reflection || '' : '',
+          feedback: null
+        };
+        clearToast();
+        commitState(ops.openModule(state, moduleId));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      onSelectModuleOption(optionId) {
+        moduleDraft.selectedOptionId = optionId;
+        render();
+      },
+
+      onUpdateModuleReflection(text) {
+        moduleDraft.reflection = text;
+      },
+
+      onSubmitModuleDrill(moduleId) {
+        const mod = ops.getModuleById(moduleId);
+        if (!mod) return;
+        const res = ops.evaluateModuleDrill(state, mod, moduleDraft.selectedOptionId, moduleDraft.reflection);
+        if (res.error) {
+          showToast(res.error, true);
+          return;
+        }
+        moduleDraft.feedback = {
+          ok: res.ok,
+          explanation: res.explanation,
+          wrongOptionId: res.wrongOptionId || null
+        };
+        if (res.ok) {
+          showToast(ops.t(lang, 'toastModuleCleared', { id: mod.id }), false);
+          commitState(res.state);
+        } else {
+          render();
+        }
+      },
+
+      onFilterRadar(topicId) {
+        activeRadarTopic = topicId || 'all';
+        render();
+      },
+
+      onMarkRadarRead(radarId) {
+        const next = ops.markRadarRead(state, radarId);
+        if (next !== state) {
+          commitState(next);
+        }
+      },
+
+      onSelectPomodoroPreset(presetId) {
+        const preset = ops.POMODORO_PRESETS.find((pr) => pr.id === presetId) || ops.POMODORO_PRESETS[0];
+        stopPomodoroTimer();
+        pomodoro.presetId = preset.id;
+        pomodoro.minutes = preset.minutes;
+        pomodoro.remainingSeconds = preset.minutes * 60;
+        render();
+      },
+
+      onTogglePomodoro() {
+        if (pomodoro.running) {
+          stopPomodoroTimer();
+          render();
+          return;
+        }
+        pomodoro.running = true;
+        pomodoro.timerId = setInterval(() => {
+          pomodoro.remainingSeconds = Math.max(0, pomodoro.remainingSeconds - 1);
+          updateClockDom();
+          if (pomodoro.remainingSeconds <= 0) {
+            stopPomodoroTimer();
+            const mins = pomodoro.minutes;
+            pomodoro.remainingSeconds = mins * 60;
+            const next = ops.recordPomodoro(state, mins);
+            showToast(ops.t(lang, 'toastPomodoroDone', { min: mins }), false);
+            commitState(next);
+          }
+        }, 1000);
+        render();
+      },
+
+      onResetPomodoro() {
+        stopPomodoroTimer();
+        pomodoro.remainingSeconds = pomodoro.minutes * 60;
+        render();
+      },
+
+      onCompletePomodoroNow() {
+        stopPomodoroTimer();
+        const mins = pomodoro.minutes;
+        pomodoro.remainingSeconds = mins * 60;
+        const next = ops.recordPomodoro(state, mins);
+        showToast(ops.t(lang, 'toastPomodoroDone', { min: mins }), false);
+        commitState(next);
       },
 
       onToggleMode(mode) {
@@ -310,10 +437,25 @@
         } else {
           ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
         }
+      } else if (state.activeView === 'rpg') {
+        ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
+      } else if (state.activeView === 'cs') {
+        ops.renderWorldView(mainRoot, state, 'cs-core', lang, handlers);
+      } else if (state.activeView === 'ai') {
+        ops.renderWorldView(mainRoot, state, 'ai-frontier', lang, handlers);
+      } else if (state.activeView === 'module') {
+        const mod = state.activeModuleId ? ops.getModuleById(state.activeModuleId) : null;
+        if (mod) {
+          ops.renderModuleView(mainRoot, state, mod, moduleDraft, lang, handlers);
+        } else {
+          ops.renderHubView(mainRoot, state, mastery, pomodoro, lang, handlers);
+        }
+      } else if (state.activeView === 'radar') {
+        ops.renderRadarView(mainRoot, state, activeRadarTopic, lang, handlers);
       } else if (state.activeView === 'blueprints') {
         ops.renderBlueprintsView(mainRoot, state, localizedCatalog, lang, handlers);
       } else {
-        ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
+        ops.renderHubView(mainRoot, state, mastery, pomodoro, lang, handlers);
       }
 
       ops.renderOutageModal(modalRoot, state.outage, lang, handlers);

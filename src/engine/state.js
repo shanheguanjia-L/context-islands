@@ -75,10 +75,21 @@
       mode: 'duty',
       activeView: 'board',
       activeTicketId: null,
+      activeModuleId: null,
       metrics: { ...DEFAULT_METRICS },
       completed: {},
       sessions: {},
-      outage: null
+      outage: null,
+      practice: {
+        completedModules: {},
+        pomodorosCompleted: 0,
+        totalFocusMinutes: 0,
+        streakDays: 0,
+        longestStreak: 0,
+        lastPracticeDate: '',
+        practiceDates: [],
+        radarReadIds: []
+      }
     };
   }
 
@@ -126,10 +137,19 @@
   }
 
   function navigateView(state, view) {
-    if (!['board', 'incident', 'blueprints'].includes(view)) return state;
+    if (!['board', 'cs', 'ai', 'rpg', 'radar', 'module', 'incident', 'blueprints'].includes(view)) return state;
     return {
       ...state,
       activeView: view
+    };
+  }
+
+  function openModule(state, moduleId) {
+    if (!moduleId) return state;
+    return {
+      ...state,
+      activeView: 'module',
+      activeModuleId: moduleId
     };
   }
 
@@ -174,6 +194,7 @@
     isTicketUnlocked,
     setMode,
     openTicket,
+    openModule,
     navigateView,
     recoverFromOutage,
     resetAllProgress

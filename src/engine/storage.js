@@ -43,12 +43,51 @@
       }
     }
 
+    const rawPractice = raw.practice && typeof raw.practice === 'object' ? raw.practice : {};
+    const completedModules = {};
+    if (rawPractice.completedModules && typeof rawPractice.completedModules === 'object') {
+      for (const [mid, rec] of Object.entries(rawPractice.completedModules)) {
+        if (rec && typeof rec === 'object') {
+          completedModules[mid] = {
+            completedAt: typeof rec.completedAt === 'string' ? rec.completedAt : '',
+            lastPracticedAt: typeof rec.lastPracticedAt === 'string' ? rec.lastPracticedAt : '',
+            attempts: Number.isFinite(rec.attempts) ? rec.attempts : 1,
+            reflection: typeof rec.reflection === 'string' ? rec.reflection : ''
+          };
+        }
+      }
+    }
+
+    const practice = {
+      completedModules,
+      pomodorosCompleted: Number.isFinite(rawPractice.pomodorosCompleted) && rawPractice.pomodorosCompleted >= 0
+        ? Math.floor(rawPractice.pomodorosCompleted)
+        : 0,
+      totalFocusMinutes: Number.isFinite(rawPractice.totalFocusMinutes) && rawPractice.totalFocusMinutes >= 0
+        ? Math.floor(rawPractice.totalFocusMinutes)
+        : 0,
+      streakDays: Number.isFinite(rawPractice.streakDays) && rawPractice.streakDays >= 0
+        ? Math.floor(rawPractice.streakDays)
+        : 0,
+      longestStreak: Number.isFinite(rawPractice.longestStreak) && rawPractice.longestStreak >= 0
+        ? Math.floor(rawPractice.longestStreak)
+        : 0,
+      lastPracticeDate: typeof rawPractice.lastPracticeDate === 'string' ? rawPractice.lastPracticeDate : '',
+      practiceDates: Array.isArray(rawPractice.practiceDates)
+        ? rawPractice.practiceDates.filter((d) => typeof d === 'string').slice(-90)
+        : [],
+      radarReadIds: Array.isArray(rawPractice.radarReadIds)
+        ? Array.from(new Set(rawPractice.radarReadIds.filter((id) => typeof id === 'string')))
+        : []
+    };
+
     return {
       ...base,
       mode,
       metrics,
       completed,
-      sessions: raw.sessions && typeof raw.sessions === 'object' ? raw.sessions : {}
+      sessions: raw.sessions && typeof raw.sessions === 'object' ? raw.sessions : {},
+      practice
     };
   }
 
@@ -89,7 +128,8 @@
         mode: state.mode,
         metrics: state.metrics,
         completed: state.completed,
-        sessions: state.sessions
+        sessions: state.sessions,
+        practice: state.practice
       }
     };
     return JSON.stringify(payload, null, 2);

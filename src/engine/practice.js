@@ -24,6 +24,16 @@
     { id: 'break', label: '5 分大腦休息', minutes: 5, kind: 'break' }
   ]);
 
+  // 艾賓浩斯遺忘曲線間隔重複天數：1天 → 3天 → 7天 → 21天 → 60天
+  const REVIEW_INTERVALS_DAYS = Object.freeze([1, 3, 7, 21, 60]);
+
+  function addDays(dateStr, days) {
+    const base = dateStr ? new Date(`${dateStr}T00:00:00Z`) : new Date();
+    if (Number.isNaN(base.getTime())) return getTodayKey();
+    const next = new Date(base.getTime() + days * 86400000);
+    return next.toISOString().slice(0, 10);
+  }
+
   function getTodayKey(dateInput) {
     const d = dateInput instanceof Date ? dateInput : new Date();
     const y = d.getFullYear();
@@ -133,6 +143,9 @@
     const prev = ensurePractice(state);
     const existing = prev.completedModules[mod.id];
     const nowIso = new Date().toISOString();
+    const today = todayStr || getTodayKey();
+    const nextStage = existing ? Math.min(REVIEW_INTERVALS_DAYS.length - 1, (existing.reviewStage || 0) + 1) : 0;
+    const intervalDays = REVIEW_INTERVALS_DAYS[nextStage];
     const updated = touchDailyStreak(
       {
         ...prev,
@@ -142,11 +155,14 @@
             completedAt: existing ? existing.completedAt : nowIso,
             lastPracticedAt: nowIso,
             attempts: existing ? (existing.attempts || 1) + 1 : 1,
-            reflection: cleanNote || (existing ? existing.reflection : '')
+            reflection: cleanNote || (existing ? existing.reflection : ''),
+            reviewStage: nextStage,
+            reviewCount: existing ? (existing.reviewCount || 0) + 1 : 0,
+            nextReviewAt: addDays(today, intervalDays)
           }
         }
       },
-      todayStr
+      today
     );
 
     return {
@@ -157,6 +173,62 @@
       },
       explanation: chosen.explanation
     };
+  }
+
+  function completeSpacedReview(state, moduleId, todayStr) {
+    const prev = ensurePractice(state);
+    const existing = prev.completedModules[moduleId];
+    if (!existing) return state;
+    const today = todayStr || getTodayKey();
+    const nextStage = Math.min(REVIEW_INTERVALS_DAYS.length - 1, (existing.reviewStage || 0) + 1);
+    const intervalDays = REVIEW_INTERVALS_DAYS[nextStage];
+    const updated = touchDailyStreak(
+      {
+        ...prev,
+        completedModules: {
+          ...prev.completedModules,
+          [moduleId]: {
+            ...existing,
+            lastPracticedAt: new Date().toISOString(),
+            reviewStage: nextStage,
+            reviewCount: (existing.reviewCount || 0) + 1,
+            nextReviewAt: addDays(today, intervalDays)
+          }
+        }
+      },
+      today
+    );
+    return {
+      ...state,
+      practice: updated
+    };
+  }
+
+  function getDueReviews(state, todayStr) {
+    const p = ensurePractice(state);
+    const today = todayStr || getTodayKey();
+    const due = [];
+    const upcoming = [];
+
+    for (const [modId, rec] of Object.entries(p.completedModules || {})) {
+      const mod = tracksMod.getModuleById(modId);
+      if (!mod) continue;
+      const targetDate = rec.nextReviewAt || addDays((rec.completedAt || '').slice(0, 10) || today, 1);
+      const daysUntil = diffDays(today, targetDate);
+      const entry = {
+        module: mod,
+        nextReviewAt: targetDate,
+        daysUntil: Number.isFinite(daysUntil) ? daysUntil : 0,
+        reviewStage: rec.reviewStage || 0,
+        reviewCount: rec.reviewCount || 0
+      };
+      if (entry.daysUntil <= 0) due.push(entry);
+      else upcoming.push(entry);
+    }
+
+    due.sort((a, b) => a.daysUntil - b.daysUntil);
+    upcoming.sort((a, b) => a.daysUntil - b.daysUntil);
+    return { due, upcoming };
   }
 
   function markRadarRead(state, radarId, todayStr) {
@@ -184,12 +256,13 @@
   function computeSnowball(state) {
     const p = ensurePractice(state);
     const modulesCleared = Object.keys(p.completedModules).length;
+    const reviewBonus = Object.values(p.completedModules).reduce((acc, m) => acc + ((m && m.reviewCount) || 0), 0);
     const ticketsCleared = Object.keys((state && state.completed) || {}).length;
     const pomodoros = p.pomodorosCompleted;
     const radarRead = p.radarReadIds.length;
     const activeDays = p.practiceDates.length;
 
-    const units = modulesCleared * 3 + ticketsCleared * 4 + pomodoros * 2 + radarRead + activeDays;
+    const units = modulesCleared * 3 + reviewBonus * 2 + ticketsCleared * 4 + pomodoros * 2 + radarRead + activeDays;
     const multiplier = Number(Math.pow(1.01, units).toFixed(2));
     const growthPercent = Math.round((multiplier - 1) * 100);
 
@@ -280,11 +353,15 @@
 
   return {
     POMODORO_PRESETS,
+    REVIEW_INTERVALS_DAYS,
     getTodayKey,
+    addDays,
     createInitialPractice,
     ensurePractice,
     recordPomodoro,
     evaluateModuleDrill,
+    completeSpacedReview,
+    getDueReviews,
     markRadarRead,
     computeSnowball,
     computeOctalysisProfile,

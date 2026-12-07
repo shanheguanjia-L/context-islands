@@ -10,14 +10,16 @@ const radar = require('../src/data/radar-feed.js');
 const stateMod = require('../src/engine/state.js');
 const practiceMod = require('../src/engine/practice.js');
 const storageMod = require('../src/engine/storage.js');
+const sandboxMod = require('../src/ui/render-sandbox.js');
 const autoEvolve = require('../tools/auto_evolve.js');
+const checkLinks = require('../tools/check_links.js');
 
 test('傳統資工底層（evergreen）與生成式 AI 演進（rolling）徹底分離且全數通過 Schema 驗證', () => {
   const cs = tracks.getModulesByWorld('cs-core');
   const ai = tracks.getModulesByWorld('ai-frontier');
 
-  assert.equal(cs.length, 8);
-  assert.equal(ai.length, 7);
+  assert.equal(cs.length, 11);
+  assert.equal(ai.length, 9);
 
   for (const mod of cs) {
     assert.equal(mod.lifecycle, 'evergreen', `${mod.id} 應為固化底層 evergreen`);
@@ -148,4 +150,65 @@ test('全自動演化腳本可正確解析 RSS/Atom、分類主題、去重並�
   const rendered = autoEvolve.renderRadarFeedJs(radar.EVOLUTION_META, m1.merged);
   assert.ok(rendered.includes('EVOLUTION_META'));
   assert.ok(rendered.includes('https://example.org/mcp-guardrails'));
+});
+
+test('三大微型互動沙盒計算正確（二進位、演算法賽跑、Context 失憶模擬）', () => {
+  // 1. 二進位開關：1101 = 8 + 4 + 0 + 1 = 13
+  assert.equal(sandboxMod.computeBinaryValue([1, 1, 0, 1]), 13);
+  assert.equal(sandboxMod.computeBinaryValue([0, 0, 0, 0]), 0);
+  assert.equal(sandboxMod.computeBinaryValue([1, 1, 1, 1]), 15);
+
+  // 2. 二分搜尋 vs 暴力掃描：100 萬筆最多 20 步
+  const race = sandboxMod.computeAlgoRace(1000000);
+  assert.equal(race.binaryMax, 20);
+  assert.ok(race.speedup >= 20000);
+
+  // 3. Context 模擬器：純訊號時準確度 > 90%，塞滿雜訊與衝突舊稿時準確度驟降
+  const cleanCtx = sandboxMod.computeContextMetrics(['rules', 'spec']);
+  assert.equal(cleanCtx.snr, 100);
+  assert.equal(cleanCtx.level, 'ok');
+
+  const noisyCtx = sandboxMod.computeContextMetrics(['rules', 'chatlog', 'logs', 'oldpolicy']);
+  assert.equal(noisyCtx.level, 'danger');
+  assert.ok(noisyCtx.accuracy < cleanCtx.accuracy);
+});
+
+test('艾賓浩斯遺忘曲線間隔重複引擎（1→3→7→21→60 天）排程與雪球保溫正確', () => {
+  let s = stateMod.createInitialState();
+  const cs1 = tracks.getModuleById('CS-001');
+  const right = cs1.drill.options.find((o) => o.correct);
+
+  const res = practiceMod.evaluateModuleDrill(s, cs1, right.id, '理解二進位', '2026-12-07');
+  s = res.state;
+  assert.equal(s.practice.completedModules['CS-001'].nextReviewAt, '2026-12-08');
+
+  // 當天尚未到期，應在 upcoming
+  const sameDay = practiceMod.getDueReviews(s, '2026-12-07');
+  assert.equal(sameDay.due.length, 0);
+  assert.equal(sameDay.upcoming.length, 1);
+
+  // 隔天到期，應進入 due 清單
+  const nextDay = practiceMod.getDueReviews(s, '2026-12-08');
+  assert.equal(nextDay.due.length, 1);
+  assert.equal(nextDay.due[0].module.id, 'CS-001');
+
+  // 完成保溫複習後，間隔自動拉長為 +3 天（2026-12-11）且雪球倍數上升
+  const beforeSnow = practiceMod.computeSnowball(s).multiplier;
+  s = practiceMod.completeSpacedReview(s, 'CS-001', '2026-12-08');
+  assert.equal(s.practice.completedModules['CS-001'].nextReviewAt, '2026-12-11');
+  assert.ok(practiceMod.computeSnowball(s).multiplier > beforeSnow);
+});
+
+test('自動死連結巡檢器可收集全部開源連結並正確分類 HTTP 狀態', () => {
+  const urls = checkLinks.collectAllUrls();
+  assert.ok(urls.length >= 30, `應收集至少 30 筆唯一開源連結（目前 ${urls.length}）`);
+  for (const u of urls) {
+    assert.ok(/^https:\/\//.test(u.url));
+  }
+  assert.equal(checkLinks.classifyHttpStatus(200), 'ok');
+  assert.equal(checkLinks.classifyHttpStatus(301), 'ok');
+  assert.equal(checkLinks.classifyHttpStatus(403), 'bot-guarded');
+  assert.equal(checkLinks.classifyHttpStatus(429), 'bot-guarded');
+  assert.equal(checkLinks.classifyHttpStatus(404), 'broken');
+  assert.equal(checkLinks.classifyHttpStatus(410), 'broken');
 });

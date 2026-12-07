@@ -356,8 +356,126 @@
         pitfall: '把 API Key 直接寫死在公開前端程式碼並推上 GitHub，幾秒內就會被爬蟲盜刷。'
       },
       openResources: [
-        { label: 'MDN Web Docs：HTTP 概覽（最權威開源文件）', url: 'https://developer.mozilla.org/zh-TW/docs/Web/HTTP/Overview', source: 'MDN' },
+        { label: 'MDN Web Docs：HTTP 概覽（最權威開源文件）', url: 'https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview', source: 'MDN' },
         { label: 'Learn Git Branching（互動視覺化 Git 遊戲）', url: 'https://learngitbranching.js.org/?locale=zh_TW', source: 'Open Source' }
+      ]
+    },
+    {
+      id: 'CS-009',
+      worldId: 'cs-core',
+      trackId: 'cs-math',
+      trackName: '層級 1｜數學與微積分直覺（免考試算題）',
+      order: 9,
+      lifecycle: 'evergreen',
+      publishedAt: '2026-12-07',
+      status: 'evergreen',
+      level: '離散 L2',
+      estimatedMinutes: 15,
+      octalysisDrive: 'curiosity',
+      title: '離散數學與圖論直覺：為什麼地圖導航、社交網路與知識圖譜全是「點與線」？',
+      subtitle: '資工系必修大刀科目白話版：集合、布林邏輯與圖（Graph）一次看懂',
+      firstPrinciple: '離散數學研究「一個一個可數的東西」：把世界抽象成「節點（Vertex）」與「關聯邊（Edge）」組成的圖（Graph），就能用統一演算法解決導航、推薦、依賴排序與 AI 知識圖譜問題。',
+      analogy: '台北捷運路線圖就是一張「圖（Graph）」：每個車站是節點，軌道是邊，站與站的行車時間就是權重；Google Maps 幫你找最快路線，本質就是算圖上的最短路徑！',
+      coreQuestions: [
+        '集合（Set）與布林邏輯（AND / OR / NOT）：資料庫篩選、權限交集與白名單全靠它。',
+        '有向無環圖（DAG）：決定了「先修課順序」、CI/CD 任務管線與多代理工作流怎麼排才不會死鎖。',
+        'BFS（一層一層往外擴散找最少轉乘）vs. DFS（一路走到底再回頭找所有可能路徑）。'
+      ],
+      drill: {
+        prompt: '【第一性原理推演】你要在社交網路裡找出「我跟某位目標人物之間，最少需要透過幾層朋友介紹（轉乘次數最少）」，應該用哪種走訪方式？',
+        options: [
+          { id: 'a', label: '先抓第一位朋友一路問 50 層下去直到盡頭才回頭（深度優先 DFS）', correct: false, explanation: 'DFS 可能會繞一大圈遠路才撞到目標，無法保證第一次找到的就是最少層數。' },
+          { id: 'b', label: '先問完所有 1 度朋友，再問所有 2 度朋友，像水波一樣逐層往外找（廣度優先 BFS）', correct: true, explanation: '完全正確！在無權重圖裡，BFS 像同心圓往外擴散，第一次碰到目標時保證就是「最少轉乘／最短路徑」。' },
+          { id: 'c', label: '隨機亂選幾個帳號問問看', correct: false, explanation: '隨機抽樣既可能重複問同一個人，也可能永遠找不到已經相連的目標。' }
+        ],
+        reflectionPrompt: '想想你生活或工作裡，有哪個問題其實可以畫成「點與線（Graph）」來理清關係？'
+      },
+      blueprint: {
+        takeaway: '遇到複雜關聯（依賴、權限、路線、推薦）就先畫成「點與邊（Graph）」；找最少步用 BFS，找所有可能用 DFS。',
+        pitfall: '忘記記錄「已經拜訪過的節點（Visited Set）」，遇到環狀關係（A 連 B、B 又連回 A）程式直接無限迴圈當掉。'
+      },
+      openResources: [
+        { label: 'MIT 6.042J Mathematics for Computer Science（離散數學聖經公開課）', url: 'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/', source: 'MIT OCW' },
+        { label: 'VisuAlgo：圖論走訪與最短路徑動畫', url: 'https://visualgo.net/zh/graphds', source: 'NUS VisuAlgo' }
+      ]
+    },
+    {
+      id: 'CS-010',
+      worldId: 'cs-core',
+      trackId: 'cs-systems',
+      trackName: '層級 3｜程式思維、網路與現代軟體地基',
+      order: 10,
+      lifecycle: 'evergreen',
+      publishedAt: '2026-12-07',
+      status: 'evergreen',
+      level: '資料庫 L2',
+      estimatedMinutes: 15,
+      octalysisDrive: 'avoidance',
+      title: '資料庫與 SQL 底層：為什麼銀行轉帳到一半停電，你的錢不會憑空消失？',
+      subtitle: '一次看懂資料表關聯、B-Tree 索引與 ACID 交易護欄',
+      firstPrinciple: '資料庫的本質不是「大號 Excel」，而是在多人同時讀寫且硬體隨時可能斷電的世界裡，用交易（ACID）守住資料一致性，並用索引（B-Tree）把億級查詢壓進毫秒內。',
+      analogy: '轉帳 1000 元給朋友包含兩步：「你扣 1000」＋「朋友加 1000」。ACID 的原子性（Atomicity）就像保險箱封條：要嘛兩步一起生效，要嘛停電時全部撤銷回原狀，絕不允許只扣不加！',
+      coreQuestions: [
+        'SQL 四大動作（CRUD）：SELECT 查、INSERT 增、UPDATE 改、DELETE 刪（改刪忘記寫 WHERE 是經典災難）。',
+        '索引（Index）像書本目錄：查詢快百倍，但每新增一筆資料也得多更新目錄，所以不是每個欄位都亂加。',
+        'ACID 四字訣：原子性（全成功或全撤銷）、一致性、隔離性（多人搶票不超賣）、持久性（寫進日誌不怕停電）。'
+      ],
+      drill: {
+        prompt: '【第一性原理推演】演唱會開賣最後 1 張票，兩位買家在同 1 毫秒同時按下「結帳」。如果系統沒做資料庫交易隔離／鎖定，最可能發生什麼事？',
+        options: [
+          { id: 'a', label: '兩個人都讀到「剩餘 1 張」，同時扣款成功，結果同一張座位被超賣給兩個人', correct: true, explanation: '正是經典的「競態條件（Race Condition）」！必須靠資料庫交易隔離、條件更新或行級鎖確保同一刻只有一人扣庫存成功。' },
+          { id: 'b', label: '資料庫會自動把 1 張票平分成兩張半票', correct: false, explanation: '程式只會傻傻執行「讀 1 → 寫 0」，兩邊覆蓋彼此結果造成超賣。' },
+          { id: 'c', label: '網路會自動讓其中一個人的電腦關機', correct: false, explanation: '網路只負責送封包，併發正確性必須靠資料庫與後端交易護欄保證。' }
+        ],
+        reflectionPrompt: '想想還有哪些生活系統（搶高鐵票、庫存出貨、點數折抵）非常依賴資料庫的「原子性與防超賣」？'
+      },
+      blueprint: {
+        takeaway: '涉及金錢、名額、庫存的動作一律包進資料庫交易（Transaction），並善用索引避免全表掃描。',
+        pitfall: '用純檔案或無鎖變數記錄庫存，流量一來就出現超賣或資料寫一半毀損。'
+      },
+      openResources: [
+        { label: 'SQLBolt（免費互動式 SQL 入門遊戲）', url: 'https://sqlbolt.com/', source: 'SQLBolt' },
+        { label: 'CMU 15-445 Database Systems（世界頂級免費資料庫公開課）', url: 'https://15445.courses.cs.cmu.edu/', source: 'CMU' }
+      ]
+    },
+    {
+      id: 'CS-011',
+      worldId: 'cs-core',
+      trackId: 'cs-dsa',
+      trackName: '層級 2｜資料結構與演算法',
+      order: 11,
+      lifecycle: 'evergreen',
+      publishedAt: '2026-12-07',
+      status: 'evergreen',
+      level: '考場思維 L3',
+      estimatedMinutes: 20,
+      octalysisDrive: 'accomplishment',
+      title: 'LeetCode 6 大核心思維 × APCS 讀程式觀念：外面到底在考什麼？',
+      subtitle: '不硬背 300 題！用第一性原理看穿刷題、APCS 觀念題與 AI 時代的程式碼審查',
+      firstPrinciple: 'APCS 觀念題考「人肉追蹤程式每一步狀態」，LeetCode 考「把暴力 O(n²) 降階成 O(n) 或 O(n log n) 的 6 種重複套路」；AI 時代懂這些套路，就能一眼看出 AI 寫的程式會不會慢死或藏 Bug。',
+      analogy: '就像學下棋不用背 10 萬張棋譜，先記住「定石（常見套路）」：看到「找配對」就想到雜湊表、看到「已排序區間」就想到雙指標或二分、看到「連續子區間」就想到滑動視窗。',
+      coreQuestions: [
+        'LeetCode 6 大高頻模式：1. 雜湊表查配對（Two Sum） 2. 雙指標夾擊 3. 滑動視窗（連續區間） 4. 二分搜尋（單調條件） 5. 樹／圖 BFS & DFS 6. 動態規劃（記下算過的結果）。',
+        'APCS 觀念題核心訓練：拿紙筆一步步追蹤變數值變化（Trace），這跟現在「幫 AI Debug」是完全同一種能力！',
+        '2026 實務真相：除非目標是特定大廠白板考，否則不用硬刷幾百題；看懂 6 大模式＋會讀懂並驗證 AI 寫的程式，投資報酬率最高。'
+      ],
+      drill: {
+        prompt: '【經典 LeetCode #1 Two Sum 思維】給你 10 萬筆商品價格清單，要找出「哪兩樣商品加起來剛好等於 1000 元」。哪種改法把時間從 100 億次比對直接壓到 10 萬次？',
+        options: [
+          { id: 'a', label: '用兩層迴圈把每一件商品跟其他所有商品兩兩相加檢查（O(n²)）', correct: false, explanation: '10 萬 × 10 萬 = 100 億次運算，網頁直接卡死超時（TLE）！' },
+          { id: 'b', label: '一邊走過清單，一邊把看過的價格放進雜湊表，直接 O(1) 查「1000 − 目前價格」有沒有出現過（O(n)）', correct: true, explanation: '太漂亮了！這就是 LeetCode 第一題最核心的「空間換時間」心法：用一個雜湊表記住過去，一次掃描就搞定。' },
+          { id: 'c', label: '叫使用者自己拿計算機一筆一筆按', correct: false, explanation: '演算法的價值正是把人類算不完的工作交給聰明的結構在毫秒內算完。' }
+        ],
+        reflectionPrompt: '懂了「用雜湊表記住看過的資料（空間換時間）」，你覺得這跟自己平常做筆記／查索引有什麼共通點？'
+      },
+      blueprint: {
+        takeaway: '看懂 6 大解題模式＋會逐行追蹤變數狀態，就能同時應對 APCS 觀念、面試基礎題與 AI 程式碼審查。',
+        pitfall: '還沒搞懂資料結構本質就去硬背 LeetCode 程式碼解答，題目稍微換個包裝就完全寫不出來。'
+      },
+      openResources: [
+        { label: 'NeetCode Roadmap（最清晰免費 LeetCode 模式分類地圖）', url: 'https://neetcode.io/roadmap', source: 'NeetCode' },
+        { label: '台灣 APCS 大學程式設計先修檢測官方網站與範例題', url: 'https://apcs.csie.ntnu.edu.tw/', source: 'APCS 官方' },
+        { label: 'Hello Algo：演算法解題思維總覽', url: 'https://www.hello-algo.com/zh-hant/', source: 'Hello Algo' }
       ]
     }
   ];
@@ -645,6 +763,86 @@
         { label: 'Google DeepMind / Gemini 最新技術與開發者文件', url: 'https://ai.google.dev/gemini-api/docs', source: 'Google' },
         { label: 'Anthropic：Multi-Agent Research System 架構解析', url: 'https://www.anthropic.com/engineering/multi-agent-research-system', source: 'Anthropic' },
         { label: 'GitHub：Awesome AI Agents 開源合輯', url: 'https://github.com/e2b-dev/awesome-ai-agents', source: 'GitHub' }
+      ]
+    },
+    {
+      id: 'AI-008',
+      worldId: 'ai-frontier',
+      trackId: 'ai-evals',
+      trackName: '演進 7｜軟體測試金字塔 × AI Eval 驗收官',
+      order: 8,
+      lifecycle: 'rolling',
+      era: '2025 → 2026+',
+      publishedAt: '2026-12-07',
+      status: 'active',
+      level: 'AI 驗收 L3',
+      estimatedMinutes: 15,
+      octalysisDrive: 'avoidance',
+      title: '不會手寫全部程式也能當「驗收官」：軟體測試金字塔與 AI Eval 評測',
+      subtitle: '2026 最值錢的跨界能力：怎麼證明 AI 寫的程式或回答「真的變好了」而不是感覺變好？',
+      firstPrinciple: '傳統軟體測試驗收「確定性邏輯」（輸入 X 永遠產出 Y）；AI 評測（Eval）驗收「機率性品質」（準備 20–50 個真實案例＋明確打分標準，改完 Prompt 或換模型後自動跑分對比）。',
+      analogy: '就像開餐廳換了新廚師或新食譜：不能只靠老闆試吃一口說「好像不錯」，而要準備 10 道招牌菜盲測表（鹹度、熟度、出餐速度），每次改動都照同一張表打分才不會越改越糟！',
+      coreQuestions: [
+        '軟體測試三層金字塔：Unit Test（單一函式對不對）→ Integration Test（模組接起來對不對）→ E2E Test（真人點網頁從頭到尾通不通）。',
+        'AI Eval 三招：1. 規則檢查（格式 JSON 對不對、有沒有漏欄位） 2. 黃金案例集（收集你曾踩過的 10 個真實刁鑽問題） 3. LLM-as-a-Judge（用明確評分表請強模型幫忙初審）。',
+        '為什麼零基礎也能做？因為「定義什麼叫合格、舉出容易出錯的生活邊界案例」靠的是常識與領域理解，而不是背程式語法！'
+      ],
+      drill: {
+        prompt: '【第一性原理推演】你做了一個 AI 客服機器人，今天想把模型從舊版升級到最新一代，並修改了系統提示詞。怎樣確認這次更新「真的變更好，沒有改壞原本會的題目」？',
+        options: [
+          { id: 'a', label: '隨便問它 2 個簡單問題，看它語氣很順就直接全面上線', correct: false, explanation: '只靠「感覺很順」是經典盲區，很容易把原本正常的退款或資安邊界悄悄改壞（迴歸錯誤 Regression）。' },
+          { id: 'b', label: '用過去收集的 20 題真實客戶難題（含陷阱題）同時跑新舊版本，對照評分清單看通過率有沒有上升、關鍵紅線有沒有零違規', correct: true, explanation: '標準滿分答案！建立「固定黃金測試集＋紅線檢查」就是 AI Eval 的精髓，讓每次迭代都有客觀證據。' },
+          { id: 'c', label: '問新模型「你覺得自己比舊版厲害嗎？」如果它說有就上線', correct: false, explanation: '模型無法客觀評估自己是否符合你的業務規則，必須用外部測試資料驗證。' }
+        ],
+        reflectionPrompt: '如果今天你要幫一個「幫你整理每月花費的 AI 工具」設計 3 個最刁鑽的驗收測試案例，你會測哪 3 種情況？'
+      },
+      blueprint: {
+        takeaway: '感覺會騙人，固定測試集（Eval）不會；AI 時代就算不自己寫程式，也要學會設計驗收清單與邊界測資。',
+        pitfall: '每次微調 Prompt 只看最新這題有沒有修好，卻沒回頭跑舊案例，結果修好 A 卻弄壞 B。'
+      },
+      openResources: [
+        { label: 'Anthropic：Demystifying Evals for AI Agents（必讀評測實戰）', url: 'https://www.anthropic.com/engineering', source: 'Anthropic' },
+        { label: 'OpenAI Evals 開源評測框架（GitHub）', url: 'https://github.com/openai/evals', source: 'GitHub' }
+      ]
+    },
+    {
+      id: 'AI-009',
+      worldId: 'ai-frontier',
+      trackId: 'ai-life',
+      trackName: '演進 8｜生活 10 分鐘實戰任務包（學以致用）',
+      order: 9,
+      lifecycle: 'rolling',
+      era: '2026 實戰',
+      publishedAt: '2026-12-07',
+      status: 'active',
+      level: '生活落地',
+      estimatedMinutes: 15,
+      octalysisDrive: 'meaning',
+      title: '學以致用第一步：挑一個 10 分鐘生活任務，今天就把 AI 用出真實價值',
+      subtitle: '不要只停在「看懂文章」：三選一零門檻微任務，讓知識立刻變成你生活裡的幫手',
+      firstPrinciple: '學習最怕只進不出（假性理解）。把學到的 Prompt、Context、Skill、驗證四件事，套進你「今天真的覺得煩的一件生活小事」，大腦才會真正記住並愛上持續迭代。',
+      analogy: '就像學游泳不能只看 100 支教學影片，只要下水踢 5 分鐘感受到浮力，你對這件事的興趣跟信心就會徹底翻轉。',
+      coreQuestions: [
+        '任務 A（整理資料）：丟 3 筆消費紀錄或一段雜亂會議筆記給 AI，請它依你定義的 4 個欄位整理成表格，並補一條「缺資訊就標記【待確認】不准瞎猜」。',
+        '任務 B（封裝個人 Skill）：把你每週都會問 AI 的一件事，請 AI 幫你寫成一份 15 行的個人標準流程卡，存進備忘錄下次直接貼上用。',
+        '任務 C（做一個 1 頁小工具）：請 AI 幫你做一個單檔 `index.html`（例如「喝水倒數計時器」或「分帳計算機」），雙擊在瀏覽器打開，親手點 3 個邊界數字（0、負數、超大數）做驗收測試！'
+      ],
+      drill: {
+        prompt: '【學以致用檢核】當你第一次用 AI 做出一個生活小工具（例如分帳計算機網頁），哪一個動作最能幫你真正學到東西、又避免拿到爛成品？',
+        options: [
+          { id: 'a', label: '看到畫面長得很漂亮就直接收工，完全不輸入數字測試', correct: false, explanation: 'AI 做出來的介面常常看起來很美，但一按按鈕才發現小數點或除以 0 直接壞掉。' },
+          { id: 'b', label: '親手試 3 個邊界情況（例如人數填 0、金額有小數、總額不均），把發現的問題精準描述給 AI 修正，順便請它用白話解釋改了哪一行', correct: true, explanation: '太棒了！你同時練到了「需求定義、邊界驗收（Testing）、讀懂關鍵邏輯」三項核心能力，這就是最棒的刻意練習。' },
+          { id: 'c', label: '覺得自己要先學完三年資工系課程才有資格叫 AI 做小工具', correct: false, explanation: '先做出能解決生活小痛點的東西獲得正回饋，再回頭補好奇的底層原理，才是可持續的複利學習！' }
+        ],
+        reflectionPrompt: '從上面任務 A / B / C 選一個你今天願意花 10 分鐘試試看的小任務，寫下你的題目：'
+      },
+      blueprint: {
+        takeaway: '每學一個新觀念，24 小時內找一件 10 分鐘生活小事落地實作＋做 3 個邊界測試，才算真正內化。',
+        pitfall: '一直收藏教學影片與開源清單，卻從未親手用它解決自己生活裡的任何一個真實問題。'
+      },
+      openResources: [
+        { label: 'Google AI Studio（免費瀏覽器直接實驗 Gemini 模型）', url: 'https://aistudio.google.com/', source: 'Google' },
+        { label: 'Claude.ai（體驗長脈絡與 Artifacts 互動小工具）', url: 'https://claude.ai/', source: 'Anthropic' }
       ]
     }
   ];

@@ -5,17 +5,32 @@
       require('../data/tracks.js'),
       require('../data/radar-feed.js'),
       require('../engine/practice.js'),
-      require('../i18n/index.js')
+      require('../i18n/index.js'),
+      require('./render-sandbox.js')
     );
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
     Object.assign(
       root.CloudAgentOps,
-      factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps)
+      factory(
+        root.CloudAgentOps,
+        root.CloudAgentOps,
+        root.CloudAgentOps,
+        root.CloudAgentOps,
+        root.CloudAgentOps,
+        root.CloudAgentOps
+      )
     );
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, tracksMod, radarMod, practiceMod, i18n) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, tracksMod, radarMod, practiceMod, i18n, sandboxMod) {
   'use strict';
+
+  const REPO_ISSUES_URL = 'https://github.com/shanheguanjia-L/context-islands/issues/new';
+
+  function buildIssueUrl(title, body) {
+    const params = new URLSearchParams({ title, body });
+    return `${REPO_ISSUES_URL}?${params.toString()}`;
+  }
 
   function formatClock(totalSeconds) {
     const safe = Math.max(0, Math.floor(totalSeconds || 0));
@@ -109,15 +124,31 @@
             dom.el('span', { className: 'proj-chip' }, `90 天複利：x${snowball.projections.day90}`),
             dom.el('span', { className: 'proj-chip highlight' }, `365 天複利：x${snowball.projections.day365}`)
           )
+        ),
+        dom.el(
+          'div',
+          { className: 'module-nav-row', style: 'margin-top:16px' },
+          dom.el('span', { style: 'font-size:12px;color:var(--text-muted)' }, '非營利開源共學專案 · 採用 CC BY-SA 4.0 授權 · 歡迎回報看不懂的地方或許願新課題'),
+          dom.el(
+            'a',
+            {
+              className: 'btn btn-ghost btn-sm',
+              href: buildIssueUrl('[許願/共學回饋] 想新增的主題或卡關建議', '## 我想許願的新主題 / 回報的問題\n\n- 領域（傳統資工 / 生成式 AI）：\n- 具體說明：\n'),
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            '💬 回報問題 / 許願新課題 ↗'
+          )
         )
       )
     );
   }
 
-  function renderHubView(container, state, mastery, pomodoro, lang, handlers) {
+  function renderHubView(container, state, mastery, pomodoro, sandboxState, lang, handlers) {
     dom.clearNode(container);
     const snowball = practiceMod.computeSnowball(state);
     const quests = practiceMod.getDailyDeliberateQuests(state);
+    const reviews = practiceMod.getDueReviews(state);
     const octalysis = practiceMod.computeOctalysisProfile(state);
     const meta = radarMod.EVOLUTION_META;
     const latestRadar = (radarMod.RADAR_ITEMS || []).slice(0, 3);
@@ -146,6 +177,67 @@
 
     // 2. Pomodoro + Compound Snowball Focus Bar
     container.appendChild(renderPomodoroPanel(pomodoro, snowball, handlers));
+
+    // 2.5 Spaced Repetition Review Bar (Ebbinghaus curve)
+    if (reviews.due.length > 0 || reviews.upcoming.length > 0) {
+      const nextUp = reviews.upcoming[0];
+      container.appendChild(
+        dom.el(
+          'section',
+          { className: `card review-card${reviews.due.length > 0 ? ' due' : ''}` },
+          dom.el('div', { className: 'hero-kicker' }, 'SPACED REPETITION · 艾賓浩斯遺忘曲線（1 → 3 → 7 → 21 → 60 天雪球保溫）'),
+          reviews.due.length > 0
+            ? dom.el(
+                'div',
+                { className: 'review-list' },
+                dom.el(
+                  'div',
+                  { style: 'font-size:14px;font-weight:700;margin-bottom:8px;color:var(--status-warn)' },
+                  `🔥 今日有 ${reviews.due.length} 堂學過的課到期需要「1 分鐘雪球保溫」，避免遺忘融化：`
+                ),
+                reviews.due.slice(0, 3).map((item) =>
+                  dom.el(
+                    'div',
+                    { className: 'review-item-row' },
+                    dom.el(
+                      'div',
+                      null,
+                      dom.el('strong', null, `${item.module.id} · ${item.module.title}`),
+                      dom.el('div', { style: 'font-size:12px;color:var(--text-secondary)' }, `第一性原理回顧：${item.module.firstPrinciple}`)
+                    ),
+                    dom.el(
+                      'div',
+                      { style: 'display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0' },
+                      dom.el(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'btn btn-primary btn-sm',
+                          onClick: () => handlers.onCompleteSpacedReview(item.module.id)
+                        },
+                        '✓ 記住了（+2 雪球）'
+                      ),
+                      dom.el(
+                        'button',
+                        {
+                          type: 'button',
+                          className: 'btn btn-ghost btn-sm',
+                          onClick: () => handlers.onOpenModule(item.module.id)
+                        },
+                        '重看本課 →'
+                      )
+                    )
+                  )
+                )
+              )
+            : dom.el(
+                'div',
+                { style: 'font-size:13px;color:var(--text-secondary)' },
+                `✓ 今日所有學過的課都在記憶保溫區！下一堂排程複習：${nextUp.module.id}「${nextUp.module.title}」（${nextUp.nextReviewAt}，還有 ${nextUp.daysUntil} 天）。`
+              )
+        )
+      );
+    }
 
     // 3. Daily Deliberate Practice — Cleanly Separated CS vs. AI
     const csQuestCard = dom.el(
@@ -250,6 +342,11 @@
 
     container.appendChild(dom.el('div', { className: 'worlds-split-grid' }, csQuestCard, aiQuestCard));
 
+    // 3.5 Interactive Visual Sandboxes right on the Hub
+    if (sandboxMod && typeof sandboxMod.renderHubSandboxSection === 'function') {
+      container.appendChild(sandboxMod.renderHubSandboxSection(sandboxState, handlers));
+    }
+
     // 4. Secondary Power Strip: Cloud Agent RPG (2.0 preserved) + Auto-Evolving AI Radar
     const rpgCard = dom.el(
       'article',
@@ -330,6 +427,21 @@
               dom.el('div', { className: 'dim-bar' }, dom.el('div', { className: 'dim-fill', style: `width:${drive.score}%` })),
               dom.el('div', { className: 'oct-desc' }, drive.desc)
             )
+          )
+        ),
+        dom.el(
+          'div',
+          { className: 'module-nav-row', style: 'margin-top:16px' },
+          dom.el('span', { style: 'font-size:12px;color:var(--text-muted)' }, '非營利開源共學專案 · 採用 CC BY-SA 4.0 授權 · 歡迎回報看不懂的地方或許願新課題'),
+          dom.el(
+            'a',
+            {
+              className: 'btn btn-ghost btn-sm',
+              href: buildIssueUrl('[許願/共學回饋] 想新增的主題或卡關建議', '## 我想許願的新主題 / 回報的問題\n\n- 領域（傳統資工 / 生成式 AI）：\n- 具體說明：\n'),
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            '💬 回報問題 / 許願新課題 ↗'
           )
         )
       )
@@ -472,7 +584,7 @@
     }
   }
 
-  function renderModuleView(container, state, mod, moduleDraft, lang, handlers) {
+  function renderModuleView(container, state, mod, moduleDraft, sandboxState, lang, handlers) {
     dom.clearNode(container);
     if (!mod) return;
 
@@ -537,6 +649,21 @@
       )
     );
 
+    // Section 1.5: Embedded Interactive Sandbox (if this module has one)
+    const embeddedSandbox = sandboxMod && typeof sandboxMod.renderSandboxForModule === 'function'
+      ? sandboxMod.renderSandboxForModule(mod.id, sandboxState, handlers)
+      : null;
+    if (embeddedSandbox) {
+      container.appendChild(
+        dom.el(
+          'section',
+          { className: 'card sandbox-card' },
+          dom.el('div', { className: 'hero-kicker' }, 'HANDS-ON LAB · 本課專屬互動實驗室（免寫程式直接玩）'),
+          embeddedSandbox
+        )
+      );
+    }
+
     // Section 2: Deliberate Practice Interactive Drill
     const feedback = moduleDraft.feedback;
     const optionsList = mod.drill.options.map((opt) => {
@@ -596,7 +723,23 @@
             },
             done ? '再次驗證並更新筆記 ✓' : '驗證推演並累加複利雪球 →'
           ),
-          done ? dom.el('span', { style: 'font-size:13px;color:var(--status-ok)' }, `✓ 已完成（練習 ${done.attempts} 次）`) : null
+          done
+            ? dom.el(
+                'span',
+                { style: 'font-size:13px;color:var(--status-ok)' },
+                `✓ 已完成（練習 ${done.attempts} 次${done.nextReviewAt ? ` · 遺忘曲線下次複習 ${done.nextReviewAt}` : ''}）`
+              )
+            : null,
+          dom.el(
+            'a',
+            {
+              className: 'btn btn-ghost btn-sm',
+              href: buildIssueUrl(`[課程回饋] ${mod.id} ${mod.title}`, `## 課程編號：${mod.id}\n\n### 哪一段看不懂、或哪個連結失效？\n\n`),
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            '💬 這題看不懂／回報連結 ↗'
+          )
         ),
         feedback
           ? dom.el(
@@ -674,6 +817,21 @@
                 },
                 backView === 'cs' ? '前往生成式 AI 演進群島 →' : '挑戰 15 關雲端代理實戰 RPG →'
               )
+        ),
+        dom.el(
+          'div',
+          { className: 'module-nav-row', style: 'margin-top:16px' },
+          dom.el('span', { style: 'font-size:12px;color:var(--text-muted)' }, '非營利開源共學專案 · 採用 CC BY-SA 4.0 授權 · 歡迎回報看不懂的地方或許願新課題'),
+          dom.el(
+            'a',
+            {
+              className: 'btn btn-ghost btn-sm',
+              href: buildIssueUrl('[許願/共學回饋] 想新增的主題或卡關建議', '## 我想許願的新主題 / 回報的問題\n\n- 領域（傳統資工 / 生成式 AI）：\n- 具體說明：\n'),
+              target: '_blank',
+              rel: 'noopener noreferrer'
+            },
+            '💬 回報問題 / 許願新課題 ↗'
+          )
         )
       )
     );

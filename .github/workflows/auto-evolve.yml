@@ -33,17 +33,20 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node tools/auto_evolve.js
 
+      - name: 巡檢全站外部開源教材與雷達連結健康度（防死連結腐化）
+        run: node tools/check_links.js --write-report
+
       - name: 強制自動化護欄閘門（所有測試必須 100% 通過才允許發布）
         run: node --test tests/*.test.js
 
       - name: 通過體檢即自動直推 main（免人工合併）
         run: |
-          if git diff --quiet src/data/radar-feed.js; then
-            echo "No new AI frontier updates this cycle."
+          if git diff --quiet src/data/radar-feed.js docs/link-health-report.json; then
+            echo "No new AI frontier or link report updates this cycle."
             exit 0
           fi
           git config user.name "context-islands-bot"
           git config user.email "context-islands-bot@users.noreply.github.com"
-          git add src/data/radar-feed.js
-          git commit -m "chore(auto-evolve): 自動更新 AI 前沿雷達時間軸 ($(date -u +%Y-%m-%d))"
+          git add src/data/radar-feed.js docs/link-health-report.json
+          git commit -m "chore(auto-evolve): 自動更新 AI 前沿雷達與連結健康巡檢 ($(date -u +%Y-%m-%d))"
           git push origin HEAD:main

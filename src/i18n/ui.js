@@ -9,9 +9,9 @@
   'use strict';
 
   const LANGUAGES = [
+    { id: 'en', label: 'English', htmlLang: 'en' },
     { id: 'zh-Hant', label: '繁體中文', htmlLang: 'zh-Hant-TW' },
     { id: 'zh-Hans', label: '简体中文', htmlLang: 'zh-Hans-CN' },
-    { id: 'en', label: 'English', htmlLang: 'en' },
     { id: 'ja', label: '日本語', htmlLang: 'ja' }
   ];
 

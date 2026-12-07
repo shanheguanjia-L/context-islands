@@ -16,20 +16,40 @@
   'use strict';
 
   const LANG_STORAGE_KEY = 'context_islands_lang_v2';
-  const DEFAULT_LANG = 'zh-Hant';
+  const DEFAULT_LANG = 'en';
   const SUPPORTED_IDS = uiMod.LANGUAGES.map((l) => l.id);
 
   function normalizeLang(raw) {
     if (!raw || typeof raw !== 'string') return DEFAULT_LANG;
     const lower = raw.trim().toLowerCase();
+    if (lower === 'en' || lower.startsWith('en-')) return 'en';
     if (lower === 'zh-hant' || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'tw') return 'zh-Hant';
     if (lower === 'zh-hans' || lower === 'zh-cn' || lower === 'zh-sg' || lower === 'cn') return 'zh-Hans';
-    if (lower === 'en' || lower.startsWith('en-')) return 'en';
     if (lower === 'ja' || lower === 'jp' || lower.startsWith('ja-')) return 'ja';
     return DEFAULT_LANG;
   }
 
-  function detectInitialLang(storageLike, searchStr, navLang) {
+  function hasExplicitLangPreference(storageLike, searchStr) {
+    const qs = typeof searchStr === 'string'
+      ? searchStr
+      : typeof window !== 'undefined' && window.location
+      ? window.location.search
+      : '';
+    if (qs && /[?&]lang=([^&]+)/i.test(qs)) return true;
+
+    const store = storageLike || (typeof window !== 'undefined' ? window.localStorage : null);
+    if (store) {
+      try {
+        const saved = store.getItem(LANG_STORAGE_KEY);
+        if (saved && SUPPORTED_IDS.includes(saved)) return true;
+      } catch (_err) {
+        // ignore storage access errors
+      }
+    }
+    return false;
+  }
+
+  function detectInitialLang(storageLike, searchStr) {
     const qs = typeof searchStr === 'string'
       ? searchStr
       : typeof window !== 'undefined' && window.location
@@ -51,15 +71,6 @@
       } catch (_err) {
         // ignore storage access errors
       }
-    }
-
-    const browserLang = typeof navLang === 'string'
-      ? navLang
-      : typeof navigator !== 'undefined' && navigator.language
-      ? navigator.language
-      : '';
-    if (browserLang) {
-      return normalizeLang(browserLang);
     }
 
     return DEFAULT_LANG;
@@ -244,6 +255,7 @@
     DEFAULT_LANG,
     LANG_STORAGE_KEY,
     normalizeLang,
+    hasExplicitLangPreference,
     detectInitialLang,
     saveLang,
     t,

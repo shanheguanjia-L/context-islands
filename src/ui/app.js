@@ -21,6 +21,7 @@
 
     let draft = createEmptyDraft();
     let moduleDraft = { selectedOptionId: null, reflection: '', feedback: null };
+    let sandboxState = ops.createInitialSandboxState();
     let activeRadarTopic = 'all';
     let pomodoro = {
       presetId: 'quick',
@@ -183,6 +184,52 @@
         if (next !== state) {
           commitState(next);
         }
+      },
+
+      onCompleteSpacedReview(moduleId) {
+        const next = ops.completeSpacedReview(state, moduleId);
+        if (next !== state) {
+          showToast(`🔥 已完成 ${moduleId} 遺忘曲線雪球保溫！下次複習時間已自動拉長。`, false);
+          commitState(next);
+        }
+      },
+
+      onSelectSandboxTab(tabId) {
+        sandboxState.activeTab = tabId;
+        render();
+      },
+
+      onToggleBinaryBit(bitIdx) {
+        const nextBits = [...sandboxState.binaryBits];
+        nextBits[bitIdx] = nextBits[bitIdx] ? 0 : 1;
+        sandboxState.binaryBits = nextBits;
+        render();
+      },
+
+      onNextBinaryTarget() {
+        const current = sandboxState.binaryTarget;
+        const candidates = [3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15].filter((n) => n !== current);
+        sandboxState.binaryTarget = candidates[Math.floor(Math.random() * candidates.length)] || 11;
+        render();
+      },
+
+      onSelectRaceSize(sizeId) {
+        sandboxState.raceSizeId = sizeId;
+        render();
+      },
+
+      onToggleContextCard(cardId) {
+        const set = new Set(sandboxState.contextSelected || []);
+        if (set.has(cardId)) set.delete(cardId);
+        else set.add(cardId);
+        sandboxState.contextSelected = Array.from(set);
+        render();
+      },
+
+      onCompactContextSandbox() {
+        sandboxState.contextSelected = ['rules', 'spec'];
+        showToast('🧹 已執行 /compact：清除 3 項雜訊與衝突舊稿，訊噪比回升至 100%！', false);
+        render();
       },
 
       onSelectPomodoroPreset(presetId) {
@@ -446,16 +493,16 @@
       } else if (state.activeView === 'module') {
         const mod = state.activeModuleId ? ops.getModuleById(state.activeModuleId) : null;
         if (mod) {
-          ops.renderModuleView(mainRoot, state, mod, moduleDraft, lang, handlers);
+          ops.renderModuleView(mainRoot, state, mod, moduleDraft, sandboxState, lang, handlers);
         } else {
-          ops.renderHubView(mainRoot, state, mastery, pomodoro, lang, handlers);
+          ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, lang, handlers);
         }
       } else if (state.activeView === 'radar') {
         ops.renderRadarView(mainRoot, state, activeRadarTopic, lang, handlers);
       } else if (state.activeView === 'blueprints') {
         ops.renderBlueprintsView(mainRoot, state, localizedCatalog, lang, handlers);
       } else {
-        ops.renderHubView(mainRoot, state, mastery, pomodoro, lang, handlers);
+        ops.renderHubView(mainRoot, state, mastery, pomodoro, sandboxState, lang, handlers);
       }
 
       ops.renderOutageModal(modalRoot, state.outage, lang, handlers);

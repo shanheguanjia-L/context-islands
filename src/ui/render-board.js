@@ -116,10 +116,35 @@
     return svg;
   }
 
-  function renderBoardView(container, state, mastery, localizedCatalog, lang, handlers) {
+  function renderBoardView(container, state, mastery, localizedCatalog, lang, showLangBar, handlers) {
     dom.clearNode(container);
     const tr = (key, vars) => i18n.t(lang, key, vars);
     const recTicket = mastery.recommendedTicket;
+
+    if (showLangBar) {
+      container.appendChild(
+        dom.el(
+          'section',
+          { className: 'lang-welcome-bar', 'aria-label': 'Choose language' },
+          dom.el('div', { className: 'lang-welcome-label' }, '🌐 Choose your language · 選擇語言 · 选择语言 · 言語を選択'),
+          dom.el(
+            'div',
+            { className: 'lang-welcome-pills' },
+            i18n.LANGUAGES.map((l) =>
+              dom.el(
+                'button',
+                {
+                  type: 'button',
+                  className: `btn btn-sm${l.id === lang ? ' btn-primary' : ''}`,
+                  onClick: () => handlers.onChangeLang(l.id)
+                },
+                l.label
+              )
+            )
+          )
+        )
+      );
+    }
 
     const heroLeft = dom.el(
       'section',

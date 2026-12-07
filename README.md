@@ -13,8 +13,8 @@
 
 | 世界 | 生命週期 | 內容範圍 | 更新策略 |
 | :--- | :--- | :--- | :--- |
-| **🏛️ 傳統資工底層群島** | **Evergreen（固化）** | 0 與 1／邏輯閘 → CPU/記憶體/OS → 微積分與向量機率直覺 → 資料結構與演算法（Big-O）→ 程式思維、HTTP/API 與 Git | 底層邏輯數十年不變，一次整理固化，串聯 Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、Hello Algo、MIT 等頂級免費開源教材 |
-| **🚀 生成式 AI 演進群島** | **Rolling（持續迭代）** | ML/DL/Transformer → Prompt Engineering → Context Engineering → Harness Engineering → MCP → Skills → AI Agents 與生活落地 | 隨前沿模型（Gemini 4、Claude、GPT 新代）與開源工具持續迭代 |
+| **🏛️ 傳統資工底層群島** | **Evergreen（固化）** | 11 堂課：0 與 1／邏輯閘 → CPU/記憶體/OS → 微積分／線性代數／離散數學與圖論 → 資料結構與演算法（Big-O）→ LeetCode 6 大思維 × APCS 觀念 → 程式思維、HTTP/API、Git 與資料庫 SQL（ACID） | 底層邏輯數十年不變，一次整理固化，串聯 Harvard CS50、Nand2Tetris、3Blue1Brown、VisuAlgo、Hello Algo、MIT、CMU、NeetCode、APCS 等頂級免費開源教材 |
+| **🚀 生成式 AI 演進群島** | **Rolling（持續迭代）** | 9 堂課：ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → 軟體測試與 AI Eval 驗收官 → 10 分鐘生活落地任務包 | 隨前沿模型（Gemini 4、Claude、GPT 新代）與開源工具持續迭代 |
 | **🎮 雲端代理指揮中心 RPG** | **完整保留 2.0 精華** | 5 大戰區 × 15 張 L0→L4 真實事故工單（逐行找碴 → 護欄組裝 → 先預測再上線＋追問驗收） | 支援四語系即時切換與五維能力雷達 |
 | **📡 AI 前沿雷達站** | **全自動排程** | 標註時間點（`publishedAt`）的開源 AI 動態時間軸，依 Prompt / Context / Harness / MCP / Skills / Agents / Models 分類 | 由 GitHub Actions 每 3 天自動巡檢開源來源、通過全部單元測試後直推 `main`（免人工合併） |
 
@@ -24,13 +24,14 @@
 2. **八角框架（Octalysis 8 Core Drives）**：即時追蹤 8 大人類學習驅動力（重大使命、成就感、即時回饋、知識所有權、開源共學、稀缺節奏、前沿好奇、損失避免）。
 3. **內建番茄鐘（Pomodoro）**：支援 **15 分入門番茄**（大幅降低啟動阻力）、**25 分標準番茄** 與 **5 分休息**，完成自動累積專注分鐘。
 4. **複利與滾雪球（Compound Snowball）**：以 `1.01^n` 呈現每日 1% 累積效應與 30 / 90 / 365 天複利預估。
-5. **每日刻意練習（Deliberate Practice）**：首頁永遠只推「1 課傳統資工＋1 課 AI 演進」，避免選擇癱瘓；每題附帶「一句話反思筆記」，自動永久收錄進個人知識圖鑑。
+5. **每日刻意練習＋遺忘曲線保溫（Spaced Repetition）**：首頁永遠只推「1 課傳統資工＋1 課 AI 演進」，並依艾賓浩斯遺忘曲線（`1 → 3 → 7 → 21 → 60` 天）自動提醒 1 分鐘雪球保溫複習。
+6. **免寫程式微型互動沙盒**：內建「💡 二進位開關燈泡」「🏁 二分搜尋 vs. 逐一掃描賽跑」「🧪 Context 視窗水位與 `/compact` 失憶模擬器」，直接動手玩懂底層原理。
 
 ## 全自動排程演化機制（Zero-Touch Auto-Evolve）
 
 - **排程設定**：[.github/workflows/auto-evolve.yml](.github/workflows/auto-evolve.yml)（預設每 3 天執行一次，亦支援手動觸發 `workflow_dispatch`）
 - **開源來源清單**：[src/data/sources.json](src/data/sources.json)（Anthropic Engineering、MCP Spec、Anthropic Skills、Google Gemini SDK、OpenAI Agents SDK、Hugging Face Blog、Simon Willison 等一手開源來源）
-- **自動化護欄（Harness Gate）**：[tools/auto_evolve.js](tools/auto_evolve.js) 擷取、分類、去重並產出 [src/data/radar-feed.js](src/data/radar-feed.js) 後，**強制執行 `node --test tests/*.test.js`**；全部 100% 通過才會自動提交並直推 `main` 觸發 GitHub Pages 更新，任何驗證失敗則自動攔截中止。
+- **自動化護欄（Harness Gate）**：[tools/auto_evolve.js](tools/auto_evolve.js) 擷取、分類、去重並產出 [src/data/radar-feed.js](src/data/radar-feed.js)，同時執行 [tools/check_links.js](tools/check_links.js) 巡檢全站開源連結防 404 腐化，最後**強制執行 `node --test tests/*.test.js`**；全部 100% 通過才會自動提交並直推 `main` 觸發 GitHub Pages 更新，任何驗證失敗則自動攔截中止。
 - **選配 AI 白話摘要**：若於 GitHub Repository Secrets 設定 `GEMINI_API_KEY`，排程會自動將新擷取的英文開源動態精煉成台灣繁體中文白話摘要；未設定時亦可零金鑰完整運作。
 
 ## 離線遊玩與本機驗證

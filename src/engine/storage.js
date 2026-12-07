@@ -52,7 +52,10 @@
             completedAt: typeof rec.completedAt === 'string' ? rec.completedAt : '',
             lastPracticedAt: typeof rec.lastPracticedAt === 'string' ? rec.lastPracticedAt : '',
             attempts: Number.isFinite(rec.attempts) ? rec.attempts : 1,
-            reflection: typeof rec.reflection === 'string' ? rec.reflection : ''
+            reflection: typeof rec.reflection === 'string' ? rec.reflection : '',
+            reviewStage: Number.isFinite(rec.reviewStage) && rec.reviewStage >= 0 ? Math.floor(rec.reviewStage) : 0,
+            reviewCount: Number.isFinite(rec.reviewCount) && rec.reviewCount >= 0 ? Math.floor(rec.reviewCount) : 0,
+            nextReviewAt: typeof rec.nextReviewAt === 'string' ? rec.nextReviewAt : ''
           };
         }
       }

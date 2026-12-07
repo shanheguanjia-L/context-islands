@@ -1,18 +1,27 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     const schemaMod = require('../data/schema.js');
-    module.exports = factory(schemaMod);
+    const i18nMod = require('../i18n/index.js');
+    module.exports = factory(schemaMod, i18nMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (schemaMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (schemaMod, i18nMod) {
   'use strict';
 
   const GRADE_SCORE = { S: 100, A: 85, B: 70 };
 
-  function computeMastery(state, allTickets) {
-    const dimensions = schemaMod.DIMENSIONS.map((dim) => {
+  function tr(lang, key) {
+    return i18nMod && typeof i18nMod.t === 'function' ? i18nMod.t(lang || 'zh-Hant', key) : key;
+  }
+
+  function computeMastery(state, allTickets, localizedDims, lang) {
+    const dimsSource = Array.isArray(localizedDims) && localizedDims.length > 0
+      ? localizedDims
+      : schemaMod.DIMENSIONS;
+
+    const dimensions = dimsSource.map((dim) => {
       const relevant = allTickets.filter((t) => Array.isArray(t.dimensions) && t.dimensions.includes(dim.id));
       let totalScore = 0;
       let clearedCount = 0;
@@ -56,17 +65,17 @@
       recommendedTicket = weakCandidates[0] || allTickets[0] || null;
     }
 
-    let readinessLabel = 'L0 啟航新手（從零開始）';
+    let readinessKey = 'readinessL0';
     if (clearedTotal >= allTickets.length && overallScore >= 90) {
-      readinessLabel = 'L4 雲端與代理架構師（全階完訓）';
+      readinessKey = 'readinessL4';
     } else if (clearedTotal >= 12) {
-      readinessLabel = 'L3→L4 準雲端 AI 工程師';
+      readinessKey = 'readinessL34';
     } else if (clearedTotal >= 9) {
-      readinessLabel = 'L3 系統整合與安全值班師';
+      readinessKey = 'readinessL3';
     } else if (clearedTotal >= 6) {
-      readinessLabel = 'L2 代理規格與脈絡工程師';
+      readinessKey = 'readinessL2';
     } else if (clearedTotal >= 3) {
-      readinessLabel = 'L1 實務上手（已完成零基礎訓練營）';
+      readinessKey = 'readinessL1';
     }
 
     return {
@@ -76,7 +85,7 @@
       ticketTotal: allTickets.length,
       weakestDimension: weakestDim,
       recommendedTicket,
-      readinessLabel
+      readinessLabel: tr(lang, readinessKey)
     };
   }
 

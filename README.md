@@ -1,8 +1,13 @@
 # 脈絡群島 2.0：從零開始到 L4 雲端代理指揮中心
 
-一套**零安裝、打開瀏覽器就能玩**的互動式學習遊戲：帶你從**完全不會寫程式（L0）**起步，一路練到能獨立審查 AI 代理、讀懂關鍵程式碼／設定檔、設計 **Google Cloud（GCP）＋ Antigravity 護欄**的 **L4 實戰水準**。
+[English](README.en.md) ・ [日本語](README.ja.md)
 
-**線上直接玩：<https://shanheguanjia-l.github.io/context-islands/>**
+一套**零安裝、打開瀏覽器就能玩**的四語系互動式學習遊戲（**繁體中文／简体中文／English／日本語**，右上角可隨時即時切換且進度完全共用）：帶你從**完全不會寫程式（L0）**起步，一路練到能獨立審查 AI 代理、讀懂關鍵程式碼／設定檔、設計 **Google Cloud（GCP）＋ Antigravity 護欄**的 **L4 實戰水準**。
+
+- **線上直接玩（繁體中文）**：<https://shanheguanjia-l.github.io/context-islands/>
+- **简体中文版**：<https://shanheguanjia-l.github.io/context-islands/?lang=zh-Hans>
+- **English**：<https://shanheguanjia-l.github.io/context-islands/?lang=en>
+- **日本語**：<https://shanheguanjia-l.github.io/context-islands/?lang=ja>
 
 ## 誰適合玩？雙起點分流設計
 

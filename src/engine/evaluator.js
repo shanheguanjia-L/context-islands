@@ -1,15 +1,20 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     const stateMod = require('./state.js');
-    module.exports = factory(stateMod);
+    const i18nMod = require('../i18n/index.js');
+    module.exports = factory(stateMod, i18nMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod, i18nMod) {
   'use strict';
 
   const GRADE_RANK = { S: 3, A: 2, B: 1 };
+
+  function tr(lang, key, vars) {
+    return i18nMod && typeof i18nMod.t === 'function' ? i18nMod.t(lang || 'zh-Hant', key, vars) : key;
+  }
 
   function computeGrade(mistakes) {
     if (mistakes <= 0) return 'S';
@@ -72,21 +77,30 @@
     };
   }
 
-  function requestTriageHint(state, ticket) {
+  function buildHintText(ticket, lang) {
+    const expected = normalizeLineList(ticket.triage.buggyLines);
+    const first = expected[0];
+    const hintNote = ticket.triage.lineHints && ticket.triage.lineHints[first]
+      ? ticket.triage.lineHints[first]
+      : tr(lang, 'hintFallbackNote', { line: first });
+    return tr(lang, 'hintSummary', { count: expected.length, line: first, note: hintNote });
+  }
+
+  function requestTriageHint(state, ticket, lang) {
     const session = ensureSession(state, ticket);
+    const hintText = buildHintText(ticket, lang);
     if (session.hintUsed) {
-      return { state, hintText: buildHintText(ticket) };
+      return { state, hintText };
     }
     const delta = { sla: 0, budget: -5, security: 0 };
     const nextMetrics = stateMod.applyMetricDelta(state.metrics, delta);
-    const hintText = buildHintText(ticket);
     const nextSession = {
       ...session,
       hintUsed: true,
-      logs: [...session.logs, `[HINT] 呼叫自動化靜態掃描（預算 -5%）：${hintText}`]
+      logs: [...session.logs, tr(lang, 'hintLog', { hint: hintText })]
     };
     const outage = stateMod.isOutage(nextMetrics)
-      ? { ticketId: ticket.id, causes: stateMod.getOutageReason(nextMetrics), lastMessage: '靜態掃描耗盡最後預算水位。' }
+      ? { ticketId: ticket.id, causes: stateMod.getOutageReason(nextMetrics, lang), lastMessage: tr(lang, 'hintOutageMsg') }
       : null;
 
     return {
@@ -96,16 +110,7 @@
     };
   }
 
-  function buildHintText(ticket) {
-    const expected = normalizeLineList(ticket.triage.buggyLines);
-    const first = expected[0];
-    const hintNote = ticket.triage.lineHints && ticket.triage.lineHints[first]
-      ? ticket.triage.lineHints[first]
-      : `注意第 ${first} 行的設定或邏輯`;
-    return `共有 ${expected.length} 處問題行；先檢查第 ${first} 行（${hintNote}）。`;
-  }
-
-  function evaluateTriage(state, ticket, selectedLines, selectedOptionId) {
+  function evaluateTriage(state, ticket, selectedLines, selectedOptionId, lang) {
     const session = ensureSession(state, ticket);
     const picked = normalizeLineList(selectedLines);
     const expected = normalizeLineList(ticket.triage.buggyLines);
@@ -114,7 +119,7 @@
       return {
         state,
         ok: false,
-        validationError: '請先點選至少 1 行有問題的程式碼，並選擇一個修復方案。'
+        validationError: tr(lang, 'valTriageNeed')
       };
     }
 
@@ -123,7 +128,7 @@
       return {
         state,
         ok: false,
-        validationError: '找不到所選的修復方案。'
+        validationError: tr(lang, 'valOptionMissing')
       };
     }
 
@@ -133,8 +138,8 @@
     if (linesExact && optionCorrect) {
       const nextLogs = [
         ...session.logs,
-        `[TRIAGE] 精準鎖定問題行：L${expected.join(', L')}`,
-        ...(ticket.triage.successLogs || ['[OK] 修復方案驗證通過，進入架構護欄階段。'])
+        tr(lang, 'triagePassLog', { lines: expected.join(', L') }),
+        ...(ticket.triage.successLogs || ['[OK] Stage 1 verified.'])
       ];
       const nextSession = {
         ...session,
@@ -146,7 +151,7 @@
         lastFeedback: {
           stage: 'triage',
           ok: true,
-          title: '階段一通過：根因定位正確',
+          title: tr(lang, 'triagePassTitle'),
           detail: option.explanation,
           breakdown: ticket.triage.lineBreakdown
         }
@@ -159,7 +164,6 @@
       };
     }
 
-    // Wrong answer diagnosis
     const expectedSet = new Set(expected);
     const hitCount = picked.filter((ln) => expectedSet.has(ln)).length;
     const missedCount = expected.length - hitCount;
@@ -171,30 +175,35 @@
     if (!linesExact) {
       delta = sumDeltas(delta, ticket.triage.linePenalty || { sla: -8, budget: -5, security: -5 });
       diagnosticParts.push(
-        `行號定位偏差：目標共 ${expected.length} 行，你命中 ${hitCount} 行、漏選 ${missedCount} 行、誤選 ${extraCount} 行。`
+        tr(lang, 'triageLineMiss', {
+          expected: expected.length,
+          hit: hitCount,
+          missed: missedCount,
+          extra: extraCount
+        })
       );
     } else {
-      diagnosticParts.push(`行號定位完全正確（L${expected.join(', L')}），但選用的修復方案有缺陷。`);
+      diagnosticParts.push(tr(lang, 'triageLineExact', { lines: expected.join(', L') }));
     }
 
     if (!optionCorrect) {
       delta = sumDeltas(delta, option.delta || { sla: -12, budget: -5, security: 0 });
-      diagnosticParts.push(`修法問題：${option.explanation}`);
+      diagnosticParts.push(tr(lang, 'triageFixWrong', { reason: option.explanation }));
     } else {
-      diagnosticParts.push('修復方案方向正確，請再核對標記的問題行號。');
+      diagnosticParts.push(tr(lang, 'triageFixRight'));
     }
 
     const cappedDelta = capAttemptPenalty(delta);
     const nextMetrics = stateMod.applyMetricDelta(state.metrics, cappedDelta);
     const newLogs = [
       ...session.logs,
-      ...(option.logOutput || [`[FAIL] 修復嘗試未通過：${diagnosticParts[0]}`])
+      ...(option.logOutput || [`[FAIL] ${diagnosticParts[0]}`])
     ];
 
     const feedback = {
       stage: 'triage',
       ok: false,
-      title: '排查未通過，系統指標受損',
+      title: tr(lang, 'triageFailTitle'),
       detail: diagnosticParts.join(' '),
       metricDelta: cappedDelta
     };
@@ -211,7 +220,7 @@
     const outage = stateMod.isOutage(nextMetrics)
       ? {
           ticketId: ticket.id,
-          causes: stateMod.getOutageReason(nextMetrics),
+          causes: stateMod.getOutageReason(nextMetrics, lang),
           lastMessage: feedback.detail
         }
       : null;
@@ -224,7 +233,7 @@
     };
   }
 
-  function evaluateGuardrails(state, ticket, slotAssignments) {
+  function evaluateGuardrails(state, ticket, slotAssignments, lang) {
     const session = ensureSession(state, ticket);
     const assignments = slotAssignments || {};
     const slots = ticket.guardrails.slots;
@@ -234,7 +243,7 @@
         return {
           state,
           ok: false,
-          validationError: `請先為所有護欄槽位填入組件（尚缺：${slot.label}）。`
+          validationError: tr(lang, 'valSlotMissing', { label: slot.label })
         };
       }
     }
@@ -251,7 +260,11 @@
       if (!correct) {
         totalDelta = sumDeltas(totalDelta, (card && card.wrongDelta) || { sla: -8, budget: -6, security: -6 });
         failMessages.push(
-          `【${slot.label}】放入「${card ? card.title : chosenCardId}」不適用：${card ? card.wrongReason : '與該階段職責不符'}`
+          tr(lang, 'guardSlotErr', {
+            slot: slot.label,
+            card: card ? card.title : chosenCardId,
+            reason: card ? card.wrongReason : ''
+          })
         );
       }
     }
@@ -266,12 +279,12 @@
         slotAssignments: { ...assignments },
         logs: [
           ...session.logs,
-          ...(ticket.guardrails.successLogs || ['[GUARDRAILS] 全部架構護欄驗證通過，準備執行上線前預測。'])
+          ...(ticket.guardrails.successLogs || ['[GUARDRAILS] Stage 2 verified.'])
         ],
         lastFeedback: {
           stage: 'guardrails',
           ok: true,
-          title: '階段二通過：多層護欄就位',
+          title: tr(lang, 'guardPassTitle'),
           detail: ticket.guardrails.takeaway,
           slotResults
         }
@@ -289,8 +302,8 @@
     const feedback = {
       stage: 'guardrails',
       ok: false,
-      title: '護欄組裝仍有缺口',
-      detail: failMessages.join('；'),
+      title: tr(lang, 'guardFailTitle'),
+      detail: failMessages.join(' '),
       slotResults,
       metricDelta: cappedDelta
     };
@@ -306,7 +319,7 @@
     const outage = stateMod.isOutage(nextMetrics)
       ? {
           ticketId: ticket.id,
-          causes: stateMod.getOutageReason(nextMetrics),
+          causes: stateMod.getOutageReason(nextMetrics, lang),
           lastMessage: feedback.detail
         }
       : null;
@@ -319,7 +332,7 @@
     };
   }
 
-  function evaluatePrediction(state, ticket, boundaryOptionId, reasonText) {
+  function evaluatePrediction(state, ticket, boundaryOptionId, reasonText, lang) {
     const session = ensureSession(state, ticket);
     const trimmed = typeof reasonText === 'string' ? reasonText.trim() : '';
     const minLen = ticket.defense.minReasonLength || 12;
@@ -328,7 +341,7 @@
       return {
         state,
         ok: false,
-        validationError: '請先選擇一個最可能失效的邊界條件。'
+        validationError: tr(lang, 'valBoundaryNeed')
       };
     }
 
@@ -336,13 +349,13 @@
       return {
         state,
         ok: false,
-        validationError: `請用自己的話寫下至少 ${minLen} 字的預測理由（目前 ${trimmed.length} 字），避免只靠猜測。`
+        validationError: tr(lang, 'valReasonShort', { min: minLen, len: trimmed.length })
       };
     }
 
     const option = ticket.defense.boundaryOptions.find((o) => o.id === boundaryOptionId);
     if (!option) {
-      return { state, ok: false, validationError: '無效的邊界選項。' };
+      return { state, ok: false, validationError: tr(lang, 'valOptionMissing') };
     }
 
     if (option.correct) {
@@ -353,13 +366,13 @@
         predictionReason: trimmed,
         logs: [
           ...session.logs,
-          `[PREDICT] 玩家預測紀錄已鎖定，啟動金絲雀部署...`,
-          ...(ticket.defense.deployLogs || ['[CANARY] 部署穩定，請回應 L4 架構師追問。'])
+          tr(lang, 'predictPassLog'),
+          ...(ticket.defense.deployLogs || ['[CANARY] Healthy.'])
         ],
         lastFeedback: {
           stage: 'predict',
           ok: true,
-          title: '預測命中：金絲雀部署成功',
+          title: tr(lang, 'predictPassTitle'),
           detail: option.explanation,
           selfCheckPoints: ticket.defense.selfCheckPoints || []
         }
@@ -377,7 +390,7 @@
     const feedback = {
       stage: 'predict',
       ok: false,
-      title: '邊界預測偏離真實風險',
+      title: tr(lang, 'predictFailTitle'),
       detail: option.explanation,
       metricDelta: delta
     };
@@ -387,14 +400,14 @@
       mistakes: session.mistakes + 1,
       selectedBoundaryId: boundaryOptionId,
       predictionReason: trimmed,
-      logs: [...session.logs, `[CANARY-WARN] 預測偏差：${option.explanation}`],
+      logs: [...session.logs, `[CANARY-WARN] ${option.explanation}`],
       lastFeedback: feedback
     };
 
     const outage = stateMod.isOutage(nextMetrics)
       ? {
           ticketId: ticket.id,
-          causes: stateMod.getOutageReason(nextMetrics),
+          causes: stateMod.getOutageReason(nextMetrics, lang),
           lastMessage: feedback.detail
         }
       : null;
@@ -407,26 +420,26 @@
     };
   }
 
-  function evaluateInterview(state, ticket, answerId) {
+  function evaluateInterview(state, ticket, answerId, lang) {
     const session = ensureSession(state, ticket);
     if (!session.predictionPassed) {
       return {
         state,
         ok: false,
-        validationError: '請先完成上線前邊界預測與部署驗證。'
+        validationError: tr(lang, 'valNeedPredict')
       };
     }
     if (!answerId) {
       return {
         state,
         ok: false,
-        validationError: '請選擇一個 L4 面試追問的回答。'
+        validationError: tr(lang, 'valInterviewNeed')
       };
     }
 
     const option = ticket.defense.interview.options.find((o) => o.id === answerId);
     if (!option) {
-      return { state, ok: false, validationError: '無效的回答選項。' };
+      return { state, ok: false, validationError: tr(lang, 'valOptionMissing') };
     }
 
     if (option.correct) {
@@ -452,12 +465,12 @@
         selectedInterviewId: answerId,
         logs: [
           ...session.logs,
-          `[RESOLVED] 工單 ${ticket.id} 結案！評級 ${grade}（失誤 ${session.mistakes} 次），三條指標回復 +10%。`
+          tr(lang, 'interviewPassLog', { id: ticket.id, grade, mistakes: session.mistakes })
         ],
         lastFeedback: {
           stage: 'interview',
           ok: true,
-          title: `工單結案！評級 ${grade}`,
+          title: tr(lang, 'interviewPassTitle', { grade }),
           detail: option.explanation,
           grade,
           recovery
@@ -492,7 +505,7 @@
     const feedback = {
       stage: 'interview',
       ok: false,
-      title: '面試官追問未過關',
+      title: tr(lang, 'interviewFailTitle'),
       detail: option.explanation,
       metricDelta: delta
     };
@@ -501,14 +514,14 @@
       ...session,
       mistakes: session.mistakes + 1,
       selectedInterviewId: answerId,
-      logs: [...session.logs, `[INTERVIEW] 回答不夠嚴謹：${option.explanation}`],
+      logs: [...session.logs, `[INTERVIEW] ${option.explanation}`],
       lastFeedback: feedback
     };
 
     const outage = stateMod.isOutage(nextMetrics)
       ? {
           ticketId: ticket.id,
-          causes: stateMod.getOutageReason(nextMetrics),
+          causes: stateMod.getOutageReason(nextMetrics, lang),
           lastMessage: feedback.detail
         }
       : null;

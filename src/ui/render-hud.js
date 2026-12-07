@@ -1,11 +1,11 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./dom.js'));
+    module.exports = factory(require('./dom.js'), require('../i18n/index.js'));
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (dom, i18n) {
   'use strict';
 
   function renderMetricPill(label, value, kind) {
@@ -30,8 +30,9 @@
     );
   }
 
-  function renderHud(container, state, totalTickets, handlers) {
+  function renderHud(container, state, totalTickets, lang, handlers) {
     dom.clearNode(container);
+    const tr = (key, vars) => i18n.t(lang, key, vars);
     const clearedCount = Object.keys(state.completed || {}).length;
 
     const fileInput = dom.el('input', {
@@ -44,6 +45,19 @@
         e.target.value = '';
       }
     });
+
+    const langSelect = dom.el(
+      'select',
+      {
+        className: 'lang-select',
+        'aria-label': tr('langLabel'),
+        onChange: (e) => handlers.onChangeLang(e.target.value)
+      },
+      i18n.LANGUAGES.map((l) =>
+        dom.el('option', { value: l.id, selected: l.id === lang }, l.label)
+      )
+    );
+    langSelect.value = lang;
 
     const inner = dom.el(
       'div',
@@ -63,16 +77,16 @@
         dom.el(
           'div',
           null,
-          dom.el('div', { className: 'brand-title' }, '脈絡群島 2.0'),
-          dom.el('div', { className: 'brand-sub' }, 'L0→L4 CLOUD AGENT OPS')
+          dom.el('div', { className: 'brand-title' }, tr('brandTitle')),
+          dom.el('div', { className: 'brand-sub' }, tr('brandSub'))
         )
       ),
       dom.el(
         'div',
         { className: 'hud-metrics' },
-        renderMetricPill('SLA 穩定度', state.metrics.sla, 'sla'),
-        renderMetricPill('預算水位', state.metrics.budget, 'budget'),
-        renderMetricPill('資安護盾', state.metrics.security, 'security')
+        renderMetricPill(tr('metricSla'), state.metrics.sla, 'sla'),
+        renderMetricPill(tr('metricBudget'), state.metrics.budget, 'budget'),
+        renderMetricPill(tr('metricSecurity'), state.metrics.security, 'security')
       ),
       dom.el(
         'div',
@@ -84,7 +98,7 @@
             className: `btn btn-ghost btn-sm${state.activeView === 'board' ? ' active' : ''}`,
             onClick: () => handlers.onNavigate('board')
           },
-          '任務看板'
+          tr('navBoard')
         ),
         dom.el(
           'button',
@@ -93,17 +107,17 @@
             className: `btn btn-ghost btn-sm${state.activeView === 'blueprints' ? ' active' : ''}`,
             onClick: () => handlers.onNavigate('blueprints')
           },
-          `架構圖鑑 (${clearedCount}/${totalTickets})`
+          tr('navBlueprints', { cleared: clearedCount, total: totalTickets })
         ),
         dom.el(
           'button',
           {
             type: 'button',
             className: 'btn btn-sm',
-            title: '切換值班解鎖模式或自由演練模式',
+            title: tr('modeToggleTitle'),
             onClick: () => handlers.onToggleMode(state.mode === 'duty' ? 'free' : 'duty')
           },
-          state.mode === 'duty' ? '模式：值班循序' : '模式：自由演練'
+          state.mode === 'duty' ? tr('modeDuty') : tr('modeFree')
         ),
         dom.el(
           'button',
@@ -112,7 +126,7 @@
             className: 'btn btn-ghost btn-sm',
             onClick: handlers.onExport
           },
-          '匯出備份'
+          tr('btnExport')
         ),
         dom.el(
           'button',
@@ -121,8 +135,9 @@
             className: 'btn btn-ghost btn-sm',
             onClick: () => fileInput.click()
           },
-          '匯入'
+          tr('btnImport')
         ),
+        langSelect,
         fileInput
       )
     );

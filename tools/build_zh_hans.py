@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""從繁體中文題庫透過 OpenCC (tw2sp) 產生簡體中文翻譯覆寫包 src/i18n/zh-hans-data.js。"""
+import json
+import os
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT_FILE = ROOT / "src" / "i18n" / "zh-hans-data.js"
+
+try:
+    from opencc import OpenCC
+except ImportError:
+    print("找不到 opencc 模組，請改用裝有 opencc 的 Python 執行。", file=sys.stderr)
+    sys.exit(1)
+
+cc = OpenCC("tw2sp")
+
+TERM_FIXES = [
+    ("脉络群岛", "脉络群岛"),
+    ("脉络视窗", "上下文窗口"),
+    ("脉络控制", "上下文控制"),
+    ("脉络与 Token 控制", "上下文与 Token 控制"),
+    ("资安", "安全"),
+    ("资讯", "信息"),
+    ("范例", "示例"),
+    ("检核", "检查"),
+    ("连结", "链接"),
+    ("网域", "域名"),
+    ("网路", "网络"),
+    ("软体", "软件"),
+    ("硬体", "硬件"),
+    ("档案", "文件"),
+    ("资料库", "数据库"),
+    ("资料表", "数据表"),
+    ("资料", "数据"),
+    ("记忆体", "内存"),
+    ("伺服器", "服务器"),
+    ("程式码", "代码"),
+    ("程式", "程序"),
+    ("专案", "项目"),
+    ("预设", "默认"),
+    ("快取", "缓存"),
+    ("伫列", "队列"),
+    ("回圈", "循环"),
+    ("函式", "函数"),
+    ("变数", "变量"),
+    ("阵列", "数组"),
+    ("物件", "对象"),
+    ("栏位", "字段"),
+    ("执行绪", "线程"),
+    ("金钥", "密钥"),
+    ("私钥", "私钥"),
+    ("凭证", "凭据"),
+    ("权限", "权限"),
+    ("白话", "大白话"),
+    ("找碴", "找茬"),
+    ("?hl=zh-tw", "?hl=zh-cn"),
+]
+
+
+def convert_str(text: str) -> str:
+    if not isinstance(text, str):
+        return text
+    out = cc.convert(text)
+    for src, dst in TERM_FIXES:
+        out = out.replace(src, dst)
+    # 還原品牌專詞避免誤換
+    out = out.replace("大白话", "白话")
+    return out
+
+
+def convert_obj(val):
+    if isinstance(val, str):
+        return convert_str(val)
+    if isinstance(val, list):
+        return [convert_obj(x) for x in val]
+    if isinstance(val, dict):
+        return {k: convert_obj(v) for k, v in val.items()}
+    return val
+
+
+def main():
+    dump_cmd = [
+        "node",
+        "-e",
+        "const c = require('./src/data/catalog.js'); console.log(JSON.stringify({DIMENSIONS:c.DIMENSIONS,SECTORS:c.SECTORS,OFFICIAL_SOURCES:c.OFFICIAL_SOURCES,TICKETS:c.TICKETS}));",
+    ]
+    raw = subprocess.check_output(dump_cmd, cwd=str(ROOT), text=True)
+    data = json.loads(raw)
+
+    pack = {
+        "dimensions": {
+            d["id"]: {
+                "label": convert_str(d["label"]),
+                "shortLabel": convert_str(d["shortLabel"]),
+                "description": convert_str(d["description"]),
+            }
+            for d in data["DIMENSIONS"]
+        },
+        "sectors": {
+            s["id"]: {
+                "levelRange": convert_str(s["levelRange"]),
+                "title": convert_str(s["title"]),
+                "subtitle": convert_str(s["subtitle"]),
+                "sourceLabel": convert_str(s["sourceLabel"]),
+            }
+            for s in data["SECTORS"]
+        },
+        "sources": {
+            s["id"]: {
+                "title": convert_str(s["title"]),
+                "subtitle": convert_str(s["subtitle"]),
+                "url": convert_str(s["url"]),
+            }
+            for s in data["OFFICIAL_SOURCES"]
+        },
+        "tickets": {},
+    }
+
+    for tk in data["TICKETS"]:
+        t_pack = {
+            "level": convert_str(tk["level"]),
+            "title": convert_str(tk["title"]),
+            "subtitle": convert_str(tk["subtitle"]),
+            "serviceTags": [convert_str(x) for x in tk["serviceTags"]],
+            "primer": convert_obj(tk["primer"]),
+            "brief": convert_obj(tk["brief"]),
+            "triage": {
+                "prompt": convert_str(tk["triage"]["prompt"]),
+                "language": convert_str(tk["triage"]["language"]),
+                "lines": [convert_str(x) for x in tk["triage"]["lines"]],
+                "lineHints": {k: convert_str(v) for k, v in (tk["triage"].get("lineHints") or {}).items()},
+                "options": {
+                    o["id"]: {
+                        "label": convert_str(o["label"]),
+                        "logOutput": [convert_str(x) for x in (o.get("logOutput") or [])],
+                        "explanation": convert_str(o["explanation"]),
+                    }
+                    for o in tk["triage"]["options"]
+                },
+                "successLogs": [convert_str(x) for x in (tk["triage"].get("successLogs") or [])],
+                "lineBreakdown": convert_str(tk["triage"]["lineBreakdown"]),
+            },
+            "guardrails": {
+                "prompt": convert_str(tk["guardrails"]["prompt"]),
+                "slots": {s["id"]: convert_str(s["label"]) for s in tk["guardrails"]["slots"]},
+                "cards": {
+                    c["id"]: {
+                        "title": convert_str(c["title"]),
+                        "tag": convert_str(c["tag"]),
+                        "detail": convert_str(c["detail"]),
+                        "wrongReason": convert_str(c["wrongReason"]),
+                    }
+                    for c in tk["guardrails"]["cards"]
+                },
+                "successLogs": [convert_str(x) for x in (tk["guardrails"].get("successLogs") or [])],
+                "takeaway": convert_str(tk["guardrails"]["takeaway"]),
+            },
+            "defense": {
+                "predictPrompt": convert_str(tk["defense"]["predictPrompt"]),
+                "boundaryOptions": {
+                    o["id"]: {
+                        "label": convert_str(o["label"]),
+                        "explanation": convert_str(o["explanation"]),
+                    }
+                    for o in tk["defense"]["boundaryOptions"]
+                },
+                "selfCheckPoints": [convert_str(x) for x in (tk["defense"].get("selfCheckPoints") or [])],
+                "deployLogs": [convert_str(x) for x in (tk["defense"].get("deployLogs") or [])],
+                "interview": {
+                    "role": convert_str(tk["defense"]["interview"]["role"]),
+                    "question": convert_str(tk["defense"]["interview"]["question"]),
+                    "options": {
+                        o["id"]: {
+                            "label": convert_str(o["label"]),
+                            "explanation": convert_str(o["explanation"]),
+                        }
+                        for o in tk["defense"]["interview"]["options"]
+                    },
+                },
+            },
+            "blueprint": convert_obj(tk["blueprint"]),
+        }
+        pack["tickets"][tk["id"]] = t_pack
+
+    js_content = (
+        "// 自動產生檔：由 tools/build_zh_hans.py 透過 OpenCC (tw2sp) 產生，請勿手改\n"
+        "(function (root, factory) {\n"
+        "  if (typeof module === 'object' && module.exports) {\n"
+        "    module.exports = factory();\n"
+        "  } else {\n"
+        "    root.CloudAgentOps = root.CloudAgentOps || {};\n"
+        "    root.CloudAgentOps.I18N_PACKS = root.CloudAgentOps.I18N_PACKS || {};\n"
+        "    root.CloudAgentOps.I18N_PACKS['zh-Hans'] = factory();\n"
+        "  }\n"
+        "})(typeof globalThis !== 'undefined' ? globalThis : this, function () {\n"
+        "  'use strict';\n"
+        "  return " + json.dumps(pack, ensure_ascii=False, indent=2) + ";\n"
+        "});\n"
+    )
+    OUT_FILE.write_text(js_content, encoding="utf-8")
+    print(f"Generated {OUT_FILE} ({len(pack['tickets'])} tickets)")
+
+
+if __name__ == "__main__":
+    main()

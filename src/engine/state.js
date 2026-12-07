@@ -1,11 +1,12 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory();
+    const i18nMod = require('../i18n/index.js');
+    module.exports = factory(i18nMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory());
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (i18nMod) {
   'use strict';
 
   const STATE_VERSION = 1;
@@ -15,6 +16,10 @@
     budget: 100,
     security: 100
   });
+
+  function tr(lang, key, vars) {
+    return i18nMod && typeof i18nMod.t === 'function' ? i18nMod.t(lang || 'zh-Hant', key, vars) : key;
+  }
 
   function clampMetric(value) {
     if (typeof value !== 'number' || Number.isNaN(value)) return 0;
@@ -34,18 +39,18 @@
     return metrics.sla <= 0 || metrics.budget <= 0 || metrics.security <= 0;
   }
 
-  function getOutageReason(metrics) {
+  function getOutageReason(metrics, lang) {
     const causes = [];
-    if (metrics.sla <= 0) causes.push('SLA 穩定度歸零（線上服務中斷）');
-    if (metrics.budget <= 0) causes.push('預算水位耗盡（雲端與 Token 成本失控）');
-    if (metrics.security <= 0) causes.push('資安護盾擊穿（權限或資料外洩事件）');
+    if (metrics.sla <= 0) causes.push(tr(lang, 'causeSla'));
+    if (metrics.budget <= 0) causes.push(tr(lang, 'causeBudget'));
+    if (metrics.security <= 0) causes.push(tr(lang, 'causeSecurity'));
     return causes;
   }
 
   function createEmptySession(ticketId, currentMetrics) {
     return {
       ticketId,
-      stage: 'triage', // 'triage' | 'guardrails' | 'defense' | 'completed'
+      stage: 'triage',
       triagePassed: false,
       guardrailsPassed: false,
       predictionPassed: false,
@@ -67,17 +72,13 @@
   function createInitialState() {
     return {
       version: STATE_VERSION,
-      mode: 'duty', // 'duty' | 'free'
-      activeView: 'board', // 'board' | 'incident' | 'blueprints'
+      mode: 'duty',
+      activeView: 'board',
       activeTicketId: null,
       metrics: { ...DEFAULT_METRICS },
-      completed: {
-        // [ticketId]: { grade, bestGrade, mistakes, completedAt, predictionReason, attempts }
-      },
-      sessions: {
-        // [ticketId]: sessionState
-      },
-      outage: null // { ticketId, causes, lastMessage } | null
+      completed: {},
+      sessions: {},
+      outage: null
     };
   }
 
@@ -132,7 +133,7 @@
     };
   }
 
-  function recoverFromOutage(state, ticket) {
+  function recoverFromOutage(state, ticket, lang) {
     if (!ticket) return state;
     const baseMetrics = {
       sla: Math.max(60, state.metrics.sla),
@@ -142,7 +143,7 @@
     const fresh = createEmptySession(ticket.id, baseMetrics);
     if (ticket.brief && Array.isArray(ticket.brief.initialLogs)) {
       fresh.logs = [
-        '[POSTMORTEM] 已完成 P0 事故回滾，三條指標恢復至最低應急水位（60%），重新進入排查。',
+        tr(lang, 'postmortemLog'),
         ...ticket.brief.initialLogs
       ];
     }

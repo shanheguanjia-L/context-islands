@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>脈絡群島 2.0｜從零到 L4 雲端代理指揮中心</title>
-  <meta name="description" content="從零基礎到 L4 雲端代理架構師的實戰互動學習遊戲：結合 Google Antigravity、Google Cloud Learn 與繁中技術文件。">
+  <meta name="description" content="From zero to L4 Cloud & AI Agent Ops interactive learning game aligned with Google Antigravity, Google Cloud Learn, and GCP Docs.">
   <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -13,13 +13,13 @@
 </head>
 <body>
   <div id="app" class="app-shell">
-    <header id="hud-root" class="hud-bar" aria-label="系統狀態與導覽"></header>
+    <header id="hud-root" class="hud-bar" aria-label="System HUD"></header>
     <div id="toast-root" class="toast-region" aria-live="polite"></div>
     <main id="main-root" class="main-container"></main>
     <div id="modal-root" aria-live="assertive"></div>
   </div>
 
-  <!-- 零依賴雙環境模組載入（支援直接雙擊 file:// 與 GitHub Pages） -->
+  <!-- 零依賴雙環境模組載入（支援直接雙擊 file:// 與 GitHub Pages，內建四語系即時切換） -->
   <script defer src="src/data/schema.js"></script>
   <script defer src="src/data/primers.js"></script>
   <script defer src="src/data/sector0-zero.js"></script>
@@ -28,6 +28,15 @@
   <script defer src="src/data/sector3-gcp.js"></script>
   <script defer src="src/data/sector4-aiops.js"></script>
   <script defer src="src/data/catalog.js"></script>
+  <script defer src="src/i18n/ui.js"></script>
+  <script defer src="src/i18n/zh-hans-data.js"></script>
+  <script defer src="src/i18n/en-meta.js"></script>
+  <script defer src="src/i18n/en-s012.js"></script>
+  <script defer src="src/i18n/en-s34.js"></script>
+  <script defer src="src/i18n/ja-meta.js"></script>
+  <script defer src="src/i18n/ja-s012.js"></script>
+  <script defer src="src/i18n/ja-s34.js"></script>
+  <script defer src="src/i18n/index.js"></script>
   <script defer src="src/engine/state.js"></script>
   <script defer src="src/engine/evaluator.js"></script>
   <script defer src="src/engine/mastery.js"></script>

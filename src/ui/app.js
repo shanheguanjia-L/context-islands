@@ -10,14 +10,22 @@
     const mainRoot = document.getElementById('main-root');
     const modalRoot = document.getElementById('modal-root');
 
+    let lang = ops.detectInitialLang();
+    let localizedCatalog = ops.getLocalizedCatalog(lang);
+
     const loaded = ops.loadState();
     let state = loaded.state;
     let toastMessage = loaded.recovered
-      ? { text: '偵測到舊版或損毀的本機存檔，已安全重設為初始值班狀態。', warn: true }
+      ? { text: ops.t(lang, 'toastRecovered'), warn: true }
       : null;
 
-    // Ephemeral draft input per active ticket (prevents losing selections before submit)
     let draft = createEmptyDraft();
+
+    function applyDocumentLangMeta() {
+      const info = ops.LANGUAGES.find((l) => l.id === lang) || ops.LANGUAGES[0];
+      document.documentElement.lang = info.htmlLang;
+      document.title = ops.t(lang, 'docTitle');
+    }
 
     function createEmptyDraft(session) {
       return {
@@ -56,7 +64,7 @@
               className: 'btn btn-ghost btn-sm',
               onClick: clearToast
             },
-            '關閉'
+            ops.t(lang, 'btnClose')
           )
         )
       );
@@ -69,10 +77,27 @@
     }
 
     function getActiveTicket() {
-      return state.activeTicketId ? ops.getTicketById(state.activeTicketId) : null;
+      return state.activeTicketId ? localizedCatalog.getTicketById(state.activeTicketId) : null;
     }
 
     const handlers = {
+      onChangeLang(nextLang) {
+        lang = ops.saveLang(nextLang);
+        localizedCatalog = ops.getLocalizedCatalog(lang);
+        applyDocumentLangMeta();
+        if (typeof window !== 'undefined' && window.location && /^https?:$/.test(window.location.protocol)) {
+          try {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', url.toString());
+          } catch (_err) {
+            // ignore history errors
+          }
+        }
+        clearToast();
+        render();
+      },
+
       onNavigate(view) {
         clearToast();
         commitState(ops.navigateView(state, view));
@@ -81,20 +106,20 @@
 
       onToggleMode(mode) {
         commitState(ops.setMode(state, mode));
-        showToast(mode === 'free' ? '已切換為「自由演練模式」：全 15 張 L0→L4 工單開放自由挑戰。' : '已切換為「值班循序模式」：從 L0 零基礎依序解鎖到 L4。', false);
+        showToast(ops.t(lang, mode === 'free' ? 'toastFreeMode' : 'toastDutyMode'), false);
       },
 
       onStartAdvancedTrack() {
         commitState(ops.setMode(state, 'free'));
-        showToast('已開啟自由跳級模式！你可以直接從 S1 代理工程或 S3–S4 GCP 雲端架構開打，也能隨時回頭補 S0。', false);
+        showToast(ops.t(lang, 'toastAdvTrack'), false);
       },
 
       onOpenTicket(ticketId) {
-        const ticket = ops.getTicketById(ticketId);
+        const ticket = localizedCatalog.getTicketById(ticketId);
         if (!ticket) return;
-        const next = ops.openTicket(state, ticket, ops.TICKETS);
+        const next = ops.openTicket(state, ticket, localizedCatalog.TICKETS);
         if (next === state && state.activeView !== 'incident') {
-          showToast('請先完成前一張工單，或切換至「自由演練模式」。', true);
+          showToast(ops.t(lang, 'toastLocked'), true);
           return;
         }
         const session = next.sessions[ticket.id];
@@ -123,15 +148,15 @@
       onRequestHint() {
         const ticket = getActiveTicket();
         if (!ticket) return;
-        const res = ops.requestTriageHint(state, ticket);
-        showToast(`靜態掃描提示：${res.hintText}`, false);
+        const res = ops.requestTriageHint(state, ticket, lang);
+        showToast(ops.t(lang, 'toastHint', { hint: res.hintText }), false);
         commitState(res.state);
       },
 
       onSubmitTriage() {
         const ticket = getActiveTicket();
         if (!ticket) return;
-        const res = ops.evaluateTriage(state, ticket, draft.selectedLines, draft.selectedOptionId);
+        const res = ops.evaluateTriage(state, ticket, draft.selectedLines, draft.selectedOptionId, lang);
         if (res.validationError) {
           showToast(res.validationError, true);
           return;
@@ -175,7 +200,7 @@
       onSubmitGuardrails() {
         const ticket = getActiveTicket();
         if (!ticket) return;
-        const res = ops.evaluateGuardrails(state, ticket, draft.slotAssignments);
+        const res = ops.evaluateGuardrails(state, ticket, draft.slotAssignments, lang);
         if (res.validationError) {
           showToast(res.validationError, true);
           return;
@@ -196,7 +221,7 @@
       onSubmitPrediction() {
         const ticket = getActiveTicket();
         if (!ticket) return;
-        const res = ops.evaluatePrediction(state, ticket, draft.selectedBoundaryId, draft.predictionReason);
+        const res = ops.evaluatePrediction(state, ticket, draft.selectedBoundaryId, draft.predictionReason, lang);
         if (res.validationError) {
           showToast(res.validationError, true);
           return;
@@ -213,7 +238,7 @@
       onSubmitInterview() {
         const ticket = getActiveTicket();
         if (!ticket) return;
-        const res = ops.evaluateInterview(state, ticket, draft.selectedInterviewId);
+        const res = ops.evaluateInterview(state, ticket, draft.selectedInterviewId, lang);
         if (res.validationError) {
           showToast(res.validationError, true);
           return;
@@ -225,7 +250,7 @@
       onRecoverOutage() {
         const ticket = getActiveTicket();
         if (!ticket) return;
-        const next = ops.recoverFromOutage(state, ticket);
+        const next = ops.recoverFromOutage(state, ticket, lang);
         draft = createEmptyDraft(next.sessions[ticket.id]);
         clearToast();
         commitState(next);
@@ -242,58 +267,59 @@
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast('已匯出學習進度備份（JSON）。', false);
+        showToast(ops.t(lang, 'toastExported'), false);
       },
 
       onImportFile(file) {
         const reader = new FileReader();
         reader.onload = () => {
-          const res = ops.parseImportedJson(String(reader.result || ''));
+          const res = ops.parseImportedJson(String(reader.result || ''), lang);
           if (!res.ok) {
             showToast(res.error, true);
             return;
           }
           commitState(res.state);
-          showToast('進度備份匯入成功！', false);
+          showToast(ops.t(lang, 'toastImported'), false);
         };
         reader.onerror = () => {
-          showToast('讀取檔案失敗，請再試一次。', true);
+          showToast(ops.t(lang, 'toastReadFail'), true);
         };
         reader.readAsText(file);
       },
 
       onResetAll() {
-        if (!window.confirm('確定要重設全部值班進度與已解鎖圖鑑嗎？（建議先按右上角「匯出備份」）')) {
+        if (!window.confirm(ops.t(lang, 'confirmReset'))) {
           return;
         }
         draft = createEmptyDraft();
         commitState(ops.resetAllProgress());
-        showToast('已重設全部進度，重新展開 L3→L4 值班挑戰。', false);
+        showToast(ops.t(lang, 'toastReset'), false);
       }
     };
 
     function render() {
-      const mastery = ops.computeMastery(state, ops.TICKETS);
-      ops.renderHud(hudRoot, state, ops.TICKETS.length, handlers);
+      const mastery = ops.computeMastery(state, localizedCatalog.TICKETS, localizedCatalog.DIMENSIONS, lang);
+      ops.renderHud(hudRoot, state, localizedCatalog.TICKETS.length, lang, handlers);
       renderToast();
 
       if (state.activeView === 'incident') {
         const ticket = getActiveTicket();
         if (ticket) {
           const session = state.sessions[ticket.id] || ops.createEmptySession(ticket.id, state.metrics);
-          ops.renderIncidentView(mainRoot, state, ticket, session, draft, handlers);
+          ops.renderIncidentView(mainRoot, state, ticket, session, draft, localizedCatalog, lang, handlers);
         } else {
-          ops.renderBoardView(mainRoot, state, mastery, handlers);
+          ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
         }
       } else if (state.activeView === 'blueprints') {
-        ops.renderBlueprintsView(mainRoot, state, handlers);
+        ops.renderBlueprintsView(mainRoot, state, localizedCatalog, lang, handlers);
       } else {
-        ops.renderBoardView(mainRoot, state, mastery, handlers);
+        ops.renderBoardView(mainRoot, state, mastery, localizedCatalog, lang, handlers);
       }
 
-      ops.renderOutageModal(modalRoot, state.outage, handlers);
+      ops.renderOutageModal(modalRoot, state.outage, lang, handlers);
     }
 
+    applyDocumentLangMeta();
     render();
   }
 

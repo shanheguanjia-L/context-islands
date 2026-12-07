@@ -1,12 +1,13 @@
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     const stateMod = require('./state.js');
-    module.exports = factory(stateMod);
+    const i18nMod = require('../i18n/index.js');
+    module.exports = factory(stateMod, i18nMod);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod, i18nMod) {
   'use strict';
 
   const STORAGE_KEY = 'cloud_agent_ops_state_v1';
@@ -94,17 +95,18 @@
     return JSON.stringify(payload, null, 2);
   }
 
-  function parseImportedJson(jsonText) {
+  function parseImportedJson(jsonText, lang) {
+    const tr = (key) => (i18nMod && typeof i18nMod.t === 'function' ? i18nMod.t(lang || 'zh-Hant', key) : key);
     try {
       const parsed = JSON.parse(jsonText);
       const candidate = parsed && parsed.app === 'cloud-agent-ops' ? parsed.state : parsed;
       const clean = sanitizeState(candidate);
       if (!clean) {
-        return { ok: false, error: '匯入檔案格式不符或版本不相容（需為雲端代理指揮中心 v1 備份）。' };
+        return { ok: false, error: tr('errImportFormat') };
       }
       return { ok: true, state: clean };
     } catch (_err) {
-      return { ok: false, error: 'JSON 解析失敗，請確認檔案未損毀。' };
+      return { ok: false, error: tr('errImportJson') };
     }
   }
 

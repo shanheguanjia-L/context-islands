@@ -168,7 +168,9 @@
   --radius-lg: 6px;
   --shadow-card: 0 1px 0 rgba(39, 34, 28, 0.06);
 }
-[data-theme="warm-paper-study"] .hero-kicker { text-transform: none; letter-spacing: 0.02em; font-style: italic; }
+[data-theme="warm-paper-study"] .hero-kicker { text-transform: none; letter-spacing: 0.02em; font-style: normal; }
+/* 斜體只給英文：中文、日文沒有真正的斜體字形，瀏覽器硬斜會變形難讀 */
+[data-theme="warm-paper-study"]:lang(en) .hero-kicker { font-style: italic; }
 [data-theme="warm-paper-study"] .hero-title { font-weight: 700; letter-spacing: 0.01em; }
 [data-theme="warm-paper-study"] body { line-height: 1.75; }
 
@@ -242,8 +244,20 @@
 :root[data-theme="tactical-night"] { color-scheme: dark; }
 
 
-/* 像素主題在手機上：粗框＋像素數字比較寬，讓 HUD 指標平均分配寬度 */
-@media (max-width: 520px) {
-  [data-theme="cozy-pixel-rpg"] .hud-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
-  [data-theme="cozy-pixel-rpg"] .metric-pill { min-width: 0; }
+/* 像素主題：所有文字最小 12px（像素字在 11px 以下糊成一團）。
+ * 這裡列的是 app.css 裡原本小於 12px 的元件。 */
+[data-theme="cozy-pixel-rpg"] :is(
+  .brand-sub, .metric-row, .snowball-pill, .stat-label, .sev-badge, .tag, .line-flag, .level-badge,
+  .lifecycle-badge, .quest-kicker, .radar-date, .radar-date-pill, .primer-toggle-hint, .oct-code, .oct-score, .oct-desc, .era-badge,
+  .fp-label, .status-dot, .bit-weight, .ctx-tok, .ctx-card-desc, .plan-now-badge, .plan-kind-badge,
+  .plan-meta-id, .plan-step-num, .plan-queue-kind, .plan-queue-reason
+) { font-size: 12px; }
+/* 數值列的數字用 VT323 時本身較矮，維持比 12px 大 */
+[data-theme="cozy-pixel-rpg"] .snowball-pill { font-size: 14px; }
+/* 雷達圖標籤寫在 SVG 裡（viewBox 220 寬、畫成 180px，8.8 單位只剩約 7.2px）。
+ * 像素主題把圖放大到 240px、標籤 11.5 單位，實際約 12.5px。 */
+[data-theme="cozy-pixel-rpg"] .radar-svg { width: 240px; height: 240px; max-width: 100%; overflow: visible; }
+@media (min-width: 641px) {
+  [data-theme="cozy-pixel-rpg"] .radar-wrap { grid-template-columns: 240px 1fr; }
 }
+[data-theme="cozy-pixel-rpg"] .radar-svg text { font-size: 11.5px; }

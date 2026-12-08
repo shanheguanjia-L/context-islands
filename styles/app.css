@@ -459,9 +459,18 @@ textarea {
   transform: translateY(-2px);
 }
 
+/* 未解鎖：不再整張卡降透明度（舊版 0.52 讓文字對比掉到 2.2～2.5:1），
+ * 改用虛線框＋淡底＋次要文字色表達「還不能點」，文字維持一般對比。 */
 .ticket-card.locked {
-  opacity: 0.52;
   cursor: not-allowed;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: none;
+}
+
+.ticket-card.locked .ticket-title {
+  color: var(--text-secondary);
 }
 
 .ticket-card.cleared {
@@ -1268,7 +1277,6 @@ textarea {
   }
 }
 
-
 /* ===== Context Islands 3.0: Dual Worlds, Pomodoro, Snowball, Octalysis & Radar ===== */
 .snowball-pill {
   display: inline-flex;
@@ -1541,6 +1549,12 @@ textarea {
   align-items: baseline;
   font-size: 13px;
   color: var(--text-secondary);
+}
+
+.primer-toggle-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 .radar-date,
@@ -2403,5 +2417,90 @@ textarea {
   .ob-cols-4,
   .plan-queue-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== HUD 手機版：選單按鈕＋一行數值列 =====
+ * 桌機：選單按鈕不顯示，分頁／匯出／匯入／語言／主題照原樣排開。
+ * 手機（≤640px）：第一行＝品牌＋「☰ 選單」，第二行＝雪球＋三個指標擠成一行；
+ * 其餘按鈕收進選單，按「☰ 選單」或 Esc 開關（aria-expanded 由 render-hud.js 維護）。 */
+.hud-menu-toggle { display: none; }
+.metric-label-short { display: none; }
+
+@media (max-width: 640px) {
+  .hud-inner {
+    gap: 8px 10px;
+  }
+
+  .brand-group {
+    flex: 1 1 auto;
+    min-width: 0;
+    order: 1;
+  }
+
+  .hud-menu-toggle {
+    display: inline-flex;
+    order: 2;
+    flex: 0 0 auto;
+    min-height: 36px;
+  }
+
+  .hud-metrics {
+    order: 3;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .metric-pill {
+    min-width: 0;
+    padding: 4px 7px;
+  }
+
+  .metric-row {
+    margin-bottom: 3px;
+    gap: 4px;
+  }
+
+  .metric-label {
+    display: none;
+  }
+
+  .metric-label-short {
+    display: inline;
+    color: var(--text-secondary);
+    font-weight: 600;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .snowball-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 0;
+    padding: 3px 8px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .hud-actions {
+    display: none;
+    order: 4;
+    width: 100%;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .hud-inner.menu-open .hud-actions {
+    display: flex;
+  }
+
+  .hud-inner.menu-open .hud-actions > .btn,
+  .hud-inner.menu-open .hud-actions > select {
+    flex: 1 1 calc(50% - 8px);
+    min-height: 36px;
   }
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — Design fixes: mobile HUD menu, paper italics, pixel font floor, locked-card contrast
+- Mobile (≤640px) HUD: the brand and a new "☰ Menu" button share one row and the metrics (snowball + SLA/Budget/Shield, using short labels) fit on one row; pages, mode, export, import, language, and theme move into the menu (`aria-expanded`, `aria-controls`, Esc closes it and returns focus to the button). Measured at 390px, the top bar shrinks from 275–334px to 102–110px across 4 themes × 4 languages; the 1440px desktop layout is unchanged (108–119px).
+- Warm Paper Study: the `.hero-kicker` italic now applies to English only; Traditional Chinese, Simplified Chinese, and Japanese render upright.
+- Cozy Pixel RPG: every text element in the theme is at least 12px (metric bar, brand subtitle, badges, and the radar SVG labels, with the radar enlarged to 240px). The inline 11px hint in `render-incident.js` became the `.primer-toggle-hint` class so themes can override it.
+- Ops RPG locked mission cards no longer use `opacity: 0.52`; they use a dashed border and a soft background instead. With opacity included, the lowest text contrast on a locked card rose from 2.19–2.50:1 to 5.04–5.56:1 across the 4 themes.
+- Added `tests/hud-menu.test.js` (menu toggle, Esc, 4-language labels, CSS breakpoint) and regression checks for these fixes in `tests/theme.test.js`.
+
 ## 2026-12-08 — 4 visual themes, Sunny Archipelago as the new default
 - Added a 🎨 theme selector to the top bar with four themes: **Sunny Archipelago** (new default, also for returning visitors who never picked one), **Warm Paper Study**, **Tactical Night** (the original dark look), and **Cozy Pixel RPG**. The choice is saved in `localStorage` (reads/writes wrapped in try/catch); `?theme=<id>` still overrides it. Labels are translated in all 4 languages.
 - Moved every hard-coded color in `styles/app.css` into tokens (`styles/tokens.css`); themes live in `styles/themes.css` and `src/ui/theme.js`, which applies the theme before first paint and loads that theme's Google Fonts only when needed (system fonts offline).

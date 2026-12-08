@@ -528,7 +528,7 @@
         'summary',
         { className: 'primer-summary' },
         dom.el('span', null, tr('primerTitle', { level: ticket.level })),
-        dom.el('span', { style: 'font-size:11px;color:var(--text-muted);font-weight:400' }, tr('primerToggle'))
+        dom.el('span', { className: 'primer-toggle-hint' }, tr('primerToggle'))
       ),
       dom.el(
         'div',

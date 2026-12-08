@@ -164,3 +164,26 @@ test('HUD 會畫出主題選單：4 個選項、四語標籤、選目前主題�
     global.document = prevDoc;
   }
 });
+
+test('設計修正：暖紙斜體只限英文、像素主題小字拉到 12px、未解鎖卡不再整張降透明度', () => {
+  const themesCss = fs.readFileSync(path.join(__dirname, '../styles/themes.css'), 'utf8');
+  const appCss = fs.readFileSync(path.join(__dirname, '../styles/app.css'), 'utf8');
+  // 暖紙：預設不斜，只有 :lang(en) 斜
+  assert.match(themesCss, /\[data-theme="warm-paper-study"\] \.hero-kicker \{[^}]*font-style: normal;/);
+  assert.match(themesCss, /\[data-theme="warm-paper-study"\]:lang\(en\) \.hero-kicker \{ font-style: italic; \}/);
+  // 像素：app.css 裡每個小於 12px 的選擇器，都要在像素主題的 12px 清單裡
+  const pixelBlock = themesCss.match(/\[data-theme="cozy-pixel-rpg"\] :is\(([^)]*)\) \{ font-size: 12px; \}/);
+  assert.ok(pixelBlock, '找不到像素主題 12px 清單');
+  const listed = new Set(pixelBlock[1].split(',').map((s) => s.trim()));
+  const noComments = appCss.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const m of noComments.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const size = m[2].match(/font-size:\s*([0-9.]+)px/);
+    if (!size || Number(size[1]) >= 12) continue;
+    const selectors = m[1].split('\n').pop().split(',').map((s) => s.trim()).filter(Boolean);
+    for (const sel of selectors) assert.ok(listed.has(sel), `像素主題漏了 ${sel}（${size[1]}px）`);
+  }
+  // 未解鎖任務卡：不用 opacity（舊版 0.52 讓文字對比只剩 2.2～2.5:1）
+  const locked = appCss.match(/\.ticket-card\.locked \{([^}]*)\}/);
+  assert.ok(locked);
+  assert.ok(!/opacity/.test(locked[1]), '.ticket-card.locked 不該再用 opacity');
+});

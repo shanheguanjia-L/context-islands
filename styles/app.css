@@ -1027,8 +1027,16 @@ textarea {
   gap: 10px;
 }
 
+/* 未解鎖藍圖：跟未解鎖任務卡同一套做法，不再整張 opacity 0.5（舊版文字對比只剩 2.1～2.7:1） */
 .blueprint-card.locked {
-  opacity: 0.5;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: none;
+}
+
+.blueprint-card.locked .ticket-title {
+  color: var(--text-secondary);
 }
 
 .check-list {

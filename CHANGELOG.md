@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08 — Playbook locked blueprint cards: readable contrast
+- Locked blueprint cards on the Playbook page no longer use `opacity: 0.5`; they now match the locked mission cards (dashed border, soft background, secondary title color). With opacity included, the lowest text contrast on these cards rose from 2.11–2.71:1 to 5.04–6.75:1 across the 4 themes (35 cards × 4 languages × 390/1440px measured).
+- `tests/theme.test.js` now fails if any `.locked` rule in `styles/app.css` dims a whole card with `opacity`.
+
 ## 2026-12-08 — Design fixes: mobile HUD menu, paper italics, pixel font floor, locked-card contrast
 - Mobile (≤640px) HUD: the brand and a new "☰ Menu" button share one row and the metrics (snowball + SLA/Budget/Shield, using short labels) fit on one row; pages, mode, export, import, language, and theme move into the menu (`aria-expanded`, `aria-controls`, Esc closes it and returns focus to the button). Measured at 390px, the top bar shrinks from 275–334px to 102–110px across 4 themes × 4 languages; the 1440px desktop layout is unchanged (108–119px).
 - Warm Paper Study: the `.hero-kicker` italic now applies to English only; Traditional Chinese, Simplified Chinese, and Japanese render upright.

@@ -186,4 +186,12 @@ test('設計修正：暖紙斜體只限英文、像素主題小字拉到 12px、
   const locked = appCss.match(/\.ticket-card\.locked \{([^}]*)\}/);
   assert.ok(locked);
   assert.ok(!/opacity/.test(locked[1]), '.ticket-card.locked 不該再用 opacity');
+  // 設計圖鑑頁的未解鎖藍圖卡同理（舊版 opacity 0.5，對比 2.1～2.7:1）
+  const lockedBp = appCss.match(/\.blueprint-card\.locked \{([^}]*)\}/);
+  assert.ok(lockedBp);
+  assert.ok(!/opacity/.test(lockedBp[1]), '.blueprint-card.locked 不該再用 opacity');
+  // 任何 .locked 規則都不准再用 opacity 把整張卡調淡
+  for (const m of appCss.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]*\.locked[^{}]*)\{([^{}]*)\}/g)) {
+    assert.ok(!/opacity/.test(m[2]), `${m[1].trim()} 不該用 opacity`);
+  }
 });

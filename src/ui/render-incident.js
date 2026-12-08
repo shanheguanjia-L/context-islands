@@ -461,7 +461,7 @@
         dom.el('div', { className: 'hero-kicker' }, tr('doneBlueprintKicker')),
         dom.el('h3', { className: 'ticket-title' }, ticket.blueprint.title),
         dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--status-ok)' }, tr('bpPattern')), ticket.blueprint.pattern),
-        dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--status-danger)' }, tr('bpAntiPattern')), ticket.blueprint.antiPattern),
+        dom.el('div', { style: 'font-size:13px' }, dom.el('strong', { style: 'color:var(--text-danger)' }, tr('bpAntiPattern')), ticket.blueprint.antiPattern),
         dom.el(
           'ul',
           { className: 'check-list' },

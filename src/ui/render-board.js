@@ -76,7 +76,7 @@
             x: labelPos.x.toFixed(1),
             y: labelPos.y.toFixed(1),
             fill: '#98a8be',
-            'font-size': '8.8',
+            'font-size': '11.5',
             'text-anchor': 'middle',
             'dominant-baseline': 'middle'
           },
@@ -501,7 +501,7 @@
           dom.el(
             'div',
             { style: 'font-size:13px' },
-            dom.el('strong', { style: 'color:var(--status-danger)' }, tr('bpAntiPattern')),
+            dom.el('strong', { style: 'color:var(--text-danger)' }, tr('bpAntiPattern')),
             ticket.blueprint.antiPattern
           ),
           dom.el(

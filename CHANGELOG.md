@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — 雷達圖標籤放大到 12px 以上；「反模式陷阱：」紅字對比補到 4.5:1
+- 雷達圖（實戰 RPG 分頁）：標籤原本寫 8.8 單位、SVG 畫成 180px（viewBox 220 寬），實際只剩 7.2px。現在所有主題共用 240px 寬、標籤 11.5 單位（寫在 `src/ui/render-board.js` 的 SVG 屬性），實際約 12.55px；像素掌機原本的個別設定併進 `styles/app.css`，也拿掉它的 `overflow: visible`（標籤本來就在畫布內）。
+- 關卡完成頁與架構圖鑑的「反模式陷阱：」改用既有的文字專用紅色 `--text-danger`（淺色主題 `#be123c`、戰情深夜 `#fda4af`），不再用給邊框／底色的 `--status-danger`；全站共用的 `--status-danger` 沒動。
+- Playwright 實測 4 主題 × 4 語言 × 1440／390px（32 格，15 關完成頁都量）：雷達標籤 7.2px → 12.55px（陽光、暖紙、戰情；像素掌機維持 12.55px），標籤沒有重疊、沒有超出 SVG、沒有撞到右側列表、沒有橫向捲動；「反模式陷阱：」對比 陽光 4.55 → 6.08、暖紙 4.40 → 5.88、戰情 4.45 → 8.64、像素 4.55 → 6.09；0 個 JS 錯誤。
+- 新增 `tests/design-audit.test.js`：雷達標籤實際字級 ≥ 12px、四語標籤落在畫布內不重疊、反模式標題用 `--text-danger`、4 套主題 `--text-danger` 對卡片底色 ≥ 4.5:1。
+
 ## 2026-12-08 — Correction: the radar workflow is manual and read-only, not an automatic 3-day evolution
 - Earlier entries and texts described an "automated 3-day GitHub Actions evolution" / "Zero-Touch Auto-Evolve" that updates the AI lessons by itself. That is not what the project does. `.github/workflows/auto-evolve.yml` only runs when triggered manually (`workflow_dispatch`, no schedule), has read-only permissions, and does three things: a read-only dry-run scan of open-source AI news, a dead-link check, and the test gate. It does not use AI to rewrite lessons, does not write files back, and does not push to `main`.
 - Corrected the wording to match in the 4 READMEs, `docs/design-spec.md`, `SOURCES.md`, `index.html`, the site's UI text in all 4 languages (`src/i18n/`, `src/data/tracks.js`, `src/data/radar-feed.js`, `src/data/sources.json`), and code comments / test names. Text only; no behavior changed. `scheduleCron` in `sources.json` is kept as an unused reserved field and is not wired to any schedule.

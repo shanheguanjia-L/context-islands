@@ -364,14 +364,18 @@ textarea {
 
 .radar-wrap {
   display: grid;
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 240px 1fr;
   gap: 14px;
   align-items: center;
 }
 
+/* 雷達圖標籤寫在 SVG 裡（viewBox 220×188，字級 11.5 單位寫在 render-board.js 的屬性上）。
+ * 畫成 240px 寬，標籤實際約 12.5px（原本 180px、8.8 單位只剩 7.2px，太小）。
+ * 標籤都在 viewBox 內，不靠 overflow。 */
 .radar-svg {
-  width: 180px;
-  height: 180px;
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
   display: block;
   margin: 0 auto;
 }

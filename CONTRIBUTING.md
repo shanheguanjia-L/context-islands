@@ -44,4 +44,4 @@ node tools/check_links.js       # external link health audit (needs network)
 
 ## 6. License
 
-By contributing, you agree that your contribution is licensed under [CC BY-SA 4.0](LICENSE), the same license as the rest of the project.
+By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE), the same license as the rest of the project.

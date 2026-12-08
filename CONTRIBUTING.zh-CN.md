@@ -44,4 +44,4 @@ node tools/check_links.js       # 外部链接健康检查（需要网络）
 
 ## 6. 许可
 
-贡献即表示你同意你的贡献采用与本项目相同的 [CC BY-SA 4.0](LICENSE) 许可。
+贡献即表示你同意你的贡献采用与本项目相同的 [MIT](LICENSE) 许可。

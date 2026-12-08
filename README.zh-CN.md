@@ -33,4 +33,8 @@
 
 ## 授权
 
-本项目采用 [知识共享署名-相同方式共享 4.0 国际（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 许可协议，全文见 [LICENSE](LICENSE)。
+本项目采用 [MIT 许可证](LICENSE)，全文见 [LICENSE](LICENSE)。
+
+已发布的旧版本（V3.3 及以前）仍是 CC BY-SA 4.0；从这个版本起改为 MIT。
+
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) 改编自 Contributor Covenant 2.1，不适用 MIT 许可证，仍依 Contributor Covenant 原本的许可条款。

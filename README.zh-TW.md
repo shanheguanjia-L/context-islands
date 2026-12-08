@@ -33,4 +33,8 @@
 
 ## 授權
 
-本專案採用 [創用 CC 姓名標示－相同方式分享 4.0 國際（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant) 授權，全文見 [LICENSE](LICENSE)。
+本專案採用 [MIT 授權](LICENSE)，全文見 [LICENSE](LICENSE)。
+
+已發出的舊版本（V3.3 以前）仍是 CC BY-SA 4.0；從這個版本起改為 MIT。
+
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) 改寫自 Contributor Covenant 2.1，不適用 MIT 授權，仍依 Contributor Covenant 原本的授權條款。

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — 授權改為 MIT（License changed to MIT）
+- 已發出的舊版本（V3.3 以前）仍是 CC BY-SA 4.0；從這個版本起改為 MIT。Releases already published (V3.3 and earlier) remain under CC BY-SA 4.0; starting with this version, the project is licensed under MIT.
+- `LICENSE` 換成標準 MIT 全文；4 語 README 授權段落、4 語 CONTRIBUTING、`SOURCES.md`（專案圖示）與網站頁尾 4 語文字（`src/i18n/v3-ui.js` 的 `footerCredit`）都改成 MIT。
+- `CODE_OF_CONDUCT.md` 改寫自 Contributor Covenant 2.1，屬第三方文字，不適用 MIT，仍依 Contributor Covenant 原本的授權條款；README 與 `SOURCES.md` 已註明。
+
 ## 2026-12-08 — 停用按鈕與已放入護欄卡看得清楚；暖紙底紋不再吃掉小標籤對比；手機關卡頁不再橫向捲動；auto_evolve.js 擋未知參數；分享預覽圖
 - 停用按鈕（例如判讀過關後的「靜態掃描提示」）：拿掉整顆 `opacity: 0.45`，改成不透明的灰底（`--bg-elevated`）、虛線框、次要文字色 `--text-muted`、禁止游標；像素掌機另外拿掉硬邊陰影。字的對比（含透明度實測）：陽光 2.13 → 5.02、暖紙 2.20 → 4.97、戰情 2.50 → 5.31、像素 2.29 → 5.32。
 - 已放入欄位的護欄卡：拿掉整張 `opacity: 0.4`，改成虛線框＋新增四語「已放入／已放入／Placed／配置済み」標記，卡名和說明用 `--text-muted`。最低對比：陽光 1.89 → 7.10、暖紙 1.91 → 6.79、戰情 2.16 → 6.11、像素 2.00 → 6.75。

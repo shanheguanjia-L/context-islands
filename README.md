@@ -71,4 +71,8 @@ Bug reports, lesson proposals, and fixes are welcome — read the [Contributing 
 
 ## License
 
-All curriculum content, source code, and original project icons (`icons/favicon.svg`, `icons/favicon-32.png`, `icons/apple-touch-icon.png`) are licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for full terms.
+All curriculum content, source code, and original project icons (`icons/favicon.svg`, `icons/favicon-32.png`, `icons/apple-touch-icon.png`) are licensed under the [MIT License](LICENSE). See [LICENSE](LICENSE) for full terms.
+
+Releases already published (V3.3 and earlier) remain under CC BY-SA 4.0; starting with this version, the project is licensed under MIT.
+
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) is adapted from the Contributor Covenant 2.1 and is not covered by the MIT License; it remains under the Contributor Covenant's own license terms.

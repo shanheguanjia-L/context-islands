@@ -44,4 +44,4 @@ node tools/check_links.js       # 外部連結健康檢查（需要網路）
 
 ## 6. 授權
 
-貢獻即表示你同意你的貢獻採用與本專案相同的 [CC BY-SA 4.0](LICENSE) 授權。
+貢獻即表示你同意你的貢獻採用與本專案相同的 [MIT](LICENSE) 授權。

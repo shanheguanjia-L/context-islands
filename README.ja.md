@@ -33,4 +33,8 @@
 
 ## ライセンス
 
-[クリエイティブ・コモンズ 表示 - 継承 4.0 国際（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) の下で公開されています。詳細は [LICENSE](LICENSE) を参照してください。
+[MIT ライセンス](LICENSE) の下で公開されています。詳細は [LICENSE](LICENSE) を参照してください。
+
+すでに公開済みの旧バージョン（V3.3 以前）は引き続き CC BY-SA 4.0 です。このバージョンから MIT に変更しました。
+
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) は Contributor Covenant 2.1 を翻案したもので、MIT ライセンスの対象外です。Contributor Covenant 本来のライセンス条件に従います。

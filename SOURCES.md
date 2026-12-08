@@ -102,5 +102,6 @@ These sources are scanned read-only when a maintainer manually triggers `.github
 ## 6. Build Tooling & Localization Provenance
 
 - **Simplified Chinese (`zh-Hans`) packs**: Generated deterministically from `zh-Hant` sources via `tools/build_zh_hans.py` using **OpenCC** (`tw2sp`) plus a domain glossary table.
-- **Project icons**: `icons/favicon.svg`, `icons/favicon-32.png`, and `icons/apple-touch-icon.png` are original first-party vector/raster icons created for Context Islands and released under CC BY-SA 4.0.
+- **Project icons**: `icons/favicon.svg`, `icons/favicon-32.png`, and `icons/apple-touch-icon.png` are original first-party vector/raster icons created for Context Islands and released under the MIT License (V3.3 and earlier releases: CC BY-SA 4.0).
+- **Code of Conduct**: `CODE_OF_CONDUCT.md` is adapted from the **Contributor Covenant 2.1** (<https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>). It is third-party text, is not covered by this repository's MIT License, and remains under the Contributor Covenant's own license terms.
 - **Development provenance**: Initial v1.x drafts and subsequent refactors were developed by `shanheguanjia-L` with AI-assisted coding workflows and verified via automated unit tests (`node --test tests/*.test.js`).

@@ -9,17 +9,17 @@
   'use strict';
 
   /**
-   * 由 tools/auto_evolve.js 全自動排程維護的 AI 前沿雷達站資料。
+   * AI 前沿雷達站資料：由維護者整理；tools/auto_evolve.js 只在手動觸發時做唯讀掃描（workflow 跑 --dry-run，不寫回）。
    * 每一筆皆標註時間點（publishedAt）、演進主題（topic）與生命週期（status），
    * 讓學習者看見 AI 技術如何隨時間迭代。
    */
   const EVOLUTION_META = {
     lastRunAt: '2026-12-08T00:00:00.000Z',
-    cadenceLabel: '每 3 天自動排程更新（GitHub Actions 直推 main）',
-    mode: 'auto-scheduled',
+    cadenceLabel: '手動觸發唯讀掃描（沒有排程、不自動推上 main）',
+    mode: 'manual-dispatch',
     totalRuns: 0,
     csPolicy: '傳統資工底層已固化（Evergreen）',
-    aiPolicy: '生成式 AI 與前沿工具持續自動迭代（Rolling）'
+    aiPolicy: '生成式 AI 與前沿工具持續更新（Rolling，人工整理）'
   };
 
   const RADAR_ITEMS = [

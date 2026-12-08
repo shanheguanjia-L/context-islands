@@ -2,7 +2,7 @@
   "cadence": {
     "mode": "adaptive-rolling",
     "scheduleCron": "0 2 */3 * *",
-    "description": "前期每 3 天自動巡檢一次開源 AI 來源，通過測試閘門後自動更新雷達站與時間軸並直推 main；無需人工合併。",
+    "description": "目前沒有排程：.github/workflows/auto-evolve.yml 只能手動觸發（workflow_dispatch）、權限唯讀，只做開源 AI 來源的唯讀掃描（--dry-run）、死連結檢查與測試閘門，不寫回檔案、不推 main。scheduleCron 只是保留欄位，沒有接到任何排程。",
     "maxNewItemsPerRun": 8,
     "maxTotalRadarItems": 60
   },

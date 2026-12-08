@@ -37,7 +37,7 @@
     },
     "curiosity": {
       "name": "未知与前沿好奇",
-      "desc": "自动调度更新的 AI 前沿雷达站，每次回来都有新发现"
+      "desc": "持续更新的 AI 前沿雷达站，每次回来都有新发现"
     },
     "avoidance": {
       "name": "复利雪球与防失误",
@@ -52,16 +52,16 @@
       "updatePolicy": "底层原理已固化（仅做错误修正与开源链接维护）"
     },
     "ai-frontier": {
-      "badge": "ROLLING · 自动迭代",
+      "badge": "ROLLING · 持续更新",
       "title": "生成式 AI 演进群岛",
-      "subtitle": "从机器学习／Transformer 到 Prompt → Context → Harness → MCP → Skill → AI Agent，结合前沿模型与生活实战，随开源生态持续自动迭代。",
-      "updatePolicy": "由 GitHub Actions 全自动调度追踪前沿开源来源并持续扩充"
+      "subtitle": "从机器学习／Transformer 到 Prompt → Context → Harness → MCP → Skill → AI Agent，结合前沿模型与生活实战，随开源生态持续更新。",
+      "updatePolicy": "由维护者追踪前沿开源来源并持续扩充（GitHub Actions 只做手动触发的唯读扫描）"
     }
   },
   "evolutionMeta": {
-    "cadenceLabel": "每 3 天自动调度更新（GitHub Actions 直推 main）",
+    "cadenceLabel": "手动触发唯读扫描（没有调度、不自动推上 main）",
     "csPolicy": "传统计科底层已固化（Evergreen）",
-    "aiPolicy": "生成式 AI 与前沿工具持续自动迭代（Rolling）"
+    "aiPolicy": "生成式 AI 与前沿工具持续更新（Rolling，人工整理）"
   },
   "radarItems": {
     "RADAR-2026-11-MODELS": {
@@ -789,7 +789,7 @@
       "analogy": "就像马的缰绳与护栏（Harness）：你不需要马永远不偏离路中央，你只要装上护栏＋路标回馈，牠一偏出去就会立刻自动修正回来。",
       "coreQuestions": [
         "什么是 Harness？包含：任务拆解循环、沙盒权限边界、自动化测试验证（Verification）、失败回馈与停止条件（Max Retries）。",
-        "就像本项目的自动调度：AI 产出新课程后，必须先通过 `node --test` Schema 体检才能自动发布，没过就拦截——这就是真实的 Harness！",
+        "就像本项目的测试闸门：任何新课程或雷达条目都必须先通过 `node --test` Schema 体检才能合并，没过就拦截——这就是真实的 Harness！",
         "没有验证的 AI 产出只是「看起来像对的草稿」；有验证循环的 AI 才是可交付的工程系统。"
       ],
       "drill": {

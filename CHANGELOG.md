@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — Correction: the radar workflow is manual and read-only, not an automatic 3-day evolution
+- Earlier entries and texts described an "automated 3-day GitHub Actions evolution" / "Zero-Touch Auto-Evolve" that updates the AI lessons by itself. That is not what the project does. `.github/workflows/auto-evolve.yml` only runs when triggered manually (`workflow_dispatch`, no schedule), has read-only permissions, and does three things: a read-only dry-run scan of open-source AI news, a dead-link check, and the test gate. It does not use AI to rewrite lessons, does not write files back, and does not push to `main`.
+- Corrected the wording to match in the 4 READMEs, `docs/design-spec.md`, `SOURCES.md`, `index.html`, the site's UI text in all 4 languages (`src/i18n/`, `src/data/tracks.js`, `src/data/radar-feed.js`, `src/data/sources.json`), and code comments / test names. Text only; no behavior changed. `scheduleCron` in `sources.json` is kept as an unused reserved field and is not wired to any schedule.
+- The v3.0 entry below keeps its original wording, with a correction note added.
+
 ## 2026-12-08 — Community health files
 - Added `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1; reports go through GitHub private vulnerability reporting or a detail-free issue, no personal contact details), `CONTRIBUTING.md` with matching `CONTRIBUTING.zh-TW.md` / `CONTRIBUTING.zh-CN.md` / `CONTRIBUTING.ja.md` (issue forms, where curriculum text lives, four-language sync, local checks, maintainers decide merging and publishing), and `.github/pull_request_template.md` (tests, four-language sync, sources, screenshots). All four READMEs link to the guide.
 
@@ -49,6 +54,7 @@
 ## 2026-12-07 — v3.0 Dual-World Architecture & Zero-Touch Auto-Evolve
 - Split curriculum into **CS Core Islands (Evergreen)** and **GenAI Frontier Islands (Rolling)** while preserving the full 15-mission Cloud & Agent Ops RPG.
 - Added First-Principles breakdown cards, Octalysis 8 Core Drives dashboard, Pomodoro timer (15/25/5 min), Compound Snowball (`1.01^n`), and automated 3-day GitHub Actions evolution (`tools/auto_evolve.js`, `.github/workflows/auto-evolve.yml`).
+- **Correction (2026-12-08):** "Zero-Touch Auto-Evolve" and "automated 3-day GitHub Actions evolution" above are inaccurate. The workflow has no schedule: it runs only when triggered manually, with read-only permissions, and only does a read-only scan of open-source AI news, a dead-link check, and the test gate. It never edits lessons with AI or pushes to `main`. See the 2026-12-08 correction entry at the top.
 
 ## 2026-12-07 — v2.1 Four-Language Runtime i18n
 - Added zero-dependency 4-language runtime switching (`en`, `zh-Hant`, `zh-Hans`, `ja`) with shared `localStorage` progress and URL `?lang=` support.

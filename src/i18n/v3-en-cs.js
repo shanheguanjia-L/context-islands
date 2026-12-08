@@ -37,7 +37,7 @@
       },
       curiosity: {
         name: 'Unpredictability & Frontier Curiosity',
-        desc: 'Auto-scheduled AI frontier radar feed so every return brings fresh discoveries'
+        desc: 'A continuously updated AI frontier radar feed so every return brings fresh discoveries'
       },
       avoidance: {
         name: 'Compounding Streak & Loss Avoidance',
@@ -53,17 +53,17 @@
         updatePolicy: 'Core principles are solidified (errata fixes and open-source link maintenance only)'
       },
       'ai-frontier': {
-        badge: 'ROLLING · AUTO-EVOLVING',
+        badge: 'ROLLING · CONTINUOUSLY UPDATED',
         title: 'Generative AI Frontier Archipelago',
-        subtitle: 'From ML and Transformers to Prompt -> Context -> Harness -> MCP -> Skill -> AI Agent: paired with frontier models and real-world workflows, continuously auto-evolving with the open-source ecosystem.',
-        updatePolicy: 'Automatically tracks frontier open-source sources and expands via scheduled GitHub Actions'
+        subtitle: 'From ML and Transformers to Prompt -> Context -> Harness -> MCP -> Skill -> AI Agent: paired with frontier models and real-world workflows, continuously updated alongside the open-source ecosystem.',
+        updatePolicy: 'Maintainers track frontier open-source sources and expand it (GitHub Actions only runs a manually triggered read-only scan)'
       }
     },
 
     evolutionMeta: {
-      cadenceLabel: 'Auto-updated every 3 days (GitHub Actions direct to main)',
+      cadenceLabel: 'Manually triggered read-only scan (no schedule, no auto-push to main)',
       csPolicy: 'CS Core fundamentals solidified (Evergreen)',
-      aiPolicy: 'Generative AI & frontier tooling continuously auto-evolving (Rolling)'
+      aiPolicy: 'Generative AI & frontier tooling continuously updated (Rolling, maintainer-curated)'
     },
 
     radarItems: {

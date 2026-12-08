@@ -83,7 +83,9 @@ All publication dates below were verified directly against primary sources (offi
 
 ---
 
-## 5. Auto-Evolve Feed Sources & Trust Tiers (`src/data/sources.json`)
+## 5. Radar Scan Feed Sources & Trust Tiers (`src/data/sources.json`)
+
+These sources are scanned read-only when a maintainer manually triggers `.github/workflows/auto-evolve.yml` (no schedule); the scan does not rewrite lessons or push to `main`.
 
 | Source ID | Type | Trust Tier | Upstream |
 | :--- | :--- | :---: | :--- |

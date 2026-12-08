@@ -174,7 +174,7 @@
         analogy: 'Think of reins and guardrails (a harness) on a mountain road: you do not need the driver to never drift an inch; you install guardrails and instant feedback markers so any drift gets corrected immediately.',
         coreQuestions: [
           'What goes inside a Harness? Task execution loops, sandboxed permission boundaries, automated verification suites, structured failure feedback, and hard stop conditions (max retries).',
-          'Just like this very project\'s automated schedule: when AI generates a new lesson, it must pass `node --test` schema and safety checks before auto-publishing—any failure blocks release. That is a real-world Harness.',
+          'Just like this very project\'s test gate: any new lesson or radar item must pass `node --test` schema and safety checks before it can be merged—any failure blocks it. That is a real-world Harness.',
           'Unverified AI output is only a plausible-looking draft; AI paired with a verification loop becomes a shippable engineering system.'
         ],
         drill: {

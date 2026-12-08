@@ -37,7 +37,7 @@
       },
       curiosity: {
         name: '未知と最前線への好奇心',
-        desc: '自動スケジュール更新される AI 最前線レーダーにより、訪れるたびに新しい発見がある'
+        desc: '継続的に更新される AI 最前線レーダーにより、訪れるたびに新しい発見がある'
       },
       avoidance: {
         name: '複利スノーボールと損失回避',
@@ -53,17 +53,17 @@
         updatePolicy: '基礎原理は確立済み（誤記修正とオープンソース教材リンクの保守のみ実施）'
       },
       'ai-frontier': {
-        badge: 'ROLLING · 自動アップデート',
+        badge: 'ROLLING · 継続アップデート',
         title: '生成 AI 進化諸島',
-        subtitle: '機械学習／Transformer から Prompt → Context → Harness → MCP → Skill → AI Agent まで。最新モデルと日常の実践を結び、オープンソースの進化に合わせて自動更新。',
-        updatePolicy: 'GitHub Actions の自動スケジュールで最前線のオープンソース一次情報を追跡し継続拡張'
+        subtitle: '機械学習／Transformer から Prompt → Context → Harness → MCP → Skill → AI Agent まで。最新モデルと日常の実践を結び、オープンソースの進化に合わせて継続更新。',
+        updatePolicy: 'メンテナーが最前線のオープンソース一次情報を追跡し継続拡張（GitHub Actions は手動実行の読み取り専用スキャンのみ）'
       }
     },
 
     evolutionMeta: {
-      cadenceLabel: '3 日ごとに自動スケジュール更新（GitHub Actions が main へ自動反映）',
+      cadenceLabel: '手動実行の読み取り専用スキャン（定期実行なし・main への自動反映なし）',
       csPolicy: 'CS 基礎レイヤーは確立済み（Evergreen）',
-      aiPolicy: '生成 AI・最新ツール群は継続自動アップデート（Rolling）'
+      aiPolicy: '生成 AI・最新ツール群は継続アップデート（Rolling・メンテナーが整理）'
     },
 
     radarItems: {

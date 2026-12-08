@@ -396,7 +396,7 @@
     },
 
     en: {
-      docTitle: 'Context Islands 3.0 | CS First Principles x Auto-Evolving GenAI Hub',
+      docTitle: 'Context Islands 3.0 | CS First Principles x Evolving GenAI Hub',
       brandTitle: 'Context Islands 3.0',
       brandSub: 'L0→L4 CLOUD AGENT OPS',
       metricSla: 'SLA Stability',
@@ -585,7 +585,7 @@
     },
 
     ja: {
-      docTitle: 'コンテキスト諸島 3.0｜CS基礎 × 生成AI自動進化ラーニングハブ',
+      docTitle: 'コンテキスト諸島 3.0｜CS基礎 × 進化し続ける生成AIラーニングハブ',
       brandTitle: 'コンテキスト諸島 3.0',
       brandSub: 'L0→L4 CLOUD AGENT OPS',
       metricSla: 'SLA 安定度',

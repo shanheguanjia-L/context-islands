@@ -393,7 +393,7 @@
       container.appendChild(sandboxMod.renderHubSandboxSection(sandboxState, lang, handlers));
     }
 
-    // 4. Secondary Strip: Cloud Agent RPG + Auto-Evolving AI Radar
+    // 4. Secondary Strip: Cloud Agent RPG + AI Frontier Radar
     const rpgCard = dom.el(
       'article',
       { className: 'card feature-link-card' },

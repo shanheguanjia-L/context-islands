@@ -1,4 +1,4 @@
-# Context Islands 3.0: Open-Source First-Principles CS × Auto-Evolving GenAI Hub
+# Context Islands 3.0: Open-Source First-Principles CS × Evolving GenAI Hub
 
 **English** · [繁體中文](README.zh-TW.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -14,7 +14,7 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
 | World | Lifecycle | Curriculum Scope | Update Policy |
 | :--- | :--- | :--- | :--- |
 | **🏛️ CS Core Islands** | **Evergreen** | 11 lessons: 0s & 1s / Logic Gates → CPU, RAM & OS → Calculus, Linear Algebra & Discrete Math → Data Structures & Big-O → LeetCode 6 Patterns → HTTP/API, Git & SQL (ACID) | Timeless fundamentals curated once and paired with Harvard CS50, Nand2Tetris, 3Blue1Brown, VisuAlgo, MIT OCW, CMU & NeetCode |
-| **🚀 GenAI Frontier Islands** | **Rolling** | 9 lessons: ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → Software Testing & AI Evals → 10-Minute Everyday Workflows | Continuously iterated alongside frontier models (Gemini 4, Claude, GPT) and open-source agent ecosystems |
+| **🚀 GenAI Frontier Islands** | **Rolling** | 9 lessons: ML/DL/Transformer → Prompt → Context → Harness → MCP → Skills → AI Agents → Software Testing & AI Evals → 10-Minute Everyday Workflows | Updated by maintainers alongside frontier models (Gemini 4, Claude, GPT) and open-source agent ecosystems (no scheduled or AI-driven automatic edits) |
 | **🎮 Cloud & Agent Ops RPG** | **Hands-On Lab** | 5 Sectors × 15 real-world L0→L4 incident missions (line-by-line code/config triage → guardrail pipeline assembly → pre-deploy edge-case prediction + L4 interview defense) | Aligned with [Google Antigravity Learn](https://antigravity.google/docs/learn/), [Google Cloud Learn](https://cloud.google.com/learn), and [GCP Docs](https://docs.cloud.google.com/) |
 | **📡 AI Frontier Radar** | **Verified Feed** | Timestamped (`publishedAt`) open-source AI timeline across Prompt, Context, Harness, MCP, Skills, Agents, and Models | Curated from primary open-source feeds and validated by full unit test & link health gates |
 
@@ -32,9 +32,9 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
 
 ## Radar Feed & Verification Pipeline
 
-- **Workflow**: [.github/workflows/auto-evolve.yml](.github/workflows/auto-evolve.yml) (manual `workflow_dispatch` read-only feed & link health audit)
+- **Workflow**: [.github/workflows/auto-evolve.yml](.github/workflows/auto-evolve.yml) — runs **only when triggered manually** (`workflow_dispatch`, no schedule) with read-only permissions. It does three things: a read-only dry-run scan of open-source AI news, a dead-link check, and the test gate. It does not use AI to rewrite lessons, does not write files back, and does not push to `main`.
 - **Feed Sources**: [src/data/sources.json](src/data/sources.json) — 6 official sources (MCP Spec, Anthropic Skills, Google Gemini SDK, OpenAI Agents SDK, Hugging Face Blog, Simon Willison) + 1 community RSS mirror (`Olshansk/rss-feeds` for Anthropic Engineering)
-- **Automated Harness Gate**: [tools/auto_evolve.js](tools/auto_evolve.js) fetches, classifies, deduplicates, and validates [src/data/radar-feed.js](src/data/radar-feed.js); [tools/check_links.js](tools/check_links.js) audits external link health; and **`node --test tests/*.test.js` must pass 100%** before any local commit.
+- **Harness Gate**: [tools/auto_evolve.js](tools/auto_evolve.js) fetches, classifies, deduplicates, and validates candidate items for [src/data/radar-feed.js](src/data/radar-feed.js) (it writes the file only when a maintainer runs it locally without `--dry-run`, and the result is reviewed before committing); [tools/check_links.js](tools/check_links.js) audits external link health; and **`node --test tests/*.test.js` must pass 100%** before any local commit.
 
 ## Play Offline & Local Development
 
@@ -48,7 +48,7 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
   ```bash
   node --test tests/*.test.js
   ```
-- **Dry-Run Auto-Evolve Pipeline**:
+- **Dry-Run Radar Scan (read-only)**:
   ```bash
   node tools/auto_evolve.js --dry-run
   ```

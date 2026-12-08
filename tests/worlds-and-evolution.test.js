@@ -31,7 +31,7 @@ test('傳統資工底層（evergreen）與生成式 AI 演進（rolling）徹底
   }
 });
 
-test('AI 前沿雷達站與自動排程來源清單（sources.json）格式皆完整有效', () => {
+test('AI 前沿雷達站與掃描來源清單（sources.json）格式皆完整有效', () => {
   assert.ok(radar.RADAR_ITEMS.length >= 6);
   for (const item of radar.RADAR_ITEMS) {
     assert.deepEqual(radar.validateRadarItem(item), []);
@@ -111,7 +111,7 @@ test('舊版 v2 存檔（不含 practice 欄位）可無痛相容升級且新欄
   assert.equal(imported.state.practice.totalFocusMinutes, 15);
 });
 
-test('全自動演化腳本可正確解析 RSS/Atom、分類主題、去重並產出合法 JS 模組', () => {
+test('雷達掃描腳本可正確解析 RSS/Atom、分類主題、去重並產出合法 JS 模組', () => {
   const rssSample = `
     <rss><channel>
       <item>

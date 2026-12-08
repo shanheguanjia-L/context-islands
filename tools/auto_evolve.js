@@ -2,7 +2,11 @@
 'use strict';
 
 /**
- * 脈絡群島 3.0 全自動排程演化腳本（零外部依賴，Node 22+ 內建 fetch）
+ * 脈絡群島 3.0 AI 前沿雷達掃描腳本（零外部依賴，Node 22+ 內建 fetch）
+ *
+ * 執行方式：只在手動執行時跑，沒有排程。.github/workflows/auto-evolve.yml 只能手動觸發，
+ * 而且只跑 --dry-run（唯讀掃描、不寫回）；不加 --dry-run 在本機跑時才會寫回 radar-feed.js，
+ * 要由維護者自己檢查後再提交。
  *
  * 職責：
  * 1. 讀取 src/data/sources.json 的精選開源 AI 來源（Anthropic / MCP / Google Gemini / OpenAI / Hugging Face / OSS）
@@ -370,7 +374,7 @@ function renderRadarFeedJs(meta, items) {
   'use strict';
 
   /**
-   * 由 tools/auto_evolve.js 全自動排程維護的 AI 前沿雷達站資料。
+   * AI 前沿雷達站資料：由維護者整理；tools/auto_evolve.js 只在手動觸發時做唯讀掃描（workflow 跑 --dry-run，不寫回）。
    * 每一筆皆標註時間點（publishedAt）、演進主題（topic）與生命週期（status），
    * 讓學習者看見 AI 技術如何隨時間迭代。
    */

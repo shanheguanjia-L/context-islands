@@ -11,7 +11,7 @@
   /**
    * 脈絡群島 3.0 雙世界課綱架構
    * 世界 A：傳統資工底層（evergreen，固定底層邏輯，從 0 與 1 向上堆疊）
-   * 世界 B：生成式 AI 演進（rolling，依時間軸持續自動迭代：ML/DL → Prompt → Context → Harness → MCP → Skill → Agent）
+   * 世界 B：生成式 AI 演進（rolling，依時間軸持續更新：ML/DL → Prompt → Context → Harness → MCP → Skill → Agent）
    */
 
   const OCTALYSIS_DRIVES = [
@@ -21,7 +21,7 @@
     { id: 'ownership', code: 'CD4', name: '所有權與收藏', en: 'Ownership', desc: '解鎖專屬知識藍圖、保存個人反思筆記並可隨時匯出備份' },
     { id: 'social', code: 'CD5', name: '開源共學脈絡', en: 'Social Influence', desc: '串聯全球頂級免費開源教材與社群前沿討論，不再孤單摸索' },
     { id: 'scarcity', code: 'CD6', name: '節奏與專注稀缺', en: 'Scarcity', desc: '內建番茄鐘（15/25 分）與每日刻意練習焦點，專注當下這一題' },
-    { id: 'curiosity', code: 'CD7', name: '未知與前沿好奇', en: 'Curiosity', desc: '自動排程更新的 AI 前沿雷達站，每次回來都有新發現' },
+    { id: 'curiosity', code: 'CD7', name: '未知與前沿好奇', en: 'Curiosity', desc: '持續更新的 AI 前沿雷達站，每次回來都有新發現' },
     { id: 'avoidance', code: 'CD8', name: '複利雪球與防失誤', en: 'Loss Avoidance', desc: '守護每日連續天數與複利滾雪球係數，不讓努力歸零' }
   ];
 
@@ -37,11 +37,11 @@
     },
     {
       id: 'ai-frontier',
-      badge: 'ROLLING · 自動迭代',
+      badge: 'ROLLING · 持續更新',
       lifecycle: 'rolling',
       title: '生成式 AI 演進群島',
-      subtitle: '從機器學習／Transformer 到 Prompt → Context → Harness → MCP → Skill → AI Agent，結合前沿模型與生活實戰，隨開源生態持續自動迭代。',
-      updatePolicy: '由 GitHub Actions 全自動排程追蹤前沿開源來源並持續擴充',
+      subtitle: '從機器學習／Transformer 到 Prompt → Context → Harness → MCP → Skill → AI Agent，結合前沿模型與生活實戰，隨開源生態持續更新。',
+      updatePolicy: '由維護者追蹤前沿開源來源並持續擴充（GitHub Actions 只做手動觸發的唯讀掃描）',
       accent: '#38bdf8'
     }
   ];
@@ -622,7 +622,7 @@
       analogy: '就像馬的韁繩與護欄（Harness）：你不需要馬永遠不偏離路中央，你只要裝上護欄＋路標回饋，牠一偏出去就會立刻自動修正回來。',
       coreQuestions: [
         '什麼是 Harness？包含：任務拆解迴圈、沙盒權限邊界、自動化測試驗證（Verification）、失敗回饋與停止條件（Max Retries）。',
-        '就像本專案的自動排程：AI 產出新課程後，必須先通過 `node --test` Schema 體檢才能自動發布，沒過就攔截——這就是真實的 Harness！',
+        '就像本專案的測試閘門：任何新課程或雷達條目都必須先通過 `node --test` Schema 體檢才能合併，沒過就攔截——這就是真實的 Harness！',
         '沒有驗證的 AI 產出只是「看起來像對的草稿」；有驗證迴圈的 AI 才是可交付的工程系統。'
       ],
       drill: {

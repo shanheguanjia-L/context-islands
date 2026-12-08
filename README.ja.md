@@ -26,6 +26,10 @@
 - **自動テスト（Node.js 22+）**：`node --test tests/*.test.js`
 - **ローカル公開前チェック（準備のみ・公開しない）**：`node tools/auto_publish.js`（簡体字同期・全テスト・4 言語リンク検査・シークレットスキャンを実行し、変更概要（git status／diff --stat）と、リポジトリ所有者の承認後に手動で実行する commit・push コマンドを表示。`--commit` を付けるとローカル commit のみ作成）。このツールは `git push` も `gh` コマンド（gh の既定アカウント切り替えを含む）も一切実行しません。`--push` はエラーになります。
 
+## 貢献
+
+問題の報告、レッスンの提案、修正を歓迎します。まず[貢献ガイド](CONTRIBUTING.ja.md)と[行動規範](CODE_OF_CONDUCT.md)をお読みください。
+
 ## ライセンス
 
 [クリエイティブ・コモンズ 表示 - 継承 4.0 国際（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.ja) の下で公開されています。詳細は [LICENSE](LICENSE) を参照してください。

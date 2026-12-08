@@ -65,6 +65,10 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
 - [CHANGELOG.md](CHANGELOG.md) — Release history (v1.x through v3.2)
 - [docs/design-spec.md](docs/design-spec.md) — System architecture, curriculum structure, and verification spec
 
+## Contributing
+
+Bug reports, lesson proposals, and fixes are welcome — read the [Contributing Guide](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md).
+
 ## License
 
 All curriculum content, source code, and original project icons (`icons/favicon.svg`, `icons/favicon-32.png`, `icons/apple-touch-icon.png`) are licensed under [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/). See [LICENSE](LICENSE) for full terms.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-08 — Community health files
+- Added `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1; reports go through GitHub private vulnerability reporting or a detail-free issue, no personal contact details), `CONTRIBUTING.md` with matching `CONTRIBUTING.zh-TW.md` / `CONTRIBUTING.zh-CN.md` / `CONTRIBUTING.ja.md` (issue forms, where curriculum text lives, four-language sync, local checks, maintainers decide merging and publishing), and `.github/pull_request_template.md` (tests, four-language sync, sources, screenshots). All four READMEs link to the guide.
+
 ## 2026-12-08 — Page no longer goes blank when the browser blocks site storage
 - When a browser blocks `localStorage` (some private modes, Safari "Block all cookies"), simply reading `window.localStorage` threw a `SecurityError` in `src/i18n/index.js` and the whole page stayed blank. All storage access (language, theme, progress — including spaced-repetition schedule, Pomodoro/streak stats and imported backups, which live in the saved state) now goes through the new `src/engine/safe-storage.js`: every read/write is wrapped in try/catch and falls back to in-memory storage, so the page keeps working for the current tab. When saving is impossible, a one-line notice appears under the top bar in all 4 languages, pointing to Export.
 - Measured with Playwright (local files, `window.localStorage`/`sessionStorage` getters made to throw): 4 themes × 4 languages × 6 pages (home + CS Core, GenAI Path, Ops RPG, AI Radar, Playbook) went from 0/96 to 96/96 rendering with no uncaught errors; the "readable but `setItem` throws" case also works. Normal browsers are unchanged: 96/96, no notice, and language/theme/progress still persist across reloads.

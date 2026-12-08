@@ -26,6 +26,10 @@
 - **运行完整测试（Node.js 22+）**：`node --test tests/*.test.js`
 - **本地发布前安全闸门（只准备、不发布）**：`node tools/auto_publish.js`（检查简中同步、全站测试、4 语链接巡检与密钥扫描，接着打印改动摘要（git status／diff --stat）与「仓库拥有者同意后」要手动执行的 commit、push 命令；加 `--commit` 只创建本地提交）。本工具绝不执行 `git push`，也不执行任何 `gh` 命令（包括切换 gh 默认账号）；传入 `--push` 会直接报错。
 
+## 参与贡献
+
+欢迎反馈问题、提案课程或提交修正，请先阅读[贡献指南](CONTRIBUTING.zh-CN.md)与[行为准则](CODE_OF_CONDUCT.md)。
+
 ## 授权
 
 本项目采用 [知识共享署名-相同方式共享 4.0 国际（CC BY-SA 4.0）](https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans) 许可协议，全文见 [LICENSE](LICENSE)。

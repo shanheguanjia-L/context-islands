@@ -260,7 +260,14 @@
           'div',
           { className: 'pool-card-head' },
           dom.el('span', { className: 'pool-card-title' }, card.title),
-          dom.el('span', { className: 'tag' }, card.tag)
+          isUsed
+            ? dom.el(
+                'span',
+                { className: 'pool-card-head-tags' },
+                dom.el('span', { className: 'pool-card-used' }, tr('cardUsedTag')),
+                dom.el('span', { className: 'tag' }, card.tag)
+              )
+            : dom.el('span', { className: 'tag' }, card.tag)
         ),
         dom.el('div', { className: 'pool-card-detail' }, card.detail)
       );

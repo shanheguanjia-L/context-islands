@@ -132,3 +132,63 @@ test('「反模式陷阱：」在 4 套主題的卡片底色上對比 ≥ 4.5:1'
     }
   }
 });
+
+// ===== 2026-12-08 第 3、4 項：停用元件與暖紙點格底紋 =====
+const uiI18n = read('src/i18n/ui.js');
+
+function themeVars(id) {
+  const lightShared = themesCss.slice(themesCss.indexOf(':root:is('), themesCss.indexOf(':root[data-theme="sunny-archipelago"] {'));
+  const bodies = id === 'tactical-night'
+    ? [block(tokensCss, ':root')]
+    : [block(themesCss, `:root[data-theme="${id}"]`), lightShared, block(tokensCss, ':root')];
+  return (name) => bodies.map((b) => prop(b, name)).find(Boolean);
+}
+
+test('停用按鈕與已放入的護欄卡：不再整個元素調 opacity', () => {
+  for (const sel of ['.btn:disabled', '.pool-card:disabled']) {
+    const i = appCss.indexOf(sel);
+    assert.ok(i >= 0, `找不到 ${sel}`);
+    const body = appCss.slice(appCss.indexOf('{', i) + 1, appCss.indexOf('}', i));
+    assert.ok(!/opacity/.test(body), `${sel} 不可再用 opacity 把字變淡`);
+    assert.match(body, /cursor:\s*not-allowed/, `${sel} 要保留禁止游標`);
+    assert.match(body, /border-style:\s*dashed/, `${sel} 要用虛線框表示停用`);
+  }
+  assert.ok(!/:disabled[^{]*\{[^}]*opacity/.test(themesCss), 'themes.css 不可用 opacity 調停用元件');
+});
+
+test('停用按鈕／已放入卡片的次要文字色，在 4 套主題底色上 ≥ 4.5:1', () => {
+  for (const id of ['sunny-archipelago', 'warm-paper-study', 'tactical-night', 'cozy-pixel-rpg']) {
+    const v = themeVars(id);
+    const fg = v('--text-muted');
+    for (const bgVar of ['--bg-elevated', '--bg-surface']) {
+      const bg = v(bgVar);
+      assert.ok(fg && bg, `${id} 找不到 --text-muted 或 ${bgVar}`);
+      const ratio = contrast(fg, bg);
+      assert.ok(ratio >= 4.5, `${id} 停用文字 ${fg} 對 ${bgVar} ${bg} 只有 ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
+test('「已放入」標記四語都有翻譯，並且只在用過的卡片上出現', () => {
+  const hits = uiI18n.match(/cardUsedTag: '[^']+'/g) || [];
+  assert.equal(hits.length, 4, '四種語言都要有 cardUsedTag');
+  assert.match(incidentJs, /isUsed\s*\?[\s\S]{0,200}tr\('cardUsedTag'\)/);
+});
+
+test('暖紙書房：點格底紋夠淡，accent 文字壓在點上仍 ≥ 4.5:1', () => {
+  const v = themeVars('warm-paper-study');
+  const paint = v('--canvas-paint');
+  const dot = paint.match(/radial-gradient\(circle, (#[0-9a-f]{6})/i)[1];
+  for (const name of ['--accent-primary', '--text-info', '--text-muted', '--text-secondary']) {
+    const ratio = contrast(v(name), dot);
+    assert.ok(ratio >= 4.5, `${name} ${v(name)} 壓在底紋點 ${dot} 上只有 ${ratio.toFixed(2)}:1`);
+  }
+});
+
+test('暖紙書房：半透明小標籤底下都墊了不透明紙色', () => {
+  for (const sel of ['.sev-P0', '.sev-P1', '.level-badge', '.level-badge.level-zero', '.step-chip.active', '.step-chip.done', '.primer-card']) {
+    const body = block(themesCss, `[data-theme="warm-paper-study"] ${sel}`);
+    assert.ok(body, `暖紙書房缺少 ${sel} 的底色規則`);
+    assert.match(prop(body, 'background'), /\)\) var\(--bg-surface\)$/, `${sel} 最底層要是不透明的 --bg-surface`);
+  }
+});

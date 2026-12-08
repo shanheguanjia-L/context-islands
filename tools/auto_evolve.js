@@ -409,10 +409,46 @@ function renderRadarFeedJs(meta, items) {
 `;
 }
 
+const KNOWN_FLAGS = ['--dry-run', '--offline', '--help', '-h'];
+
+const USAGE = `用法：node tools/auto_evolve.js [--dry-run] [--offline] [--help]
+
+  --dry-run   掃描並體檢，但不寫回 src/data/radar-feed.js
+  --offline   不連網，只用現有條目重新體檢
+  --help, -h  只印這段說明，不連網、不寫檔
+
+注意：不帶任何參數會連網擷取來源，並在有新條目時寫回 src/data/radar-feed.js。
+遇到不認得的參數會立刻報錯結束（結束碼 2），不連網、不寫檔。`;
+
+/**
+ * 解析命令列參數；任何不認得的參數都回報為錯誤，讓呼叫端在連網或寫檔之前就停下。
+ * @param {string[]} argv 不含 node 與腳本路徑的參數陣列
+ * @returns {{ dryRun: boolean, offline: boolean, help: boolean, unknown: string[] }}
+ */
+function parseCliArgs(argv) {
+  const unknown = argv.filter((a) => !KNOWN_FLAGS.includes(a));
+  return {
+    dryRun: argv.includes('--dry-run'),
+    offline: argv.includes('--offline'),
+    help: argv.includes('--help') || argv.includes('-h'),
+    unknown
+  };
+}
+
 async function runCli() {
-  const args = new Set(process.argv.slice(2));
-  const dryRun = args.has('--dry-run');
-  const offline = args.has('--offline');
+  const parsed = parseCliArgs(process.argv.slice(2));
+  if (parsed.unknown.length > 0) {
+    console.error(`[AUTO-EVOLVE ERROR] 不認得的參數：${parsed.unknown.join(' ')}（未連網、未寫檔）`);
+    console.error(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  if (parsed.help) {
+    console.log(USAGE);
+    return;
+  }
+  const dryRun = parsed.dryRun;
+  const offline = parsed.offline;
 
   const config = JSON.parse(fs.readFileSync(SOURCES_PATH, 'utf8'));
   const collected = [];
@@ -477,6 +513,8 @@ if (require.main === module) {
 
 module.exports = {
   TOPIC_MAP,
+  KNOWN_FLAGS,
+  parseCliArgs,
   decodeXmlEntities,
   classifyTopic,
   parseFeedItems,

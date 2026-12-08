@@ -51,11 +51,12 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
   ```bash
   node tools/auto_evolve.js --dry-run
   ```
-- **Local Preflight Gate (Tests + Link Health + Secret Scan)**:
+- **Local Preflight Gate (prepare only, never publishes)**:
   ```bash
-  node tools/auto_publish.js             # run zh-Hans sync, unit tests, link audit & secret scan (read-only preview)
-  node tools/auto_publish.js --commit    # create a local commit after all gates pass (never pushes automatically)
+  node tools/auto_publish.js             # zh-Hans sync, unit tests, link audit & secret scan, then print the change summary (git status / diff --stat) and the commit & push commands to run manually after the repository owner approves
+  node tools/auto_publish.js --commit    # same gates, then create a local commit only
   ```
+  The tool never runs `git push` and never runs any `gh` command (including switching the default gh account); `--push` is rejected.
 
 ## Documentation
 

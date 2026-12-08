@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — `tools/auto_publish.js` is now prepare-only
+- The preflight tool now only prepares a release: it runs the gates (zh-Hans sync, `node --test tests/*.test.js`, link audit, secret scan), prints the change summary (`git status` / `git diff --stat`), and prints the `git commit` / `git push` commands for the repository owner to run manually after approving. `--commit` still creates a local commit only.
+- Added a command guard: the tool refuses to run `git push` or any `gh` command (including switching the default gh account); `--push` is rejected.
+- Added tests proving that no commit/push happens without a flag and that `gh auth switch` is never called. Test fixtures no longer contain real account names.
+
 ## 2026-12-07 — v3.2 English-First Internationalization & Unified 4-Language v3.1 Experience
 - **English as Primary Language**: Promoted English to the default language across the web app, `README.md`, `CHANGELOG.md`, design spec, GitHub Actions workflows, Issue templates, and repository metadata.
 - **First-Visit Language Picker Bar**: Added a prominent one-click language selector bar (`English`, `繁體中文`, `简体中文`, `日本語`) on first entry so visitors can immediately pick their preferred language with full shared progress.

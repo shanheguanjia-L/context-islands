@@ -23,7 +23,7 @@
 - **直接離線開玩**：下載專案後雙擊打開 `index.html`（零外部依賴、免 API Key、進度存於 `localStorage` 並支援 JSON 匯出／匯入）。
 - **本機靜態伺服器**：`python3 -m http.server 8791`
 - **執行完整測試（Node.js 22+）**：`node --test tests/*.test.js`
-- **本機發布前安全閘門**：`node tools/auto_publish.js`（預設只讀預覽，檢查簡中同步、全站測試、4 語連結巡檢與密鑰掃描；加 `--commit` 僅建立本機提交，不自動推送）
+- **本機發布前安全閘門（只準備、不發佈）**：`node tools/auto_publish.js`（檢查簡中同步、全站測試、4 語連結巡檢與密鑰掃描，接著印出改動摘要（git status／diff --stat）與「倉庫擁有者同意後」要手動執行的 commit、push 指令；加 `--commit` 只建立本機提交）。本工具絕不執行 `git push`，也不執行任何 `gh` 指令（包含切換 gh 預設帳號）；傳入 `--push` 會直接報錯。
 
 ## 授權
 

@@ -23,6 +23,7 @@
 - **直接离线开玩**：下载项目后双击打开 `index.html`（零依赖、免 API Key、进度存于 `localStorage` 并支持 JSON 导入导出）。
 - **本地预览**：`python3 -m http.server 8791`
 - **运行完整测试（Node.js 22+）**：`node --test tests/*.test.js`
+- **本地发布前安全闸门（只准备、不发布）**：`node tools/auto_publish.js`（检查简中同步、全站测试、4 语链接巡检与密钥扫描，接着打印改动摘要（git status／diff --stat）与「仓库拥有者同意后」要手动执行的 commit、push 命令；加 `--commit` 只创建本地提交）。本工具绝不执行 `git push`，也不执行任何 `gh` 命令（包括切换 gh 默认账号）；传入 `--push` 会直接报错。
 
 ## 授权
 

@@ -17,7 +17,7 @@ Context Islands separates timeless fundamentals from fast-moving AI engineering 
 2. **GenAI Frontier Islands (`rolling`)**: 9 evolving modules (`AI-001`–`AI-009`) spanning ML/DL/Transformers, Prompt, Context, Harness, MCP, Skills, AI Agents, AI Evals, and everyday workflows.
 3. **Cloud & AI Agent War Room RPG (`L0 → L4`)**: 5 Sectors × 15 production incident simulations (`OPS-001`–`OPS-003`, `INC-101`–`INC-403`) with 3 live operational metrics (`SLA`, `Budget`, `Security`) and a 3-stage loop (Line-by-Line Triage → Guardrail Pipeline Assembly → Pre-Deploy Edge-Case Prediction + L4 Defense Interview).
 4. **Interactive Micro-Sandboxes**: Binary Switchboard (`CS-001`), Linear vs. Binary Search Race (`CS-006`), and Context Rot / `/compact` Simulator (`AI-003`).
-5. **AI Frontier Radar**: Automated 3-day GitHub Actions pipeline (`tools/auto_evolve.js` + `tools/check_links.js`) with mandatory test gates before publishing.
+5. **AI Frontier Radar**: Automated 3-day GitHub Actions pipeline (`tools/auto_evolve.js` + `tools/check_links.js`) with mandatory test gates before publishing. The local preflight tool `tools/auto_publish.js` is prepare-only: it runs the gates and prints the manual commit/push commands, but never pushes and never switches the gh account.
 
 ## 2. Zero-Dependency Technical Design
 

@@ -478,7 +478,7 @@
                 target: '_blank',
                 rel: 'noopener noreferrer',
                 className: 'tag',
-                style: 'color:var(--accent-primary);border-color:rgba(56,189,248,0.35)'
+                style: 'color:var(--accent-primary);border-color:rgb(var(--tint-info) / 0.35)'
               },
               `${ref.label} ↗`
             )
@@ -664,7 +664,7 @@
         dom.el('h2', { style: 'margin:0 0 10px;font-size:20px' }, tr('outageTitle')),
         dom.el(
           'ul',
-          { className: 'check-list', style: 'margin-bottom:12px;color:#fda4af' },
+          { className: 'check-list', style: 'margin-bottom:12px;color:var(--text-danger)' },
           outage.causes.map((c) => dom.el('li', null, c))
         ),
         dom.el('p', { style: 'font-size:13px;color:var(--text-secondary);margin:0 0 18px' }, tr('outageLastSignal', { msg: outage.lastMessage })),

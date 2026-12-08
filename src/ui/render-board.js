@@ -530,7 +530,7 @@
                   target: '_blank',
                   rel: 'noopener noreferrer',
                   className: 'tag',
-                  style: 'color:var(--accent-primary);border-color:rgba(56,189,248,0.35)'
+                  style: 'color:var(--accent-primary);border-color:rgb(var(--tint-info) / 0.35)'
                 },
                 `${ref.label} ↗`
               )

@@ -68,6 +68,24 @@
     );
     langSelect.value = lang;
 
+    // 外觀主題選單：主題清單與目前主題由 src/ui/theme.js 提供（在 Node 測試環境可能不存在）
+    const themeApi = handlers.theme || null;
+    const themeSelect = themeApi && Array.isArray(themeApi.THEMES)
+      ? dom.el(
+          'select',
+          {
+            className: 'lang-select theme-select',
+            'aria-label': tr('themeLabel'),
+            title: tr('themeLabel'),
+            onChange: (e) => handlers.onChangeTheme(e.target.value)
+          },
+          themeApi.THEMES.map((th) =>
+            dom.el('option', { value: th.id, selected: th.id === themeApi.current }, `🎨 ${tr(th.labelKey)}`)
+          )
+        )
+      : null;
+    if (themeSelect) themeSelect.value = themeApi.current;
+
     const inner = dom.el(
       'div',
       { className: 'hud-inner' },
@@ -189,6 +207,7 @@
           tr('btnImport')
         ),
         langSelect,
+        themeSelect,
         fileInput
       )
     );

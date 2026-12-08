@@ -113,6 +113,16 @@
     }
 
     const handlers = {
+      get theme() {
+        if (typeof ops.getTheme !== 'function') return null;
+        return { THEMES: ops.THEMES, current: ops.getTheme() };
+      },
+
+      onChangeTheme(nextTheme) {
+        if (typeof ops.setTheme === 'function') ops.setTheme(nextTheme);
+        render();
+      },
+
       onChangeLang(nextLang) {
         lang = ops.saveLang(nextLang);
         showLangBar = false;

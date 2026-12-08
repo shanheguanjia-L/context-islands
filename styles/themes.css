@@ -1,8 +1,9 @@
 /*
- * 風格主題（預覽用）
+ * 外觀主題（4 套）
  * --------------------------------------------------------------
- * 只有 <html data-theme="..."> 有設定時才生效；沒設定時網站維持原本「戰情深夜」外觀。
- * 用網址參數切換：index.html?theme=sunny-archipelago（見 src/ui/theme.js）。
+ * theme.js 一定會在 <html> 設 data-theme（預設 sunny-archipelago 陽光群島）。
+ * tokens.css 的 :root 是「戰情深夜」的數值，也是 JavaScript 沒跑時的退路。
+ * 切換：右上主題選單（存 localStorage），或網址 ?theme=<代號>。
  * 每套只覆寫 tokens.css 裡的變數，外加少量元件樣式（圓角、陰影、字型、底紋）。
  * 字型只用 Google Fonts 或系統字型；Google Fonts 由 theme.js 在選了主題時才載入。
  */
@@ -24,18 +25,11 @@
 [data-theme] .radar-svg polygon:not([fill="none"]) { fill: rgb(var(--tint-info) / 0.22); stroke: var(--accent-primary); }
 [data-theme] .radar-svg circle { fill: var(--metric-sla); }
 
-/* ===== 淺色主題共用底（10 套淺色） ===== */
+/* ===== 淺色主題共用底（陽光群島、暖紙書房、像素掌機） ===== */
 :root:is(
   [data-theme="sunny-archipelago"],
   [data-theme="warm-paper-study"],
-  [data-theme="matcha-calm-studio"],
-  [data-theme="cozy-pixel-rpg"],
-  [data-theme="sakura-stationery"],
-  [data-theme="claymorphism-playground"],
-  [data-theme="swiss-blueprint"],
-  [data-theme="aurora-glass"],
-  [data-theme="storybook-sketch"],
-  [data-theme="neo-pop-zine"]
+  [data-theme="cozy-pixel-rpg"]
 ) {
   color-scheme: light;
 
@@ -46,14 +40,14 @@
   --status-danger: #e11d48;
   --status-danger-dim: rgba(225, 29, 72, 0.1);
   --status-warn: #92400e;
-  --status-ok: #047857;
+  --status-ok: #065f46;
   --grade-s: #a16207;
   --grade-b: #4d7c0f;
 
   --text-danger: #be123c;
   --text-warn: #92400e;
   --text-ok: #166534;
-  --text-ok-2: #047857;
+  --text-ok-2: #065f46;
   --on-ok: #ffffff;
   --on-danger: #ffffff;
 
@@ -78,6 +72,7 @@
  * 1. 陽光群島 Sunny Archipelago：明快海島、圓角白卡、青綠＋珊瑚橘
  * ================================================================ */
 :root[data-theme="sunny-archipelago"] {
+  --focus-ring: #0b6560;
   --canvas-paint: linear-gradient(170deg, #f0fdfa 0%, #fffbf2 100%);
   --bg-canvas: #f0fdfa;
   --bg-surface: #ffffff;
@@ -91,7 +86,7 @@
   --border-hover: #4fb3a3;
   --text-primary: #0b2e33;
   --text-secondary: #335a60;
-  --text-muted: #456a6f;
+  --text-muted: #3b5d62;
   --text-code: #0b2e33;
   --text-log: #335a60;
   --text-info: #0b6560;
@@ -125,6 +120,7 @@
  * 2. 暖紙書房 Warm Paper Study：象牙紙、點格底紋、襯線閱讀字
  * ================================================================ */
 :root[data-theme="warm-paper-study"] {
+  --focus-ring: #9a4508;
   --canvas-paint: radial-gradient(circle, #ddd2bd 1px, transparent 1.2px) 0 0 / 22px 22px, #f8f4ec;
   --bg-canvas: #f8f4ec;
   --bg-surface: #fffdf9;
@@ -177,55 +173,10 @@
 [data-theme="warm-paper-study"] body { line-height: 1.75; }
 
 /* ================================================================
- * 3. 抹茶森系 Matcha Calm：霧面鼠尾草綠、奶白便當盒卡片
- * ================================================================ */
-:root[data-theme="matcha-calm-studio"] {
-  --canvas-paint: linear-gradient(160deg, #edf4ee 0%, #f6f8f2 100%);
-  --bg-canvas: #edf4ee;
-  --bg-surface: #fcfdf9;
-  --bg-elevated: #f3f8f1;
-  --bg-code: #eff5ec;
-  --bg-hover: #e4eee2;
-  --bg-hover-card: #f2f7ef;
-  --bg-code-head: #e3ede1;
-  --border-subtle: #cddfce;
-  --border-strong: #a9c7ac;
-  --border-hover: #7fa985;
-  --text-primary: #1e2b22;
-  --text-secondary: #43574a;
-  --text-muted: #526557;
-  --text-code: #1e2b22;
-  --text-log: #43574a;
-  --text-info: #256b45;
-  --accent-primary: #256b45;
-  --accent-primary-dim: rgba(46, 125, 82, 0.12);
-  --metric-sla: #256b45;
-  --metric-security: #256b45;
-  --grade-a: #256b45;
-  --tint-info: 46 125 82;
-  --hud-bg: rgba(252, 253, 249, 0.9);
-  --track-bg: #dce9dc;
-  --track-bg-2: #dce9dc;
-  --progress-gradient: linear-gradient(90deg, #2e7d52, #d97706);
-  --brand-badge-bg: linear-gradient(135deg, #2e7d52, #1e5a3a);
-  --btn-primary-bg: #2a7149;
-  --btn-primary-border: #2a7149;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: #1e5a3a;
-  --btn-primary-hover-border: #1e5a3a;
-  --font-sans: "Nunito Sans", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
-  --font-display: "Nunito Sans", "Noto Sans TC", sans-serif;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --shadow-card: 0 4px 14px rgba(46, 125, 82, 0.07);
-}
-[data-theme="matcha-calm-studio"] .card { border-color: #d6e6d6; }
-
-/* ================================================================
  * 4. 像素掌機 Cozy Pixel RPG：奶油底、2px 墨線、硬邊位移陰影、像素字
  * ================================================================ */
 :root[data-theme="cozy-pixel-rpg"] {
+  --focus-ring: #4338ca;
   --bg-canvas: #fef9ef;
   --bg-surface: #ffffff;
   --bg-elevated: #fffbf2;
@@ -261,12 +212,18 @@
   --btn-primary-hover-border: #232136;
   --btn-success-border: #232136;
   --font-sans: -apple-system, "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-display: "Pixelify Sans", "PingFang TC", "Noto Sans TC", sans-serif;
+  /* 像素字只有拉丁字母；中文標題退回系統黑體（整句一致），日文用 DotGothic16 像素漢字（見下方） */
+  --font-display: "Pixelify Sans", "PingFang TC", "PingFang SC", "Noto Sans TC", sans-serif;
   --font-mono: "VT323", ui-monospace, Menlo, monospace;
   --radius-sm: 0px;
   --radius-md: 2px;
   --radius-lg: 4px;
   --shadow-card: 4px 4px 0 #232136;
+}
+/* 日文：DotGothic16 收齊標題用到的假名與漢字，整句都是像素字。
+ * 中文不用它：實測繁中標題 27 字缺 2 字、簡中缺 9 字，會一句裡混兩種字型，所以中文維持系統黑體。 */
+:root[data-theme="cozy-pixel-rpg"]:lang(ja) {
+  --font-display: "Pixelify Sans", "DotGothic16", "Hiragino Sans", sans-serif;
 }
 [data-theme="cozy-pixel-rpg"] .card { border-width: 2px; }
 [data-theme="cozy-pixel-rpg"] .btn { border-width: 2px; box-shadow: 2px 2px 0 #232136; }
@@ -280,391 +237,10 @@
 [data-theme="cozy-pixel-rpg"] .metric-val { font-size: 15px; }
 
 /* ================================================================
- * 5. 櫻花手帳 Sakura Pastel：櫻粉＋薰衣草漸層、大圓角、圓體字
- * ================================================================ */
-:root[data-theme="sakura-stationery"] {
-  --canvas-paint: linear-gradient(160deg, #fff5f7 0%, #fdf8ff 100%);
-  --bg-canvas: #fff5f7;
-  --bg-surface: #ffffff;
-  --bg-elevated: #fff8fa;
-  --bg-code: #fdf2f6;
-  --bg-hover: #fce7ef;
-  --bg-hover-card: #fff4f8;
-  --bg-code-head: #fbe4ee;
-  --border-subtle: #f3d4e0;
-  --border-strong: #e8b4c8;
-  --border-hover: #db7fa5;
-  --text-primary: #3b1f2b;
-  --text-secondary: #67485a;
-  --text-muted: #735464;
-  --text-code: #3b1f2b;
-  --text-log: #67485a;
-  --text-info: #be185d;
-  --text-ok: #0f766e;
-  --accent-primary: #be185d;
-  --accent-primary-dim: rgba(219, 39, 119, 0.1);
-  --metric-sla: #0f766e;
-  --metric-security: #9333ea;
-  --status-ok: #0f766e;
-  --grade-a: #7e22ce;
-  --tint-info: 219 39 119;
-  --tint-ok: 13 148 136;
-  --hud-bg: rgba(255, 255, 255, 0.86);
-  --track-bg: #f8e1ea;
-  --track-bg-2: #f8e1ea;
-  --progress-gradient: linear-gradient(90deg, #f472b6, #a78bfa);
-  --brand-badge-bg: linear-gradient(135deg, #db2777, #9333ea);
-  --btn-primary-bg: #be185d;
-  --btn-primary-border: #be185d;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: #9d174d;
-  --btn-primary-hover-border: #9d174d;
-  --btn-success-bg: #0f766e;
-  --btn-success-border: #0f766e;
-  --btn-success-hover-bg: #115e59;
-  --font-sans: "Zen Maru Gothic", "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-display: "Zen Maru Gothic", "PingFang TC", sans-serif;
-  --radius-sm: 12px;
-  --radius-md: 16px;
-  --radius-lg: 20px;
-  --shadow-card: 0 10px 26px rgba(219, 39, 119, 0.08);
-}
-[data-theme="sakura-stationery"] .btn { border-radius: 999px; }
-[data-theme="sakura-stationery"] .hero-title { font-weight: 700; }
-
-/* ================================================================
- * 6. 戰情深夜 Tactical Night：就是原本的預設外觀，不覆寫任何東西
+ * 3. 戰情深夜 Tactical Night：就是原本的預設外觀，不覆寫任何東西
  * ================================================================ */
 :root[data-theme="tactical-night"] { color-scheme: dark; }
 
-/* ================================================================
- * 7. 3D 黏土積木 Claymorphism：薰衣草到天空藍、膨膨枕頭陰影
- * ================================================================ */
-:root[data-theme="claymorphism-playground"] {
-  --canvas-paint: linear-gradient(150deg, #eef2ff 0%, #ecfeff 100%);
-  --bg-canvas: #eef2ff;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f7f6ff;
-  --bg-code: #f3f1ff;
-  --bg-hover: #ebe8ff;
-  --bg-hover-card: #f6f4ff;
-  --bg-code-head: #e9e5ff;
-  --border-subtle: #e5e1fb;
-  --border-strong: #c9c1f5;
-  --border-hover: #a78bfa;
-  --text-primary: #1e1b4b;
-  --text-secondary: #46436f;
-  --text-muted: #5c5985;
-  --text-code: #1e1b4b;
-  --text-log: #46436f;
-  --text-info: #6d28d9;
-  --accent-primary: #6d28d9;
-  --accent-primary-dim: rgba(124, 58, 237, 0.1);
-  --metric-security: #0e7490;
-  --grade-a: #6d28d9;
-  --tint-info: 124 58 237;
-  --hud-bg: rgba(255, 255, 255, 0.82);
-  --track-bg: #e6e2fb;
-  --track-bg-2: #e6e2fb;
-  --progress-gradient: linear-gradient(90deg, #7c3aed, #06b6d4);
-  --brand-badge-bg: linear-gradient(135deg, #7c3aed, #0e7490);
-  --btn-primary-bg: #7c3aed;
-  --btn-primary-border: #7c3aed;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: #6d28d9;
-  --btn-primary-hover-border: #6d28d9;
-  --font-sans: "Nunito", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
-  --font-display: "Fredoka", "Noto Sans TC", sans-serif;
-  --radius-sm: 14px;
-  --radius-md: 20px;
-  --radius-lg: 26px;
-  --shadow-card: 10px 12px 24px rgba(91, 70, 190, 0.14), -6px -6px 16px rgba(255, 255, 255, 0.9), inset 0 2px 0 rgba(255, 255, 255, 0.9);
-}
-[data-theme="claymorphism-playground"] .card { border-color: transparent; }
-[data-theme="claymorphism-playground"] .btn {
-  border-radius: 999px;
-  box-shadow: 0 4px 0 rgba(91, 70, 190, 0.18), inset 0 2px 0 rgba(255, 255, 255, 0.5);
-}
-[data-theme="claymorphism-playground"] .btn-primary { box-shadow: 0 5px 0 #5b21b6, inset 0 2px 0 rgba(255, 255, 255, 0.35); }
-[data-theme="claymorphism-playground"] .hero-title { font-weight: 600; }
-
-/* ================================================================
- * 8. 瑞士藍圖 Swiss Blueprint：製圖紙格線、直角、1px 鈷藍線
- * ================================================================ */
-:root[data-theme="swiss-blueprint"] {
-  --canvas-paint:
-    linear-gradient(rgba(29, 78, 216, 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
-    linear-gradient(90deg, rgba(29, 78, 216, 0.07) 1px, transparent 1px) 0 0 / 20px 20px,
-    #f4f7fc;
-  --bg-canvas: #f4f7fc;
-  --bg-surface: #ffffff;
-  --bg-elevated: #f8fafe;
-  --bg-code: #f1f5fd;
-  --bg-hover: #e8eefb;
-  --bg-hover-card: #f3f6fd;
-  --bg-code-head: #e5ecfa;
-  --border-subtle: #b9c8ec;
-  --border-strong: #1d4ed8;
-  --border-hover: #1d4ed8;
-  --text-primary: #0b1a3a;
-  --text-secondary: #33456b;
-  --text-muted: #4d5e86;
-  --text-code: #0b1a3a;
-  --text-log: #33456b;
-  --text-info: #1d4ed8;
-  --accent-primary: #1d4ed8;
-  --accent-primary-dim: rgba(29, 78, 216, 0.08);
-  --metric-security: #1d4ed8;
-  --grade-a: #1d4ed8;
-  --tint-info: 29 78 216;
-  --hud-bg: rgba(255, 255, 255, 0.95);
-  --track-bg: #dde5f6;
-  --track-bg-2: #dde5f6;
-  --progress-gradient: #1d4ed8;
-  --brand-badge-bg: #0b1a3a;
-  --btn-primary-bg: #1d4ed8;
-  --btn-primary-border: #1d4ed8;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: #1e3a8a;
-  --btn-primary-hover-border: #1e3a8a;
-  --font-sans: "Space Grotesk", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
-  --font-display: "Space Grotesk", "Noto Sans TC", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --shadow-card: none;
-}
-[data-theme="swiss-blueprint"] .card { border-color: #1d4ed8; }
-[data-theme="swiss-blueprint"] .hero-title { font-weight: 700; letter-spacing: -0.02em; text-transform: none; }
-[data-theme="swiss-blueprint"] .hud-bar { border-bottom: 1px solid #1d4ed8; }
-
-/* ================================================================
- * 9. 深夜咖啡館 Lo-fi Study Café：濃縮咖啡木色、檯燈琥珀光、襯線標題
- * ================================================================ */
-:root[data-theme="lofi-study-cafe"] {
-  color-scheme: dark;
-  --canvas-paint: radial-gradient(ellipse 70% 45% at 85% 0%, rgba(240, 168, 91, 0.14), transparent 70%), #1d1612;
-  --bg-canvas: #1d1612;
-  --bg-surface: #2b211b;
-  --bg-elevated: #33281f;
-  --bg-code: #18120e;
-  --bg-hover: #3b2e24;
-  --bg-hover-card: #312620;
-  --bg-code-head: #241b15;
-  --border-subtle: #43352a;
-  --border-strong: #5c4a3b;
-  --border-hover: #8a7058;
-  --text-primary: #f3e6d8;
-  --text-secondary: #cdb9a5;
-  --text-muted: #ab9784;
-  --text-code: #f3e6d8;
-  --text-log: #d9c7b4;
-  --text-info: #f6c48e;
-  --text-ok: #a7e3b7;
-  --text-ok-2: #9bdcac;
-  --accent-primary: #f0a85b;
-  --accent-primary-dim: rgba(240, 168, 91, 0.14);
-  --metric-sla: #84cc9a;
-  --metric-sla-dim: rgba(132, 204, 154, 0.14);
-  --metric-security: #f0a85b;
-  --status-ok: #84cc9a;
-  --grade-a: #f0a85b;
-  --tint-info: 240 168 91;
-  --tint-ok: 132 204 154;
-  --tint-sla: 132 204 154;
-  --hud-bg: rgba(29, 22, 18, 0.92);
-  --overlay-bg: rgba(12, 8, 6, 0.78);
-  --track-bg: #3d3027;
-  --track-bg-2: #3d3027;
-  --progress-gradient: linear-gradient(90deg, #f0a85b, #84cc9a);
-  --brand-badge-bg: linear-gradient(135deg, #f6c48e, #f0a85b);
-  --brand-badge-text: #1d1612;
-  --brand-badge-ring: none;
-  --btn-primary-bg: #f0a85b;
-  --btn-primary-border: #f0a85b;
-  --btn-primary-text: #1d1612;
-  --btn-primary-hover-bg: #f6c48e;
-  --btn-primary-hover-border: #f6c48e;
-  --btn-success-bg: #84cc9a;
-  --btn-success-border: #84cc9a;
-  --btn-success-text: #102016;
-  --btn-success-hover-bg: #a7e3b7;
-  --on-ok: #102016;
-  --font-display: "Fraunces", "Noto Serif TC", "Songti TC", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-[data-theme="lofi-study-cafe"] .hero-title { font-weight: 600; color: #f3e6d8; }
-[data-theme="lofi-study-cafe"] .hero-kicker { text-transform: none; letter-spacing: 0.03em; }
-
-/* ================================================================
- * 10. 極光玻璃 Aurora Glass：極光網狀漸層、毛玻璃卡片
- * ================================================================ */
-:root[data-theme="aurora-glass"] {
-  --canvas-paint:
-    radial-gradient(ellipse 60% 50% at 10% 10%, rgba(103, 232, 249, 0.45), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 90% 20%, rgba(165, 180, 252, 0.5), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 95%, rgba(110, 231, 183, 0.35), transparent 70%),
-    #f2f7ff;
-  --bg-canvas: #f2f7ff;
-  --bg-surface: rgba(255, 255, 255, 0.72);
-  --bg-elevated: rgba(255, 255, 255, 0.78);
-  --bg-code: rgba(240, 245, 255, 0.85);
-  --bg-hover: rgba(255, 255, 255, 0.92);
-  --bg-hover-card: rgba(255, 255, 255, 0.88);
-  --bg-code-head: rgba(226, 234, 252, 0.9);
-  --border-subtle: rgba(255, 255, 255, 0.95);
-  --border-strong: #b7c4ea;
-  --border-hover: #818cf8;
-  --text-primary: #0f1b3d;
-  --text-secondary: #33406a;
-  --text-muted: #48557e;
-  --text-code: #0f1b3d;
-  --text-log: #33406a;
-  --text-info: #3730a3;
-  --accent-primary: #3730a3;
-  --accent-primary-dim: rgba(67, 56, 202, 0.1);
-  --metric-security: #4338ca;
-  --grade-a: #3730a3;
-  --tint-info: 67 56 202;
-  --hud-bg: rgba(255, 255, 255, 0.6);
-  --track-bg: rgba(15, 27, 61, 0.1);
-  --track-bg-2: rgba(15, 27, 61, 0.1);
-  --progress-gradient: linear-gradient(90deg, #06b6d4, #818cf8, #34d399);
-  --brand-badge-bg: linear-gradient(135deg, #0e7490, #4338ca);
-  --btn-primary-bg: linear-gradient(135deg, #0e7490, #4338ca);
-  --btn-primary-border: transparent;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: linear-gradient(135deg, #155e75, #3730a3);
-  --btn-primary-hover-border: transparent;
-  --font-sans: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
-  --font-display: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
-  --shadow-card: 0 10px 30px rgba(67, 56, 202, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-[data-theme="aurora-glass"] .card,
-[data-theme="aurora-glass"] .lang-welcome-bar {
-  backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-}
-[data-theme="aurora-glass"] .hero-title { font-weight: 800; letter-spacing: -0.01em; }
-
-/* ================================================================
- * 11. 繪本手繪島 Storybook Sketch：水彩天空到羊皮紙、手繪墨線、故事書標題
- * ================================================================ */
-:root[data-theme="storybook-sketch"] {
-  --canvas-paint: linear-gradient(180deg, #e7f4f9 0%, #f3f6ef 40%, #fcf6e8 100%);
-  --bg-canvas: #f6f5ee;
-  --bg-surface: #fffdf6;
-  --bg-elevated: #fdf8ea;
-  --bg-code: #faf3e2;
-  --bg-hover: #f5ecd6;
-  --bg-hover-card: #fcf6e6;
-  --bg-code-head: #f2e8d1;
-  --border-subtle: #c8b996;
-  --border-strong: #8a795d;
-  --border-hover: #6b5a40;
-  --text-primary: #3a2e1f;
-  --text-secondary: #5c4c36;
-  --text-muted: #6a5a43;
-  --text-code: #3a2e1f;
-  --text-log: #5c4c36;
-  --text-info: #2f6a4d;
-  --text-ok: #2f6a4d;
-  --accent-primary: #2f6a4d;
-  --accent-primary-dim: rgba(61, 122, 92, 0.1);
-  --metric-sla: #2f6a4d;
-  --metric-security: #2f6a4d;
-  --status-ok: #2f6a4d;
-  --grade-s: #a4521f;
-  --grade-a: #2f6a4d;
-  --tint-info: 61 122 92;
-  --hud-bg: rgba(255, 253, 246, 0.9);
-  --track-bg: #ece2cb;
-  --track-bg-2: #ece2cb;
-  --progress-gradient: linear-gradient(90deg, #3d7a5c, #d97736);
-  --brand-badge-bg: #3d7a5c;
-  --btn-primary-bg: #3a7456;
-  --btn-primary-border: #3a2e1f;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: #2f6a4d;
-  --btn-primary-hover-border: #3a2e1f;
-  --font-sans: "Lora", "Noto Serif TC", "Songti TC", Georgia, serif;
-  --font-display: "Lora", "Noto Serif TC", "Songti TC", Georgia, serif;
-  --font-mono: "Patrick Hand", ui-monospace, Menlo, monospace;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-card: 3px 4px 0 rgba(138, 121, 93, 0.25);
-}
-[data-theme="storybook-sketch"] .card {
-  border: 1.5px solid #8a795d;
-  border-radius: 18px 6px 16px 8px / 8px 16px 6px 18px;
-}
-[data-theme="storybook-sketch"] .btn { border-radius: 14px 4px 12px 5px / 5px 12px 4px 14px; }
-[data-theme="storybook-sketch"] .hero-kicker { font-size: 15px; text-transform: none; letter-spacing: 0.02em; }
-[data-theme="storybook-sketch"] .hero-title { font-style: italic; font-weight: 700; }
-
-/* ================================================================
- * 12. 波普漫畫風 Neo-Pop Zine：檸檬奶油網點、粗黑框、硬陰影、貼紙徽章
- * ================================================================ */
-:root[data-theme="neo-pop-zine"] {
-  --canvas-paint: radial-gradient(circle, rgba(17, 17, 17, 0.09) 1.2px, transparent 1.6px) 0 0 / 14px 14px, #fffde7;
-  --bg-canvas: #fffde7;
-  --bg-surface: #ffffff;
-  --bg-elevated: #fffef3;
-  --bg-code: #fff9c4;
-  --bg-hover: #fff3a0;
-  --bg-hover-card: #fffbd6;
-  --bg-code-head: #ffe94d;
-  --border-subtle: #111111;
-  --border-strong: #111111;
-  --border-hover: #ff4d6d;
-  --text-primary: #111111;
-  --text-secondary: #333333;
-  --text-muted: #4a4a4a;
-  --text-code: #111111;
-  --text-log: #333333;
-  --text-info: #b5103e;
-  --accent-primary: #b5103e;
-  --accent-primary-dim: rgba(255, 77, 109, 0.14);
-  --metric-security: #00bbf9;
-  --grade-a: #0369a1;
-  --tint-info: 255 77 109;
-  --hud-bg: #fffde7;
-  --track-bg: #f1ecc0;
-  --track-bg-2: #f1ecc0;
-  --progress-gradient: linear-gradient(90deg, #ff4d6d, #00bbf9);
-  --brand-badge-bg: #ff4d6d;
-  --brand-badge-text: #111111;
-  --btn-primary-bg: #ff4d6d;
-  --btn-primary-border: #111111;
-  --btn-primary-text: #111111;
-  --btn-primary-hover-bg: #ff7a92;
-  --btn-primary-hover-border: #111111;
-  --btn-success-bg: #00bbf9;
-  --btn-success-border: #111111;
-  --btn-success-text: #111111;
-  --btn-success-hover-bg: #4dd2ff;
-  --font-sans: "Space Grotesk", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
-  --font-display: "Archivo Black", "Noto Sans TC", sans-serif;
-  --font-mono: "Space Mono", ui-monospace, Menlo, monospace;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --shadow-card: 5px 5px 0 #111111;
-}
-[data-theme="neo-pop-zine"] .card { border-width: 2.5px; }
-[data-theme="neo-pop-zine"] .btn { border-width: 2px; box-shadow: 3px 3px 0 #111111; font-weight: 700; }
-[data-theme="neo-pop-zine"] .hud-bar { border-bottom: 2.5px solid #111111; }
-[data-theme="neo-pop-zine"] .brand-badge { border: 2px solid #111111; box-shadow: 2px 2px 0 #111111; }
-[data-theme="neo-pop-zine"] .hero-title { font-weight: 400; letter-spacing: 0.005em; }
 
 /* 像素主題在手機上：粗框＋像素數字比較寬，讓 HUD 指標平均分配寬度 */
 @media (max-width: 520px) {

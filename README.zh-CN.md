@@ -20,7 +20,8 @@
 
 ## 离线游玩与本地测试
 
-- **直接离线开玩**：下载项目后双击打开 `index.html`（零依赖、免 API Key、进度存于 `localStorage` 并支持 JSON 导入导出）。
+- **直接离线开玩**：下载项目后双击打开 `index.html`（无需构建、不使用任何 JavaScript／CSS 外部包、免 API Key、进度存于 `localStorage` 并支持 JSON 导入导出）。主题字体在联网时从 Google Fonts 加载，离线时自动改用系统字体。
+- **4 套外观主题**：阳光群岛（默认）、暖纸书房、战情深夜（原来的深色）、像素掌机。从顶栏的 🎨 菜单切换（保存在 `localStorage`），或使用网址 `?theme=sunny-archipelago | warm-paper-study | tactical-night | cozy-pixel-rpg`。四套在四种语言下的文字对比度均已检测，达到 WCAG AA。
 - **本地预览**：`python3 -m http.server 8791`
 - **运行完整测试（Node.js 22+）**：`node --test tests/*.test.js`
 - **本地发布前安全闸门（只准备、不发布）**：`node tools/auto_publish.js`（检查简中同步、全站测试、4 语链接巡检与密钥扫描，接着打印改动摘要（git status／diff --stat）与「仓库拥有者同意后」要手动执行的 commit、push 命令；加 `--commit` 只创建本地提交）。本工具绝不执行 `git push`，也不执行任何 `gh` 命令（包括切换 gh 默认账号）；传入 `--push` 会直接报错。

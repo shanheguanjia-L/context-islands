@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — 4 visual themes, Sunny Archipelago as the new default
+- Added a 🎨 theme selector to the top bar with four themes: **Sunny Archipelago** (new default, also for returning visitors who never picked one), **Warm Paper Study**, **Tactical Night** (the original dark look), and **Cozy Pixel RPG**. The choice is saved in `localStorage` (reads/writes wrapped in try/catch); `?theme=<id>` still overrides it. Labels are translated in all 4 languages.
+- Moved every hard-coded color in `styles/app.css` into tokens (`styles/tokens.css`); themes live in `styles/themes.css` and `src/ui/theme.js`, which applies the theme before first paint and loads that theme's Google Fonts only when needed (system fonts offline).
+- Accessibility: fixed the 15 WCAG AA text-contrast failures in Tactical Night (primary buttons, CI3 badge, muted text, red line flags) and added a visible `:focus-visible` ring for keyboard users. All 4 themes × 4 languages were measured with Playwright across the hub, onboarding, sandboxes, CS Core, GenAI Path, lessons, Ops RPG incidents, AI Radar, and Playbook, including selected/hover/pressed states; no horizontal scroll at 390px.
+- Cozy Pixel RPG: Japanese headings use the DotGothic16 pixel font; Chinese headings fall back to the system sans because DotGothic16 lacks some Traditional/Simplified glyphs and would mix two typefaces in one line.
+
 ## 2026-12-08 — `tools/auto_publish.js` is now prepare-only
 - The preflight tool now only prepares a release: it runs the gates (zh-Hans sync, `node --test tests/*.test.js`, link audit, secret scan), prints the change summary (`git status` / `git diff --stat`), and prints the `git commit` / `git push` commands for the repository owner to run manually after approving. `--commit` still creates a local commit only.
 - Added a command guard: the tool refuses to run `git push` or any `gh` command (including switching the default gh account); `--push` is rejected.

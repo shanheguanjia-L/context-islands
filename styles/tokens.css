@@ -15,7 +15,7 @@
   /* Typography */
   --text-primary: #eaf0f8;
   --text-secondary: #98a8be;
-  --text-muted: #6c7c93;
+  --text-muted: #8798b0; /* 原 #6c7c93 對比未達 AA */
 
   /* Semantic Accents */
   --accent-primary: #38bdf8;
@@ -49,7 +49,7 @@
   /* Component tokens（原本寫死在 app.css，抽出來讓主題覆寫；數值與原本相同） */
   --hud-bg: rgba(10, 14, 20, 0.92);
   --overlay-bg: rgba(5, 8, 13, 0.78);
-  --brand-badge-bg: linear-gradient(135deg, #0ea5e9, #1d4ed8);
+  --brand-badge-bg: linear-gradient(135deg, #0369a1, #1d4ed8); /* 原 #0ea5e9 起點白字只有 2.8 */
   --brand-badge-text: #fff;
   --brand-badge-ring: 0 0 0 1px rgba(255, 255, 255, 0.14);
   --track-bg: #1c2533;
@@ -58,10 +58,10 @@
   --bg-hover-card: #141c29;
   --bg-code-head: #101723;
   --progress-gradient: linear-gradient(90deg, #0ea5e9, #34d399);
-  --btn-primary-bg: #0284c7;
+  --btn-primary-bg: #0369a1; /* 原 #0284c7 白字 4.1 */
   --btn-primary-border: #38bdf8;
   --btn-primary-text: #fff;
-  --btn-primary-hover-bg: #0369a1;
+  --btn-primary-hover-bg: #075985;
   --btn-primary-hover-border: #7dd3fc;
   --btn-success-bg: #15803d;
   --btn-success-border: #4ade80;
@@ -75,7 +75,7 @@
   --text-ok-2: #6ee7b7;
   --text-info: #7dd3fc;
   --on-ok: #052e16;
-  --on-danger: #fff;
+  --on-danger: #1a0508; /* 原白字在 #f43f5e 上只有 3.7 */
 
   /* 半透明色調（用法：rgb(var(--tint-info) / 0.35)） */
   --tint-info: 56 189 248;
@@ -84,6 +84,9 @@
   --tint-budget: 245 158 11;
   --tint-danger: 244 63 94;
   --tint-sla: 34 197 94;
+
+  /* 鍵盤焦點框 */
+  --focus-ring: #7dd3fc;
 
   /* Layout */
   --max-width: 1240px;

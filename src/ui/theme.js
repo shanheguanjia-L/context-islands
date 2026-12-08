@@ -1,56 +1,123 @@
 /*
- * 風格主題切換（預覽用）
- * 網址帶 ?theme=<id> 才會套用主題；不帶參數時什麼都不做，網站維持原本深色外觀。
- * 選了主題時才去 Google Fonts 載入該主題需要的字型。
+ * 外觀主題
+ * --------------------------------------------------------------
+ * 正式主題 4 套：陽光群島（預設）、暖紙書房、戰情深夜、像素掌機。
+ * 決定順序：網址 ?theme=<代號>（只套用、不存）> localStorage 存的選擇 > 預設陽光群島。
+ * 在 <head> 同步執行，畫面出來前就套好，不會閃一下舊外觀。
+ * 選了主題才去 Google Fonts 載入那套需要的字型；離線時退回系統字型。
  */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
-  if (root && root.document) api.applyFromLocation(root);
+  if (root && root.document) {
+    root.CloudAgentOps = root.CloudAgentOps || {};
+    Object.assign(root.CloudAgentOps, {
+      THEMES: api.THEMES,
+      DEFAULT_THEME: api.DEFAULT_THEME,
+      getTheme: () => api.currentTheme(root.document),
+      setTheme: (id) => api.chooseTheme(root, id)
+    });
+    api.applyTheme(root.document, api.resolveTheme(root.location && root.location.search, api.safeStorage(root)));
+  }
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
 
-  const GF = 'https://fonts.googleapis.com/css2?display=swap&family=';
-  const THEMES = {
-    'sunny-archipelago': ['Nunito:wght@400;600;700;800'],
-    'warm-paper-study': ['Noto+Serif+TC:wght@400;600;700', 'IBM+Plex+Mono:wght@400;600'],
-    'matcha-calm-studio': ['Nunito+Sans:wght@400;600;700;800'],
-    'cozy-pixel-rpg': ['Pixelify+Sans:wght@500;700', 'Silkscreen', 'VT323'],
-    'sakura-stationery': ['Zen+Maru+Gothic:wght@400;500;700'],
-    'tactical-night': [],
-    'claymorphism-playground': ['Fredoka:wght@500;600;700', 'Nunito:wght@400;600;700;800'],
-    'swiss-blueprint': ['Space+Grotesk:wght@400;500;700', 'IBM+Plex+Mono:wght@400;600'],
-    'lofi-study-cafe': ['Fraunces:opsz,wght@9..144,500;9..144,700', 'Noto+Serif+TC:wght@500;700', 'JetBrains+Mono:wght@400;700'],
-    'aurora-glass': ['Plus+Jakarta+Sans:wght@400;600;700;800'],
-    'storybook-sketch': ['Lora:ital,wght@0,400;0,600;0,700;1,700', 'Noto+Serif+TC:wght@400;700', 'Patrick+Hand'],
-    'neo-pop-zine': ['Archivo+Black', 'Space+Grotesk:wght@400;500;700', 'Space+Mono:wght@400;700']
-  };
+  const STORAGE_KEY = 'context_islands_theme_v1';
+  const DEFAULT_THEME = 'sunny-archipelago';
+  const GF = 'https://fonts.googleapis.com/css2?display=swap&';
+
+  // labelKey 對應 src/i18n/ui.js 的翻譯鍵
+  const THEMES = [
+    { id: 'sunny-archipelago', labelKey: 'themeSunny', fonts: ['Nunito:wght@400;600;700;800'] },
+    { id: 'warm-paper-study', labelKey: 'themePaper', fonts: ['Noto+Serif+TC:wght@400;600;700', 'IBM+Plex+Mono:wght@400;600'] },
+    { id: 'tactical-night', labelKey: 'themeNight', fonts: [] },
+    { id: 'cozy-pixel-rpg', labelKey: 'themePixel', fonts: ['Pixelify+Sans:wght@500;700', 'Silkscreen', 'VT323', 'DotGothic16'] }
+  ];
+  const IDS = THEMES.map((t) => t.id);
+
+  function isTheme(id) {
+    return typeof id === 'string' && IDS.includes(id);
+  }
 
   function parseTheme(search) {
     const m = String(search || '').match(/[?&]theme=([a-z0-9-]+)/i);
     const id = m ? m[1].toLowerCase() : '';
-    return Object.prototype.hasOwnProperty.call(THEMES, id) ? id : null;
+    return isTheme(id) ? id : null;
+  }
+
+  function safeStorage(win) {
+    try {
+      return win && win.localStorage ? win.localStorage : null;
+    } catch (_err) {
+      return null; // 隱私模式或封鎖網站資料時，存取 localStorage 本身就會丟錯
+    }
+  }
+
+  function loadTheme(store) {
+    if (!store) return null;
+    try {
+      const v = store.getItem(STORAGE_KEY);
+      return isTheme(v) ? v : null;
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  function saveTheme(id, store) {
+    if (!isTheme(id)) return false;
+    if (!store) return false;
+    try {
+      store.setItem(STORAGE_KEY, id);
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function resolveTheme(search, store) {
+    return parseTheme(search) || loadTheme(store) || DEFAULT_THEME;
   }
 
   function fontHref(id) {
-    const fams = THEMES[id] || [];
-    return fams.length ? GF.replace('family=', '') + fams.map((f) => 'family=' + f).join('&') : null;
+    const t = THEMES.find((x) => x.id === id);
+    if (!t || !t.fonts.length) return null;
+    return GF + t.fonts.map((f) => 'family=' + f).join('&');
   }
 
-  function applyFromLocation(win) {
-    const id = parseTheme(win.location && win.location.search);
-    if (!id) return null;
-    const doc = win.document;
-    doc.documentElement.setAttribute('data-theme', id);
-    const href = fontHref(id);
-    if (href && doc.head) {
+  function applyTheme(doc, id) {
+    const theme = isTheme(id) ? id : DEFAULT_THEME;
+    doc.documentElement.setAttribute('data-theme', theme);
+    const href = fontHref(theme);
+    if (href && doc.head && !doc.querySelector(`link[data-theme-font="${theme}"]`)) {
       const link = doc.createElement('link');
       link.rel = 'stylesheet';
       link.href = href;
+      link.setAttribute('data-theme-font', theme);
       doc.head.appendChild(link);
     }
-    return id;
+    return theme;
   }
 
-  return { THEMES, parseTheme, fontHref, applyFromLocation };
+  function currentTheme(doc) {
+    const v = doc && doc.documentElement ? doc.documentElement.getAttribute('data-theme') : null;
+    return isTheme(v) ? v : DEFAULT_THEME;
+  }
+
+  // 使用者在選單選主題：存起來、套用；網址上若有 ?theme= 就同步改掉，避免重新整理又被蓋回去
+  function chooseTheme(win, id) {
+    if (!isTheme(id)) return currentTheme(win.document);
+    saveTheme(id, safeStorage(win));
+    try {
+      if (win.location && /[?&]theme=/.test(win.location.search) && win.history && /^https?:$/.test(win.location.protocol)) {
+        const url = new URL(win.location.href);
+        url.searchParams.set('theme', id);
+        win.history.replaceState(null, '', url.toString());
+      }
+    } catch (_err) {
+      // ignore history errors
+    }
+    return applyTheme(win.document, id);
+  }
+
+  return { STORAGE_KEY, DEFAULT_THEME, THEMES, isTheme, parseTheme, safeStorage, loadTheme, saveTheme, resolveTheme, fontHref, applyTheme, currentTheme, chooseTheme };
 });

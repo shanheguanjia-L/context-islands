@@ -16,6 +16,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 鍵盤 Tab 焦點框：每套主題用 --focus-ring 指定看得清楚的顏色 */
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 a {
   color: var(--accent-primary);
   text-decoration: none;
@@ -892,7 +898,6 @@ textarea {
 
 .reason-textarea:focus,
 .reason-input:focus {
-  outline: none;
   border-color: var(--accent-primary);
 }
 
@@ -1160,7 +1165,6 @@ textarea {
 .lang-select:hover,
 .lang-select:focus {
   border-color: var(--accent-primary);
-  outline: none;
 }
 
 .lang-welcome-bar {

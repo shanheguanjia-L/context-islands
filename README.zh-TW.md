@@ -20,7 +20,8 @@
 
 ## 離線遊玩與本機驗證
 
-- **直接離線開玩**：下載專案後雙擊打開 `index.html`（零外部依賴、免 API Key、進度存於 `localStorage` 並支援 JSON 匯出／匯入）。
+- **直接離線開玩**：下載專案後雙擊打開 `index.html`（不需建置、不用任何 JavaScript／CSS 外部套件、免 API Key、進度存於 `localStorage` 並支援 JSON 匯出／匯入）。主題字型在有網路時從 Google Fonts 載入，離線時自動改用系統字型。
+- **4 套外觀主題**：陽光群島（預設）、暖紙書房、戰情深夜（原本的深色）、像素掌機。從頂端的 🎨 選單切換（存在 `localStorage`），或用網址 `?theme=sunny-archipelago | warm-paper-study | tactical-night | cozy-pixel-rpg`。四套在四種語言下的文字對比都量過，達 WCAG AA。
 - **本機靜態伺服器**：`python3 -m http.server 8791`
 - **執行完整測試（Node.js 22+）**：`node --test tests/*.test.js`
 - **本機發布前安全閘門（只準備、不發佈）**：`node tools/auto_publish.js`（檢查簡中同步、全站測試、4 語連結巡檢與密鑰掃描，接著印出改動摘要（git status／diff --stat）與「倉庫擁有者同意後」要手動執行的 commit、push 指令；加 `--commit` 只建立本機提交）。本工具絕不執行 `git push`，也不執行任何 `gh` 指令（包含切換 gh 預設帳號）；傳入 `--push` 會直接報錯。

@@ -38,7 +38,8 @@ A **zero-install, offline-ready, non-profit** gamified learning platform in **4 
 
 ## Play Offline & Local Development
 
-- **Play Offline**: Download the repository and double-click `index.html` (zero build step, zero external CDN, no API keys; progress stored in `localStorage` with JSON export/import).
+- **Play Offline**: Download the repository and double-click `index.html` (zero build step, no JavaScript/CSS CDN, no API keys; progress stored in `localStorage` with JSON export/import). Theme fonts are fetched from Google Fonts when online and fall back to system fonts offline.
+- **4 Visual Themes**: Sunny Archipelago (default), Warm Paper Study, Tactical Night (the original dark look), and Cozy Pixel RPG. Switch from the 🎨 selector in the top bar (saved in `localStorage`) or with `?theme=sunny-archipelago | warm-paper-study | tactical-night | cozy-pixel-rpg`. All four are checked for WCAG AA text contrast in all 4 languages.
 - **Local Preview**:
   ```bash
   python3 -m http.server 8791

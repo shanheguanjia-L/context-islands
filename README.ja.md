@@ -20,7 +20,8 @@
 
 ## オフライン実行とテスト
 
-- **オフライン実行**：ダウンロードして `index.html` をダブルクリック（ビルド不要・API キー不要・`localStorage` 保存＆JSON バックアップ対応）。
+- **オフライン実行**：ダウンロードして `index.html` をダブルクリック（ビルド不要・外部 JavaScript／CSS ライブラリ不要・API キー不要・`localStorage` 保存＆JSON バックアップ対応）。テーマ用フォントはオンライン時に Google Fonts から読み込み、オフライン時はシステムフォントに切り替わります。
+- **4 種類の外観テーマ**：陽だまり群島（既定）、和紙の書斎、夜間作戦室（従来のダーク）、ドット絵RPG。上部バーの 🎨 メニューで切り替え（`localStorage` に保存）、または URL の `?theme=sunny-archipelago | warm-paper-study | tactical-night | cozy-pixel-rpg`。4 テーマとも 4 言語で文字コントラストを測定し、WCAG AA を満たしています。
 - **ローカルプレビュー**：`python3 -m http.server 8791`
 - **自動テスト（Node.js 22+）**：`node --test tests/*.test.js`
 - **ローカル公開前チェック（準備のみ・公開しない）**：`node tools/auto_publish.js`（簡体字同期・全テスト・4 言語リンク検査・シークレットスキャンを実行し、変更概要（git status／diff --stat）と、リポジトリ所有者の承認後に手動で実行する commit・push コマンドを表示。`--commit` を付けるとローカル commit のみ作成）。このツールは `git push` も `gh` コマンド（gh の既定アカウント切り替えを含む）も一切実行しません。`--push` はエラーになります。

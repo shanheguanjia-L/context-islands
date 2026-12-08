@@ -273,6 +273,19 @@ textarea {
   border-color: var(--status-warn);
 }
 
+/* 瀏覽器封鎖網站資料時的一行提示（進度只存在記憶體） */
+.storage-notice {
+  max-width: calc(var(--max-width) - 40px);
+  width: calc(100% - 40px);
+  margin: 10px auto 0;
+  padding: 8px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  border-left: 3px solid var(--status-warn);
+  background: var(--bg-elevated);
+}
+
 /* ===== Board Hero & Radar ===== */
 .hero-grid {
   display: grid;
@@ -1282,6 +1295,10 @@ textarea {
 
   .main-container {
     padding: 16px 14px 48px;
+  }
+
+  .storage-notice {
+    width: calc(100% - 28px);
   }
 }
 

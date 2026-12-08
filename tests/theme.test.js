@@ -94,8 +94,14 @@ test('localStorage 讀寫失敗不會丟錯（try/catch）', () => {
   assert.strictEqual(theme.saveTheme('warm-paper-study', throwingStore), false);
   assert.strictEqual(theme.loadTheme(throwingStore), null);
   assert.strictEqual(theme.saveTheme('not-a-theme', memoryStore()), false);
+  // 封鎖網站資料：拿到的是記憶體備援（不丟錯、這次分頁內選的主題照樣記得），並標記無法保存
   const win = { get localStorage() { throw new Error('blocked'); } };
-  assert.strictEqual(theme.safeStorage(win), null);
+  const store = theme.safeStorage(win);
+  assert.ok(store);
+  assert.strictEqual(theme.saveTheme('warm-paper-study', store), false);
+  assert.strictEqual(theme.resolveTheme('', store), 'warm-paper-study');
+  assert.strictEqual(store.isPersistent(), false);
+  assert.strictEqual(theme.safeStorage(win), store, '同一個視窗共用同一個實例');
 });
 
 test('applyTheme 設定 data-theme，字型只從 Google Fonts 載入且不重複插入', () => {

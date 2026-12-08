@@ -142,6 +142,7 @@
       outageRecover: '執行緊急回滾（恢復至 60% 重試本關）',
 
       toastRecovered: '偵測到舊版或損毀的本機存檔，已安全重設為初始值班狀態。',
+      storageBlocked: '這個瀏覽器封鎖了網站資料，進度只會保留到關閉分頁；要保存請用「匯出備份」。',
       toastFreeMode: '已切換為「自由演練模式」：全 15 張 L0→L4 工單開放自由挑戰。',
       toastDutyMode: '已切換為「值班循序模式」：從 L0 零基礎依序解鎖到 L4。',
       toastAdvTrack: '已開啟自由跳級模式！你可以直接從 S1 代理工程或 S3–S4 GCP 雲端架構開打，也能隨時回頭補 S0。',
@@ -331,6 +332,7 @@
       outageRecover: '执行紧急回滚（恢复至 60% 重试本关）',
 
       toastRecovered: '检测到旧版或损坏的本地存档，已安全重置为初始值班状态。',
+      storageBlocked: '此浏览器屏蔽了网站数据，进度只会保留到关闭标签页；要保存请用“导出备份”。',
       toastFreeMode: '已切换为“自由演练模式”：全 15 张 L0→L4 工单开放自由挑战。',
       toastDutyMode: '已切换为“值班循序模式”：从 L0 零基础依序解锁到 L4。',
       toastAdvTrack: '已开启自由跳级模式！你可以直接从 S1 代理工程或 S3–S4 GCP 云端架构开打，也能随时回头补 S0。',
@@ -519,6 +521,7 @@
       outageRecover: 'Execute Rollback (Restore to 60% & Retry)',
 
       toastRecovered: 'Incompatible or corrupted save data detected; safely reset to initial state.',
+      storageBlocked: 'This browser blocks site data, so progress lasts only until you close this tab. Use Export to keep a backup.',
       toastFreeMode: 'Switched to Free Practice Mode: all 15 L0→L4 missions unlocked.',
       toastDutyMode: 'Switched to Guided Mode: sequential progression from L0 to L4.',
       toastAdvTrack: 'Free Practice Mode enabled! Jump straight into S1 Agent Engineering or S3–S4 GCP Ops anytime.',
@@ -707,6 +710,7 @@
       outageRecover: '緊急ロールバック実行（指標 60% で再挑戦）',
 
       toastRecovered: '破損または非互換のローカル保存データを検出したため、初期状態へ安全にリセットしました。',
+      storageBlocked: 'このブラウザはサイトデータをブロックしているため、進捗はタブを閉じるまでしか残りません。保存するには「バックアップ出力」を使ってください。',
       toastFreeMode: '自由演習モードへ切り替えました：L0→L4 全 15 問に挑戦できます。',
       toastDutyMode: '段階攻略モードへ切り替えました：L0 から順番に解放されます。',
       toastAdvTrack: '自由スキップモードを解放しました！S1 エージェント設計や S3–S4 GCP 障害対応へ直接挑めます。',

@@ -3,15 +3,29 @@
     const stateMod = require('./state.js');
     const i18nMod = require('../i18n/index.js');
     const recommenderMod = require('./recommender.js');
-    module.exports = factory(stateMod, i18nMod, recommenderMod);
+    const safeMod = require('./safe-storage.js');
+    module.exports = factory(stateMod, i18nMod, recommenderMod, safeMod.getSafeStorage);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
-    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps));
+    Object.assign(root.CloudAgentOps, factory(root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps, root.CloudAgentOps.getSafeStorage));
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod, i18nMod, recommenderMod) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (stateMod, i18nMod, recommenderMod, getSafeStorage) {
   'use strict';
 
   const STORAGE_KEY = 'cloud_agent_ops_state_v1';
+
+  // 預設走 safe-storage.js 的共用實例：封鎖時改存記憶體，不丟錯
+  function defaultStore() {
+    return typeof getSafeStorage === 'function' ? getSafeStorage() : null;
+  }
+
+  // 這次開頁的進度能不能真的存進瀏覽器（false＝只存在記憶體，關掉分頁就沒了）
+  function isStoragePersistent(storageLike) {
+    const store = storageLike || defaultStore();
+    if (!store) return false;
+    if (typeof store.probe === 'function') store.probe();
+    return typeof store.isPersistent === 'function' ? store.isPersistent() : true;
+  }
 
   function sanitizeState(raw) {
     const base = stateMod.createInitialState();
@@ -99,7 +113,7 @@
   }
 
   function loadState(storageLike) {
-    const store = storageLike || (typeof window !== 'undefined' ? window.localStorage : null);
+    const store = storageLike || defaultStore();
     if (!store) return { state: stateMod.createInitialState(), recovered: false };
     try {
       const rawText = store.getItem(STORAGE_KEY);
@@ -116,11 +130,11 @@
   }
 
   function saveState(state, storageLike) {
-    const store = storageLike || (typeof window !== 'undefined' ? window.localStorage : null);
+    const store = storageLike || defaultStore();
     if (!store) return false;
     try {
-      store.setItem(STORAGE_KEY, JSON.stringify(state));
-      return true;
+      // safe-storage 寫不進瀏覽器時回 false（不丟錯），照實往上回報
+      return store.setItem(STORAGE_KEY, JSON.stringify(state)) !== false;
     } catch (_err) {
       return false;
     }
@@ -162,6 +176,7 @@
     sanitizeState,
     loadState,
     saveState,
+    isStoragePersistent,
     exportStateJson,
     parseImportedJson
   };

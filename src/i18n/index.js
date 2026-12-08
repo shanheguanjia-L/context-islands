@@ -5,7 +5,8 @@
     const catalogMod = require('../data/catalog.js');
     const tracksMod = require('../data/tracks.js');
     const radarMod = require('../data/radar-feed.js');
-    module.exports = factory(uiMod, v3UiMod, catalogMod, tracksMod, radarMod, {});
+    const safeMod = require('../engine/safe-storage.js');
+    module.exports = factory(uiMod, v3UiMod, catalogMod, tracksMod, radarMod, {}, safeMod.getSafeStorage);
   } else {
     root.CloudAgentOps = root.CloudAgentOps || {};
     const api = factory(
@@ -14,16 +15,23 @@
       root.CloudAgentOps,
       root.CloudAgentOps,
       root.CloudAgentOps,
-      root.CloudAgentOps.I18N_PACKS || {}
+      root.CloudAgentOps.I18N_PACKS || {},
+      root.CloudAgentOps.getSafeStorage
     );
     Object.assign(root.CloudAgentOps, api);
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (uiMod, v3UiMod, catalogMod, tracksMod, radarMod, browserPacks) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (uiMod, v3UiMod, catalogMod, tracksMod, radarMod, browserPacks, getSafeStorage) {
   'use strict';
 
   const LANG_STORAGE_KEY = 'context_islands_lang_v2';
   const DEFAULT_LANG = 'en';
   const SUPPORTED_IDS = uiMod.LANGUAGES.map((l) => l.id);
+
+  // 不直接讀瀏覽器的 localStorage 屬性：封鎖網站資料時光讀它就會丟錯、整頁空白
+  function defaultStore() {
+    if (typeof getSafeStorage === 'function') return getSafeStorage();
+    return null;
+  }
 
   function normalizeLang(raw) {
     if (!raw || typeof raw !== 'string') return DEFAULT_LANG;
@@ -43,7 +51,7 @@
       : '';
     if (qs && /[?&]lang=([^&]+)/i.test(qs)) return true;
 
-    const store = storageLike || (typeof window !== 'undefined' ? window.localStorage : null);
+    const store = storageLike || defaultStore();
     if (store) {
       try {
         const saved = store.getItem(LANG_STORAGE_KEY);
@@ -69,7 +77,7 @@
       }
     }
 
-    const store = storageLike || (typeof window !== 'undefined' ? window.localStorage : null);
+    const store = storageLike || defaultStore();
     if (store) {
       try {
         const saved = store.getItem(LANG_STORAGE_KEY);
@@ -84,7 +92,7 @@
 
   function saveLang(lang, storageLike) {
     const normalized = normalizeLang(lang);
-    const store = storageLike || (typeof window !== 'undefined' ? window.localStorage : null);
+    const store = storageLike || defaultStore();
     if (store) {
       try {
         store.setItem(LANG_STORAGE_KEY, normalized);

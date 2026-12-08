@@ -18,6 +18,20 @@
 
     const loaded = ops.loadState();
     let state = loaded.state;
+    // 瀏覽器封鎖網站資料時：頁面照常運作（進度存在記憶體），畫面上留一行提示
+    const storagePersistent = typeof ops.isStoragePersistent === 'function' ? ops.isStoragePersistent() : true;
+    let storageNotice = null;
+    if (!storagePersistent && toastRoot && toastRoot.parentNode) {
+      storageNotice = document.createElement('p');
+      storageNotice.id = 'storage-notice';
+      storageNotice.className = 'storage-notice';
+      storageNotice.setAttribute('role', 'status');
+      toastRoot.parentNode.insertBefore(storageNotice, toastRoot);
+    }
+
+    function renderStorageNotice() {
+      if (storageNotice) storageNotice.textContent = ops.t(lang, 'storageBlocked');
+    }
     let toastMessage = loaded.recovered
       ? { text: ops.t(lang, 'toastRecovered'), warn: true }
       : null;
@@ -564,6 +578,7 @@
       };
       ops.renderHud(hudRoot, state, localizedCatalog.TICKETS.length, lang, handlers);
       renderToast();
+      renderStorageNotice();
 
       if (state.activeView === 'incident') {
         const ticket = getActiveTicket();

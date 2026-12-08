@@ -2,12 +2,15 @@
  * 外觀主題
  * --------------------------------------------------------------
  * 正式主題 4 套：陽光群島（預設）、暖紙書房、戰情深夜、像素掌機。
- * 決定順序：網址 ?theme=<代號>（只套用、不存）> localStorage 存的選擇 > 預設陽光群島。
+ * 決定順序：網址 ?theme=<代號>（只套用、不存）> 本機存的選擇（經 safe-storage.js）> 預設陽光群島。
  * 在 <head> 同步執行，畫面出來前就套好，不會閃一下舊外觀。
  * 選了主題才去 Google Fonts 載入那套需要的字型；離線時退回系統字型。
  */
 (function (root, factory) {
-  const api = factory();
+  const safeMod = typeof module === 'object' && module.exports
+    ? require('../engine/safe-storage.js')
+    : (root && root.CloudAgentOps) || {};
+  const api = factory(safeMod.getSafeStorage);
   if (typeof module === 'object' && module.exports) module.exports = api;
   if (root && root.document) {
     root.CloudAgentOps = root.CloudAgentOps || {};
@@ -19,7 +22,7 @@
     });
     api.applyTheme(root.document, api.resolveTheme(root.location && root.location.search, api.safeStorage(root)));
   }
-})(typeof window !== 'undefined' ? window : globalThis, function () {
+})(typeof window !== 'undefined' ? window : globalThis, function (getSafeStorage) {
   'use strict';
 
   const STORAGE_KEY = 'context_islands_theme_v1';
@@ -45,11 +48,15 @@
     return isTheme(id) ? id : null;
   }
 
+  // 隱私模式或封鎖網站資料時，連讀 win.localStorage 這個屬性都會丟錯；
+  // 交給 safe-storage.js 的共用實例（失敗時改存記憶體，不丟錯）
   function safeStorage(win) {
+    if (!win) return null;
+    if (typeof getSafeStorage === 'function') return getSafeStorage(win);
     try {
-      return win && win.localStorage ? win.localStorage : null;
+      return win.localStorage || null;
     } catch (_err) {
-      return null; // 隱私模式或封鎖網站資料時，存取 localStorage 本身就會丟錯
+      return null;
     }
   }
 
@@ -67,8 +74,7 @@
     if (!isTheme(id)) return false;
     if (!store) return false;
     try {
-      store.setItem(STORAGE_KEY, id);
-      return true;
+      return store.setItem(STORAGE_KEY, id) !== false;
     } catch (_err) {
       return false;
     }

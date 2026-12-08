@@ -2458,17 +2458,17 @@ textarea {
     width: 100%;
     display: grid;
     grid-template-columns: auto repeat(3, minmax(0, 1fr));
-    gap: 6px;
+    gap: 4px;
   }
 
   .metric-pill {
     min-width: 0;
-    padding: 4px 7px;
+    padding: 4px 5px;
   }
 
   .metric-row {
     margin-bottom: 3px;
-    gap: 4px;
+    gap: 3px;
   }
 
   .metric-label {
@@ -2484,13 +2484,21 @@ textarea {
     text-overflow: ellipsis;
   }
 
+  /* 雪球格在手機也保持一行（「❄️ x1.00 🔥 0d」不斷成兩行）：
+   * 縮小內距與間距、禁止換行；格寬由內容決定（grid 第一欄 auto），三個指標格平分剩下的寬度。 */
   .snowball-pill {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
     justify-content: center;
-    gap: 0;
-    padding: 3px 8px;
+    gap: 3px;
+    padding: 3px 5px;
     line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .snowball-pill-val,
+  .snowball-pill-meta {
     white-space: nowrap;
   }
 
@@ -2510,5 +2518,19 @@ textarea {
   .hud-inner.menu-open .hud-actions > select {
     flex: 1 1 calc(50% - 8px);
     min-height: 36px;
+  }
+}
+
+/* 更窄的手機（≤380px，例如 360px 寬）：左右內距再收 4px；三個指標格改成依內容分寬
+ * （「SLA」短、「Budget」長），英文短名稱才不會被截成「Budg…」。 */
+@media (max-width: 380px) {
+  .hud-inner {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .hud-metrics {
+    grid-template-columns: auto repeat(3, auto);
+    gap: 3px;
   }
 }

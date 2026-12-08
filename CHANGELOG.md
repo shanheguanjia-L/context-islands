@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-08 — Mobile snowball pill on one line; Warm Paper Study serif dropdowns
+- Mobile (≤640px) HUD: the snowball pill (`❄️ x1.00 🔥 0d`) now stays on one line instead of stacking into two. Tighter gaps/padding keep all three metric short labels untruncated at 390px; at ≤380px (e.g. 360px) the side padding shrinks by 4px and the metric cells size to their content, so the English labels (`Budget`, `Shield`) also fit (previously `Budget` was cut off at 360px). Measured 4 themes × 4 languages × 360/390/1440px: snowball on one line in 48/48, no horizontal scroll (menu open or closed), 0 console errors, text-contrast failures unchanged (72 before, 72 after, all pre-existing in Sunny Archipelago).
+- Warm Paper Study: the language and theme dropdowns now use the theme's serif font instead of the browser's default sans. Simplified Chinese and Japanese pages use matching serif fonts (Songti SC / Hiragino Mincho ProN and their Noto Serif equivalents, falling back to Noto Serif TC); Traditional Chinese keeps Noto Serif TC.
+- Added regression tests in `tests/hud-menu.test.js` and `tests/theme.test.js`.
+
 ## 2026-12-08 — Playbook locked blueprint cards: readable contrast
 - Locked blueprint cards on the Playbook page no longer use `opacity: 0.5`; they now match the locked mission cards (dashed border, soft background, secondary title color). With opacity included, the lowest text contrast on these cards rose from 2.11–2.71:1 to 5.04–6.75:1 across the 4 themes (35 cards × 4 languages × 390/1440px measured).
 - `tests/theme.test.js` now fails if any `.locked` rule in `styles/app.css` dims a whole card with `opacity`.

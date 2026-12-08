@@ -173,6 +173,17 @@
 [data-theme="warm-paper-study"]:lang(en) .hero-kicker { font-style: italic; }
 [data-theme="warm-paper-study"] .hero-title { font-weight: 700; letter-spacing: 0.01em; }
 [data-theme="warm-paper-study"] body { line-height: 1.75; }
+/* 簡中、日文改用對應的襯線字（系統內建的宋體／明朝體優先，沒有再退回 Noto Serif TC） */
+:root[data-theme="warm-paper-study"]:lang(zh-Hans) {
+  --font-sans: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", "Noto Serif TC", Georgia, serif;
+  --font-display: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", "Noto Serif TC", Georgia, serif;
+}
+:root[data-theme="warm-paper-study"]:lang(ja) {
+  --font-sans: "Noto Serif JP", "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif TC", Georgia, serif;
+  --font-display: "Noto Serif JP", "Noto Serif CJK JP", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif TC", Georgia, serif;
+}
+/* 語言、主題下拉選單：瀏覽器預設不繼承字型（會變成系統無襯線），這裡跟著主題的襯線字 */
+[data-theme="warm-paper-study"] .lang-select { font-family: var(--font-sans); }
 
 /* ================================================================
  * 4. 像素掌機 Cozy Pixel RPG：奶油底、2px 墨線、硬邊位移陰影、像素字

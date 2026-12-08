@@ -195,3 +195,23 @@ test('設計修正：暖紙斜體只限英文、像素主題小字拉到 12px、
     assert.ok(!/opacity/.test(m[2]), `${m[1].trim()} 不該用 opacity`);
   }
 });
+
+test('暖紙書房：語言、主題下拉選單用主題的襯線字；簡中、日文換成對應的襯線字型', () => {
+  const themesCss = fs.readFileSync(path.join(__dirname, '../styles/themes.css'), 'utf8');
+  // 兩個下拉選單都有 .lang-select（主題選單是 .lang-select.theme-select）
+  assert.match(themesCss, /\[data-theme="warm-paper-study"\] \.lang-select \{ font-family: var\(--font-sans\); \}/);
+  const serifOf = (lang) => {
+    const re = new RegExp(':root\\[data-theme="warm-paper-study"\\]:lang\\(' + lang + '\\) \\{([^}]*)\\}');
+    const m = themesCss.match(re);
+    assert.ok(m, `找不到暖紙 :lang(${lang}) 字型設定`);
+    return m[1];
+  };
+  const ja = serifOf('ja');
+  assert.match(ja, /--font-sans:[^;]*"Hiragino Mincho ProN"[^;]*serif;/);
+  assert.match(ja, /--font-display:[^;]*"Hiragino Mincho ProN"[^;]*serif;/);
+  const sc = serifOf('zh-Hans');
+  assert.match(sc, /--font-sans:[^;]*"Songti SC"[^;]*serif;/);
+  assert.match(sc, /--font-display:[^;]*"Songti SC"[^;]*serif;/);
+  // 繁中沿用主題本來的 Noto Serif TC
+  assert.match(themesCss, /--font-sans: "Noto Serif TC", "Songti TC", Georgia, serif;/);
+});

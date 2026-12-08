@@ -131,3 +131,17 @@ test('CSS：桌機隱藏選單按鈕；手機（≤640px）收起分頁區、men
   assert.match(block, /\.hud-inner\.menu-open \.hud-actions\s*\{\s*display:\s*flex;/);
   assert.match(block, /\.hud-menu-toggle\s*\{[^}]*display:\s*inline-flex;/);
 });
+
+test('CSS：手機數值列的雪球格保持一行（「x1.00 0d」不斷成兩行）', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../styles/app.css'), 'utf8');
+  const block = css.slice(css.indexOf('/* ===== HUD 手機版'));
+  const pill = block.match(/\n  \.snowball-pill \{([^}]*)\}/);
+  assert.ok(pill, '手機版找不到 .snowball-pill 規則');
+  assert.match(pill[1], /flex-direction:\s*row;/);
+  assert.match(pill[1], /flex-wrap:\s*nowrap;/);
+  assert.match(pill[1], /white-space:\s*nowrap;/);
+  assert.ok(!/column/.test(pill[1]), '手機版雪球格不該再改成上下兩行');
+  assert.match(block, /\.snowball-pill-val,\s*\.snowball-pill-meta\s*\{\s*white-space:\s*nowrap;/);
+  // 360px 這類更窄的螢幕：指標格依內容分寬，英文短名稱才放得下
+  assert.match(block, /@media \(max-width: 380px\)[\s\S]*\.hud-metrics\s*\{[^}]*grid-template-columns:\s*auto repeat\(3, auto\);/);
+});
